@@ -74,14 +74,15 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
   const svg = no('svg', { viewBox: '0 0 360 360', class: 'rl-svg', role: 'group', 'aria-label': 'Selecionar hora aproximada' }, painel);
 
   // Cria um anel com fatias clicáveis; a primeira fica no topo
-  function anel(classe, nome, qtd, passo, r1, r2, escolher, inicio = 0) {
+  function anel(classe, nome, qtd, passo, r1, r2, escolher, inicio = 0, valorNoIndice = null, deslocamento = 0) {
     const g = no('g', { class: classe, role: 'radiogroup', 'aria-label': nome }, svg);
     const itens = [];
+    const valorEm = i => valorNoIndice ? valorNoIndice(i) : inicio + i * passo;
     for (let i = 0; i < qtd; i++) {
-      const giro = 360 / qtd, n = inicio + i * passo;
+      const giro = 360 / qtd, n = valorEm(i), angulo = i * giro + deslocamento;
       const op = no('g', { class: 'rl-op', role: 'radio', 'aria-label': nome + ' ' + p(n) }, g);
-      no('path', { d: fatia(r1, r2, (i - .5) * giro, (i + .5) * giro) }, op);
-      const [x, y] = ponto((r1 + r2) / 2, i * giro).split(' ');
+      no('path', { d: fatia(r1, r2, angulo - giro / 2, angulo + giro / 2) }, op);
+      const [x, y] = ponto((r1 + r2) / 2, angulo).split(' ');
       no('text', { x: x, y: y }, op, p(n));
       op.addEventListener('click', () => escolher(n));
       op.addEventListener('keydown', function (k) {
@@ -89,7 +90,7 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
         if (s) {
           k.preventDefault();
           const j = (i + s + qtd) % qtd;
-          escolher(inicio + j * passo, false);
+          escolher(valorEm(j), false);
           itens[j].focus();
         } else if (k.key === 'Enter' || k.key === ' ') {
           k.preventDefault();
@@ -112,7 +113,8 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
   const horas = anel('rl-horas', 'Hora de 00 a 11', 12, 1, 128, 153, selecionarHora);
   const horasTarde = anel('rl-horas', 'Hora de 12 a 23', 12, 1, 153, 178, selecionarHora, 12);
   const minutos = anel('rl-minutos', 'Minuto de cinco em cinco', 12, 5, 74, 98, selecionarMinuto);
-  const minutosExatos = anel('rl-minutos-exatos', 'Minuto exato', 60, 1, 98, 128, selecionarMinuto);
+  const minutosExatos = anel('rl-minutos-exatos', 'Minuto exato', 48, 1, 98, 128, selecionarMinuto, 0,
+    i => Math.floor(i / 4) * 5 + (i % 4) + 1, -11.25);
 
   const visor = no('text', { x: C, y: C - 14, class: 'rl-visor', 'aria-live': 'polite' }, svg);
 
@@ -148,7 +150,7 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
     marcar(horas, hora !== null && hora < 12 ? hora : null);
     marcar(horasTarde, hora !== null && hora >= 12 ? hora - 12 : null);
     marcar(minutos, minuto === null || minuto % 5 !== 0 ? null : minuto / 5);
-    marcar(minutosExatos, minuto);
+    marcar(minutosExatos, minuto === null || minuto % 5 === 0 ? null : Math.floor(minuto / 5) * 4 + minuto % 5 - 1);
     visor.textContent = (hora === null ? '--' : p(hora)) + ':' + (minuto === null ? '--' : p(minuto));
     erro.textContent = '';
     const novo = hora === null || minuto === null ? '' : p(hora) + ':' + p(minuto);
