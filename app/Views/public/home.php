@@ -14,7 +14,7 @@
                     Documentando <span>Violência Policial</span> e Defendendo Direitos Humanos
                 </h1>
                 <p class="hero-subtitle">
-                    O OVPDH é um observatório acadêmico da PUC São Paulo dedicado ao registro sistemático, pesquisa e denúncia de casos de violência policial e violações de direitos humanos em Minas Gerais.
+                    O OVPDH é um observatório acadêmico da PUC São Paulo dedicado ao registro sistemático, pesquisa e denúncia de casos de violência policial e violações de direitos humanos.
                 </p>
                 <div class="d-flex flex-wrap gap-3">
                     <a href="<?= base_url('historico') ?>" class="btn-ovpdh-primary">
