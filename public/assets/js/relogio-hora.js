@@ -4,6 +4,53 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
   const valor = campo.querySelector('[data-relogio-input]');
   const p = n => String(n).padStart(2, '0');
   let hora = null, minuto = null;
+  let horaEscolhida = false, minutoEscolhido = false, valorAnterior = '';
+
+  const painel = document.createElement('div');
+  painel.className = 'rl-painel';
+  painel.id = valor.id + '-relogio';
+  painel.hidden = true;
+  painel.setAttribute('role', 'group');
+  painel.setAttribute('aria-label', 'Escolher hora aproximada');
+
+  const abrir = document.createElement('button');
+  abrir.type = 'button';
+  abrir.className = 'rl-abrir';
+  abrir.setAttribute('aria-label', 'Escolher hora aproximada');
+  abrir.setAttribute('aria-controls', painel.id);
+  abrir.setAttribute('aria-expanded', 'false');
+  abrir.innerHTML = '<i class="bi bi-clock" aria-hidden="true"></i>';
+  campo.appendChild(abrir);
+  campo.appendChild(painel);
+
+  function abrirPainel() {
+    if (!painel.hidden) return;
+    valorAnterior = valor.value;
+    horaEscolhida = false;
+    minutoEscolhido = false;
+    painel.hidden = false;
+    abrir.setAttribute('aria-expanded', 'true');
+  }
+  function fecharPainel(restaurar) {
+    if (restaurar && (hora === null || minuto === null)) {
+      const anterior = valorAnterior.match(/^([01]\d|2[0-3]):([0-5]\d)/);
+      hora = anterior ? Number(anterior[1]) : null;
+      minuto = anterior ? Number(anterior[2]) : null;
+      mostrar();
+    }
+    painel.hidden = true;
+    abrir.setAttribute('aria-expanded', 'false');
+  }
+  abrir.addEventListener('click', function () {
+    if (painel.hidden) abrirPainel(); else fecharPainel(true);
+  });
+  valor.addEventListener('click', abrirPainel);
+  document.addEventListener('click', function (e) {
+    if (!painel.hidden && !campo.contains(e.target)) fecharPainel(true);
+  });
+  campo.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !painel.hidden) { fecharPainel(true); abrir.focus(); }
+  });
 
   function no(tipo, atributos, pai, texto) {
     const e = document.createElementNS('http://www.w3.org/2000/svg', tipo);
@@ -23,8 +70,8 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
   const instrucoes = document.createElement('p');
   instrucoes.className = 'rl-instrucoes';
   instrucoes.textContent = 'Escolha a hora no círculo externo e os minutos no interno. Use − e + para ajustar os minutos.';
-  campo.appendChild(instrucoes);
-  const svg = no('svg', { viewBox: '0 0 360 360', class: 'rl-svg', role: 'group', 'aria-label': 'Selecionar hora aproximada' }, campo);
+  painel.appendChild(instrucoes);
+  const svg = no('svg', { viewBox: '0 0 360 360', class: 'rl-svg', role: 'group', 'aria-label': 'Selecionar hora aproximada' }, painel);
 
   // Cria um anel com fatias clicáveis; a primeira fica no topo
   function anel(classe, nome, qtd, passo, r1, r2, escolher) {
@@ -42,7 +89,7 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
         if (s) {
           k.preventDefault();
           const j = (i + s + qtd) % qtd;
-          escolher(j * passo);
+          escolher(j * passo, false);
           itens[j].focus();
         } else if (k.key === 'Enter' || k.key === ' ') {
           k.preventDefault();
@@ -54,8 +101,14 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
     return itens;
   }
 
-  const horas = anel('rl-horas', 'Hora', 24, 1, 126, 178, n => { hora = n; mostrar(); });
-  const minutos = anel('rl-minutos', 'Minuto', 12, 5, 74, 124, n => { minuto = n; mostrar(); });
+  function selecionar(tipo, n, confirmar = true) {
+    if (tipo === 'hora') { hora = n; horaEscolhida = true; }
+    else { minuto = n; minutoEscolhido = true; }
+    mostrar();
+    if (confirmar && horaEscolhida && minutoEscolhido) { fecharPainel(false); abrir.focus(); }
+  }
+  const horas = anel('rl-horas', 'Hora', 24, 1, 126, 178, (n, confirmar) => selecionar('hora', n, confirmar));
+  const minutos = anel('rl-minutos', 'Minuto', 12, 5, 74, 124, (n, confirmar) => selecionar('minuto', n, confirmar));
 
   const visor = no('text', { x: C, y: C - 14, class: 'rl-visor', 'aria-live': 'polite' }, svg);
 
@@ -79,7 +132,7 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
   const erro = document.createElement('div');
   erro.className = 'rl-erro';
   erro.setAttribute('aria-live', 'polite');
-  campo.appendChild(erro);
+  painel.appendChild(erro);
 
   function marcar(itens, indice) {
     itens.forEach(function (e, i) {
@@ -102,20 +155,38 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
   const inicial = valor.value.match(/^([01]\d|2[0-3]):([0-5]\d)/);
   if (inicial) { hora = Number(inicial[1]); minuto = Number(inicial[2]); }
   mostrar();
-  valor.type = 'hidden';
+  valor.type = 'text';
+  valor.readOnly = true;
+  valor.placeholder = 'Selecione a hora';
+  valor.setAttribute('aria-controls', painel.id);
 
   const limpar = document.createElement('button');
   limpar.type = 'button';
   limpar.className = 'btn btn-sm btn-outline-secondary rl-limpar';
   limpar.textContent = 'Limpar hora';
-  limpar.addEventListener('click', function () { hora = null; minuto = null; mostrar(); horas[0].focus(); });
-  campo.appendChild(limpar);
+  limpar.addEventListener('click', function () { hora = null; minuto = null; mostrar(); fecharPainel(false); abrir.focus(); });
+  painel.appendChild(limpar);
+  const concluir = document.createElement('button');
+  concluir.type = 'button';
+  concluir.className = 'btn btn-sm btn-outline-secondary rl-concluir';
+  concluir.textContent = 'Concluir';
+  concluir.addEventListener('click', function () {
+    if ((hora === null) !== (minuto === null)) {
+      erro.textContent = hora === null ? 'Escolha a hora no anel externo' : 'Escolha os minutos no anel interno';
+      (hora === null ? horas : minutos)[0].focus();
+      return;
+    }
+    fecharPainel(false);
+    abrir.focus();
+  });
+  painel.appendChild(concluir);
 
   const form = campo.closest('form');
   if (form) form.addEventListener('submit', function (k) {
     const comecou = hora !== null || minuto !== null;
     if (!valor.value && (comecou || 'obrigatorio' in campo.dataset)) {
       k.preventDefault();
+      abrirPainel();
       (hora === null ? horas : minutos)[0].focus();
       erro.textContent = hora === null ? 'Escolha a hora no anel externo' : 'Escolha os minutos no anel interno';
     }
