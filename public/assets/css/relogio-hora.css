@@ -10,9 +10,11 @@
   .rl-op path, .rl-op circle { stroke: #fff; stroke-width: 2; }
   .rl-op text, .rl-visor { text-anchor: middle; dominant-baseline: central; fill: #16181d; font-variant-numeric: tabular-nums; }
   .rl-horas path { fill: var(--rl-hora); }
-  .rl-horas text { font-size: 15px; font-weight: 600; }
+  .rl-horas text { font-size: 11px; font-weight: 600; }
   .rl-minutos path { fill: var(--rl-min); }
-  .rl-minutos text { font-size: 14px; }
+  .rl-minutos text { font-size: 11px; }
+  .rl-minutos-exatos path { fill: #edf0f4; stroke-width: .7; }
+  .rl-minutos-exatos text { font-size: 6px; pointer-events: none; }
   .rl-visor { font-size: 32px; font-weight: 600; }
   .rl-ajuste circle { fill: var(--rl-hora); }
   .rl-ajuste text { font-size: 20px; }
