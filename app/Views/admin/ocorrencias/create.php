@@ -1,7 +1,6 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
 
-<div style="max-width: 76rem; margin-inline: auto;">
 <div class="mb-4">
     <a href="<?= base_url('painel/ocorrencias') ?>" class="text-muted text-decoration-none" style="font-size: .85rem;">
         <i class="bi bi-arrow-left"></i> Voltar à Listagem
@@ -108,6 +107,5 @@
         <a href="<?= base_url('painel/ocorrencias') ?>" class="btn-ovpdh-dark">Cancelar</a>
     </div>
 </form>
-</div>
 
 <?= $this->endSection() ?>
