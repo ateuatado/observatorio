@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/bootstrap-icons.min.css') ?>">
     <!-- OVPDH Custom CSS -->
     <link rel="stylesheet" href="<?= base_url('assets/css/ovpdh.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/layouts.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/layouts.css') ?>?v=<?= (int) filemtime(FCPATH . 'assets/css/layouts.css') ?>">
 
     <?= $this->renderSection('head') ?>
 </head>
