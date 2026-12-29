@@ -1,4 +1,7 @@
 <?= $this->extend('layouts/admin') ?>
+<?= $this->section('head') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/relogio-hora.css') ?>?v=<?= (int) filemtime(FCPATH . 'assets/css/relogio-hora.css') ?>">
+<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
 <div class="mb-4">
@@ -53,7 +56,9 @@
             </div>
             <div class="col-md-6">
                 <label for="hora_ocorrencia">Hora Aproximada</label>
-                <input type="time" name="hora_ocorrencia" id="hora_ocorrencia" class="form-control" value="<?= old('hora_ocorrencia', $ocorrencia['hora_ocorrencia']) ?>">
+                <div class="rl-campo" data-relogio>
+                <input type="time" name="hora_ocorrencia" id="hora_ocorrencia" data-relogio-input class="form-control" value="<?= old('hora_ocorrencia', $ocorrencia['hora_ocorrencia']) ?>">
+                </div>
             </div>
         </div>
     </div>
@@ -108,4 +113,8 @@
     </div>
 </form>
 
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script src="<?= base_url('assets/js/relogio-hora.js') ?>?v=<?= (int) filemtime(FCPATH . 'assets/js/relogio-hora.js') ?>"></script>
 <?= $this->endSection() ?>

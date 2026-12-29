@@ -1,0 +1,22 @@
+
+  .rl-campo { --rl-cor: #b4232a; --rl-hora: #eef1f5; --rl-min: #f8f9fb; --rl-sobre: #f8dfe0; }
+  .rl-rotulo { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+  .rl-svg { display: block; width: 100%; max-width: 360px; margin: 0 auto; user-select: none; -webkit-user-select: none; touch-action: manipulation; font-family: inherit; }
+  .rl-op { cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; }
+  .rl-op path, .rl-op circle { stroke: #fff; stroke-width: 2; }
+  .rl-op text, .rl-visor { text-anchor: middle; dominant-baseline: central; fill: #16181d; font-variant-numeric: tabular-nums; }
+  .rl-horas path { fill: var(--rl-hora); }
+  .rl-horas text { font-size: 15px; font-weight: 600; }
+  .rl-minutos path { fill: var(--rl-min); }
+  .rl-minutos text { font-size: 14px; }
+  .rl-visor { font-size: 32px; font-weight: 600; }
+  .rl-ajuste circle { fill: var(--rl-hora); }
+  .rl-ajuste text { font-size: 20px; }
+  @media (hover: hover) { .rl-op:hover path, .rl-op:hover circle { fill: var(--rl-sobre); } }
+  .rl-op[aria-checked="true"] path { fill: var(--rl-cor); }
+  .rl-op[aria-checked="true"] text { fill: #fff; font-weight: 700; }
+  .rl-op:focus-visible path, .rl-op:focus-visible circle { stroke: #16181d; stroke-width: 3; }
+  .rl-erro { margin-top: 10px; min-height: 20px; text-align: center; font-size: 14px; color: #b42318; }
+  
+.rl-limpar { display: block; margin: .5rem auto 0; }
+.rl-instrucoes { color: #555; font-size: .875rem; margin: .5rem 0; }
