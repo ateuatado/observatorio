@@ -14,10 +14,12 @@
 <body class="ovpdh-internal">
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
     <header class="internal-header">
-        <a class="internal-brand" href="<?= base_url('painel') ?>">OVPDH <span>Painel</span></a>
-        <button class="internal-menu-toggle" type="button" aria-controls="menu-interno" aria-expanded="false">Menu</button>
-        <div id="menu-interno"><?php echo view('components/internal_nav'); ?></div>
-        <a href="<?= base_url('logout') ?>">Sair</a>
+        <div class="internal-header-inner">
+            <a class="internal-brand" href="<?= base_url('painel') ?>">OVPDH <span>Painel</span></a>
+            <button class="internal-menu-toggle" type="button" aria-controls="menu-interno" aria-expanded="false">Menu</button>
+            <div id="menu-interno"><?= view('components/internal_nav') ?></div>
+            <a class="internal-logout" href="<?= base_url('logout') ?>">Sair</a>
+        </div>
     </header>
     <main id="conteudo-principal" class="internal-main">
         <?= view('components/breadcrumb', ['breadcrumbs' => $breadcrumbs ?? []]) ?>
