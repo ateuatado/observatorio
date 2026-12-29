@@ -29,6 +29,7 @@
                 <div class="sigla">OVPDH</div>
                 <div class="nome">Observatório de Violência<br>Policial e DH — PUC São Paulo</div>
             </div>
+            <button type="button" class="btn btn-sm text-white ms-auto d-lg-none" id="sidebarClose" aria-label="Fechar menu"><i class="bi bi-x-lg"></i></button>
         </div>
 
         <!-- Navigation -->
@@ -119,16 +120,17 @@
         <!-- TOPBAR -->
         <header class="admin-topbar">
             <div class="d-flex align-items-center gap-3">
-                <button class="btn btn-sm border-0 d-lg-none" id="sidebarToggle" style="background:rgba(0,0,0,.05);">
+                <button class="btn btn-sm border-0 d-lg-none" id="sidebarToggle" type="button" aria-label="Abrir menu" aria-controls="adminSidebar" aria-expanded="false" style="background:rgba(0,0,0,.05);">
                     <i class="bi bi-list fs-5"></i>
                 </button>
-                <div class="topbar-breadcrumb">
+                <span class="fw-bold d-lg-none">OVPDH</span>
+                <div class="topbar-breadcrumb d-none d-lg-block">
                     <a href="<?= base_url('painel/dashboard') ?>" style="color:inherit;">Painel</a>
                     <span class="mx-2 text-muted">/</span>
                     <span class="current"><?= esc($pageTitle ?? ($title ?? 'Dashboard')) ?></span>
                 </div>
             </div>
-            <div class="topbar-actions">
+            <div class="topbar-actions d-none d-lg-flex">
                 <span class="badge rounded-pill" style="background:rgba(192,39,45,.1); color:var(--ovpdh-vermelho); font-size:.7rem; padding:.3rem .7rem;">
                     <i class="bi bi-circle-fill me-1" style="font-size:.45rem;"></i>
                     Sistema Online
@@ -183,7 +185,16 @@
 <script>
 // Sidebar toggle mobile
 document.getElementById('sidebarToggle')?.addEventListener('click', function() {
-    document.getElementById('adminSidebar').classList.toggle('show');
+    const isOpen = document.getElementById('adminSidebar').classList.toggle('show');
+    this.setAttribute('aria-expanded', String(isOpen));
+    this.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+});
+document.getElementById('sidebarClose')?.addEventListener('click', function() {
+    document.getElementById('adminSidebar').classList.remove('show');
+    const toggle = document.getElementById('sidebarToggle');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Abrir menu');
+    toggle.focus();
 });
 </script>
 <?= $this->renderSection('scripts') ?>

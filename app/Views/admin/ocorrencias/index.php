@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
         <h1 class="page-title-admin">Registro de <span>Ocorrências</span></h1>
         <p class="text-muted mb-0">Gerencie todos os casos de violência policial registrados.</p>
@@ -27,6 +27,9 @@
     </form>
 </div>
 
+<?php if (empty($ocorrencias)): ?>
+<div class="form-section text-center text-muted">Nenhuma ocorrência encontrada.</div>
+<?php else: ?>
 <div class="table-ovpdh">
     <div class="table-responsive">
         <table class="table align-middle">
@@ -67,15 +70,11 @@
                     </td>
                 </tr>
                 <?php endforeach; ?>
-                <?php if (empty($ocorrencias)): ?>
-                <tr>
-                    <td colspan="7" class="text-center py-4 text-muted">Nenhuma ocorrência encontrada.</td>
-                </tr>
-                <?php endif; ?>
             </tbody>
         </table>
     </div>
 </div>
+<?php endif; ?>
 
 <div class="mt-3">
     <?= $pager->links() ?>
