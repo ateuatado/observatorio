@@ -38,6 +38,7 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
       minuto = anterior ? Number(anterior[2]) : null;
       mostrar();
     }
+    fecharAmpliacao();
     painel.hidden = true;
     abrir.setAttribute('aria-expanded', 'false');
   }
@@ -69,9 +70,93 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
 
   const instrucoes = document.createElement('p');
   instrucoes.className = 'rl-instrucoes';
-  instrucoes.textContent = 'Escolha a hora nas faixas externas e o minuto nas internas. Os números pequenos permitem escolher cada minuto.';
+  instrucoes.textContent = 'Escolha a hora nas faixas externas e o minuto nas internas. No celular, mantenha o dedo sobre uma região para ampliá-la.';
   painel.appendChild(instrucoes);
   const svg = no('svg', { viewBox: '0 0 360 360', class: 'rl-svg', role: 'group', 'aria-label': 'Selecionar hora aproximada' }, painel);
+  const ampliacao = document.createElement('div');
+  ampliacao.className = 'rl-ampliacao';
+  ampliacao.hidden = true;
+  painel.appendChild(ampliacao);
+
+  function fecharAmpliacao() {
+    ampliacao.hidden = true;
+    ampliacao.replaceChildren();
+    svg.removeAttribute('hidden');
+  }
+
+  function ampliarRegiao(x, y) {
+    const caixa = svg.getBoundingClientRect();
+    if (!caixa.width || !caixa.height) return;
+    const posX = (x - caixa.left) * 360 / caixa.width;
+    const posY = (y - caixa.top) * 360 / caixa.height;
+    const tamanho = 120;
+    const copia = svg.cloneNode(true);
+    copia.setAttribute('viewBox', `${posX - tamanho / 2} ${posY - tamanho / 2} ${tamanho} ${tamanho}`);
+    copia.setAttribute('aria-label', 'Região ampliada do relógio');
+    copia.removeAttribute('hidden');
+    const dica = document.createElement('p');
+    dica.className = 'rl-instrucoes';
+    dica.textContent = 'Região ampliada: solte o dedo e toque no número desejado.';
+    const voltar = document.createElement('button');
+    voltar.type = 'button';
+    voltar.className = 'btn btn-sm btn-outline-secondary rl-voltar';
+    voltar.textContent = 'Voltar ao relógio';
+    voltar.addEventListener('click', fecharAmpliacao);
+    function escolherAmpliado(e) {
+      const opcao = e.target.closest('[data-rl-op]');
+      if (!opcao || !copia.contains(opcao)) return;
+      const original = svg.querySelector(`[data-rl-op="${opcao.getAttribute('data-rl-op')}"]`);
+      if (!original) return;
+      e.preventDefault();
+      e.stopPropagation();
+      fecharAmpliacao();
+      original.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+    copia.addEventListener('click', escolherAmpliado);
+    copia.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') escolherAmpliado(e);
+    });
+    ampliacao.replaceChildren(dica, copia, voltar);
+    svg.setAttribute('hidden', '');
+    ampliacao.hidden = false;
+  }
+
+  let pressao = null;
+  let ignorarCliqueAte = 0;
+  svg.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch' || !e.target.closest('[data-rl-op]')) return;
+    const inicio = { x: e.clientX, y: e.clientY, id: e.pointerId, pronta: false };
+    pressao = inicio;
+    inicio.timer = setTimeout(function () { inicio.pronta = true; }, 550);
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (pressao && e.pointerId === pressao.id && Math.hypot(e.clientX - pressao.x, e.clientY - pressao.y) > 12) {
+      clearTimeout(pressao.timer);
+      pressao = null;
+    }
+  });
+  svg.addEventListener('pointercancel', function () {
+    if (pressao) clearTimeout(pressao.timer);
+    pressao = null;
+  });
+  svg.addEventListener('pointerup', function (e) {
+    if (!pressao || e.pointerId !== pressao.id) return;
+    const inicio = pressao;
+    clearTimeout(inicio.timer);
+    pressao = null;
+    if (!inicio.pronta) return;
+    e.preventDefault();
+    ignorarCliqueAte = Date.now() + 500;
+    ampliarRegiao(inicio.x, inicio.y);
+  });
+  svg.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('click', function (e) {
+    if (Date.now() < ignorarCliqueAte && !ampliacao.contains(e.target)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      ignorarCliqueAte = 0;
+    }
+  }, true);
 
   // Cria um anel com fatias clicáveis; a primeira fica no topo
   function anel(classe, nome, qtd, passo, r1, r2, escolher, inicio = 0, valorNoIndice = null, deslocamento = 0) {
@@ -81,6 +166,7 @@ document.querySelectorAll('[data-relogio]').forEach(function (campo) {
     for (let i = 0; i < qtd; i++) {
       const giro = 360 / qtd, n = valorEm(i), angulo = i * giro + deslocamento;
       const op = no('g', { class: 'rl-op', role: 'radio', 'aria-label': nome + ' ' + p(n) }, g);
+      op.setAttribute('data-rl-op', classe + '-' + n);
       no('path', { d: fatia(r1, r2, angulo - giro / 2, angulo + giro / 2) }, op);
       const [x, y] = ponto((r1 + r2) / 2, angulo).split(' ');
       no('text', { x: x, y: y }, op, p(n));

@@ -6,6 +6,8 @@
   .rl-painel[hidden] { display: none; }
   .rl-rotulo { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
   .rl-svg { display: block; width: 100%; max-width: 360px; margin: 0 auto; user-select: none; -webkit-user-select: none; touch-action: manipulation; font-family: inherit; }
+  .rl-svg[hidden], .rl-ampliacao[hidden] { display: none; }
+  .rl-voltar { display: block; margin: .75rem auto 0; }
   .rl-op { cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; }
   .rl-op path, .rl-op circle { stroke: #fff; stroke-width: 2; }
   .rl-op text, .rl-visor { text-anchor: middle; dominant-baseline: central; fill: #16181d; font-variant-numeric: tabular-nums; }
