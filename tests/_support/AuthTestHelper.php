@@ -21,7 +21,7 @@ trait AuthTestHelper
     /**
      * @param array<string, mixed> $attributes
      */
-    protected function createTestUser(string $group = 'voluntario', array $attributes = []): User
+    protected function createTestUser(string $group = 'usuario', array $attributes = []): User
     {
         $suffix = bin2hex(random_bytes(6));
         $user   = new User(array_merge([
@@ -52,7 +52,7 @@ trait AuthTestHelper
     /**
      * @param array<string, mixed> $attributes
      */
-    protected function actingAsTestUser(string $group = 'voluntario', array $attributes = []): User
+    protected function actingAsTestUser(string $group = 'usuario', array $attributes = []): User
     {
         $user = $this->createTestUser($group, $attributes);
         $this->actingAs($user);

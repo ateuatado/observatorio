@@ -29,60 +29,64 @@ $routes->get('pucsp', function() {
 service('auth')->routes($routes);
 
 // =====================================================================
-// ÁREA RESTRITA — requer login
+// PAINEL INTERNO — requer sessão e autorização por rota/ocorrência
 // =====================================================================
 $routes->group('painel', ['filter' => 'session'], function($routes) {
 
-    // Dashboard
-    $routes->get('/', 'Admin\Dashboard::index');
-    $routes->get('dashboard', 'Admin\Dashboard::index');
+    // Visão geral
+    $routes->get('/', 'Painel\Dashboard::index');
+    $routes->get('dashboard', static fn () => redirect()->to('/painel'));
 
-    // Ocorrências
+    // Documentação de ocorrências
     $routes->get('ocorrencias', 'Admin\Ocorrencias::index');
     $routes->get('ocorrencias/nova', 'Admin\Ocorrencias::create', ['filter' => 'permission:ocorrencias.create']);
     $routes->post('ocorrencias/nova', 'Admin\Ocorrencias::store', ['filter' => 'permission:ocorrencias.create']);
-    $routes->get('ocorrencias/(:num)', 'Admin\Ocorrencias::show/$1');
-    $routes->get('ocorrencias/(:num)/editar', 'Admin\Ocorrencias::edit/$1', ['filter' => 'permission:ocorrencias.edit']);
-    $routes->post('ocorrencias/(:num)/editar', 'Admin\Ocorrencias::update/$1', ['filter' => 'permission:ocorrencias.edit']);
-    $routes->post('ocorrencias/(:num)/status', 'Admin\Ocorrencias::updateStatus/$1', ['filter' => 'permission:ocorrencias.review']);
+    $routes->get('ocorrencias/(:num)', 'Admin\Ocorrencias::show/$1', ['filter' => 'occurrence-access:view,3']);
+    $routes->get('ocorrencias/(:num)/editar', 'Admin\Ocorrencias::edit/$1', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/editar', 'Admin\Ocorrencias::update/$1', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/status', 'Admin\Ocorrencias::updateStatus/$1', ['filter' => 'occurrence-access:review,3']);
 
-    // Vítimas
-    $routes->get('vitimas', 'Admin\Vitimas::index');
-    $routes->get('vitimas/nova', 'Admin\Vitimas::create', ['filter' => 'permission:ocorrencias.create']);
-    $routes->post('vitimas/nova', 'Admin\Vitimas::store', ['filter' => 'permission:ocorrencias.create']);
-    $routes->get('vitimas/(:num)/editar', 'Admin\Vitimas::edit/$1', ['filter' => 'permission:ocorrencias.edit']);
-    $routes->post('vitimas/(:num)/editar', 'Admin\Vitimas::update/$1', ['filter' => 'permission:ocorrencias.edit']);
+    // Os cadastros legados expõem dados entre ocorrências e serão substituídos
+    // pela ficha integrada, com autorização por ocorrência e auditoria.
 
-    // Agressores
-    $routes->get('agressores', 'Admin\Agressores::index');
-    $routes->get('agressores/novo', 'Admin\Agressores::create', ['filter' => 'permission:ocorrencias.create']);
-    $routes->post('agressores/novo', 'Admin\Agressores::store', ['filter' => 'permission:ocorrencias.create']);
-    $routes->get('agressores/(:num)/editar', 'Admin\Agressores::edit/$1', ['filter' => 'permission:ocorrencias.edit']);
-    $routes->post('agressores/(:num)/editar', 'Admin\Agressores::update/$1', ['filter' => 'permission:ocorrencias.edit']);
-
-    // Revisão e Curadoria
-    $routes->get('revisao', 'Admin\Revisao::index', ['filter' => 'permission:ocorrencias.review']);
-    $routes->get('revisao/(:num)', 'Admin\Revisao::show/$1', ['filter' => 'permission:ocorrencias.review']);
-    $routes->post('revisao/(:num)/acao', 'Admin\Revisao::acao/$1', ['filter' => 'permission:ocorrencias.review']);
+    // Curadoria. O prefixo "revisao" antigo permanece apenas como atalho.
+    $routes->get('curadoria', 'Admin\Revisao::index', ['filter' => 'permission:ocorrencias.review']);
+    $routes->get('curadoria/(:num)', 'Admin\Revisao::show/$1', ['filter' => 'occurrence-access:review,3']);
+    $routes->post('curadoria/(:num)/acao', 'Admin\Revisao::acao/$1', ['filter' => 'occurrence-access:review,3']);
+    $routes->get('revisao', static fn () => redirect()->to('/painel/curadoria'));
+    $routes->get('revisao/(:num)', static fn (int $id) => redirect()->to('/painel/curadoria/' . $id));
+    $routes->post('revisao/(:num)/acao', 'Admin\Revisao::acao/$1', ['filter' => 'occurrence-access:review,3']);
 
     // Relatórios
     $routes->get('relatorios', 'Admin\Relatorios::index', ['filter' => 'permission:relatorios.view']);
 
-    // Administração de Usuários (admin+)
-    $routes->get('usuarios', 'Admin\Usuarios::index', ['filter' => 'permission:users.manage']);
-    $routes->get('usuarios/novo', 'Admin\Usuarios::create', ['filter' => 'permission:users.create']);
+    // Administração de usuários. Os POSTs antigos são mantidos até os
+    // formulários administrativos migrarem para o prefixo canônico.
+    $routes->get('admin/usuarios', 'Admin\Usuarios::index', ['filter' => 'permission:users.manage']);
+    $routes->get('admin/usuarios/novo', 'Admin\Usuarios::create', ['filter' => 'permission:users.create']);
+    $routes->post('admin/usuarios/novo', 'Admin\Usuarios::store', ['filter' => 'permission:users.create']);
+    $routes->get('admin/usuarios/(:num)/editar', 'Admin\Usuarios::edit/$1', ['filter' => 'permission:users.edit']);
+    $routes->post('admin/usuarios/(:num)/editar', 'Admin\Usuarios::update/$1', ['filter' => 'permission:users.edit']);
+    $routes->post('admin/usuarios/(:num)/toggle', 'Admin\Usuarios::toggleStatus/$1', ['filter' => 'permission:users.edit']);
+    $routes->get('usuarios', static fn () => redirect()->to('/painel/admin/usuarios'));
+    $routes->get('usuarios/novo', static fn () => redirect()->to('/painel/admin/usuarios/novo'));
+    $routes->get('usuarios/(:num)/editar', static fn (int $id) => redirect()->to('/painel/admin/usuarios/' . $id . '/editar'));
     $routes->post('usuarios/novo', 'Admin\Usuarios::store', ['filter' => 'permission:users.create']);
-    $routes->get('usuarios/(:num)/editar', 'Admin\Usuarios::edit/$1', ['filter' => 'permission:users.edit']);
     $routes->post('usuarios/(:num)/editar', 'Admin\Usuarios::update/$1', ['filter' => 'permission:users.edit']);
     $routes->post('usuarios/(:num)/toggle', 'Admin\Usuarios::toggleStatus/$1', ['filter' => 'permission:users.edit']);
 
-    // Histórico (admin)
-    $routes->get('historico', 'Admin\Historico::index', ['filter' => 'permission:historico.manage']);
-    $routes->get('historico/novo', 'Admin\Historico::create', ['filter' => 'permission:historico.manage']);
+    // Gestão editorial
+    $routes->get('editorial/acervo', 'Admin\Historico::index', ['filter' => 'permission:historico.manage']);
+    $routes->get('editorial/acervo/novo', 'Admin\Historico::create', ['filter' => 'permission:historico.manage']);
+    $routes->post('editorial/acervo/novo', 'Admin\Historico::store', ['filter' => 'permission:historico.manage']);
+    $routes->get('historico', static fn () => redirect()->to('/painel/editorial/acervo'));
+    $routes->get('historico/novo', static fn () => redirect()->to('/painel/editorial/acervo/novo'));
     $routes->post('historico/novo', 'Admin\Historico::store', ['filter' => 'permission:historico.manage']);
 
-    // Produtos (admin)
-    $routes->get('produtos-admin', 'Admin\ProdutosAdmin::index', ['filter' => 'permission:produtos.manage']);
-    $routes->get('produtos-admin/novo', 'Admin\ProdutosAdmin::create', ['filter' => 'permission:produtos.manage']);
+    $routes->get('editorial/producoes', 'Admin\ProdutosAdmin::index', ['filter' => 'permission:produtos.manage']);
+    $routes->get('editorial/producoes/nova', 'Admin\ProdutosAdmin::create', ['filter' => 'permission:produtos.manage']);
+    $routes->post('editorial/producoes/nova', 'Admin\ProdutosAdmin::store', ['filter' => 'permission:produtos.manage']);
+    $routes->get('produtos-admin', static fn () => redirect()->to('/painel/editorial/producoes'));
+    $routes->get('produtos-admin/novo', static fn () => redirect()->to('/painel/editorial/producoes/nova'));
     $routes->post('produtos-admin/novo', 'Admin\ProdutosAdmin::store', ['filter' => 'permission:produtos.manage']);
 });

@@ -12,13 +12,15 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/bootstrap-icons.min.css') ?>">
     <!-- OVPDH Custom CSS -->
     <link rel="stylesheet" href="<?= base_url('assets/css/ovpdh.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/layouts.css') ?>">
 
     <?= $this->renderSection('head') ?>
 </head>
 <body>
+<a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-ovpdh">
+<nav class="navbar navbar-expand-lg navbar-ovpdh" aria-label="Navegação principal">
     <div class="container">
         <a class="navbar-brand" href="<?= base_url('/') ?>">
             <div class="brand-logo-text">
@@ -27,8 +29,8 @@
             </div>
         </a>
 
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPublic">
-            <i class="bi bi-list text-white fs-4"></i>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPublic" aria-controls="navbarPublic" aria-expanded="false" aria-label="Abrir ou fechar menu de navegação">
+            <i class="bi bi-list text-white fs-4" aria-hidden="true"></i>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarPublic">
@@ -54,7 +56,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('pucsp') ?>" target="_blank">
+                    <a class="nav-link" href="<?= base_url('pucsp') ?>" target="_blank" rel="noopener noreferrer">
                         <i class="bi bi-box-arrow-up-right me-1"></i>PUC São Paulo
                     </a>
                 </li>
@@ -75,7 +77,9 @@
 </nav>
 
 <!-- CONTENT -->
-<?= $this->renderSection('content') ?>
+<main id="conteudo-principal" tabindex="-1">
+    <?= $this->renderSection('content') ?>
+</main>
 
 <!-- FOOTER -->
 <footer class="footer-ovpdh">
@@ -111,7 +115,7 @@
             <div class="col-6 col-lg-2">
                 <div class="footer-heading">Institucional</div>
                 <ul class="list-unstyled d-flex flex-column gap-2">
-                    <li><a href="<?= base_url('pucsp') ?>" target="_blank">PUC São Paulo</a></li>
+                    <li><a href="<?= base_url('pucsp') ?>" target="_blank" rel="noopener noreferrer">PUC São Paulo</a></li>
                     <li><a href="#">Contato</a></li>
                     <li><a href="#">Política de Privacidade</a></li>
                     <li><a href="<?= base_url('login') ?>">Área Restrita</a></li>

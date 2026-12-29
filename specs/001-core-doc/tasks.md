@@ -49,37 +49,37 @@ Cada item segue `[ID] [P?] [US?] descrição com caminho`.
 
 ### Ambiente e banco de teste
 
-- [ ] T015 [US1] Criar grupo PostgreSQL de teste em `app/Config/Database.php`, sem credenciais versionadas.
-- [ ] T016 [US1] Documentar preparação do banco PostgreSQL/PostGIS de teste em `specs/001-core-doc/quickstart.md`.
-- [ ] T017 [P] [US1] Criar helper de fixtures/autenticação em `tests/_support/AuthTestHelper.php`.
-- [ ] T018 [P] [US1] Criar helper de limpeza transacional PostgreSQL em `tests/_support/PostgresTestCase.php`.
-- [ ] T019 [US1] Substituir testes de exemplo por teste de saúde PostgreSQL/PostGIS em `tests/database/PostgresHealthTest.php`.
+- [x] T015 [US1] Criar grupo PostgreSQL de teste em `app/Config/Database.php`, sem credenciais versionadas.
+- [x] T016 [US1] Documentar preparação do banco PostgreSQL/PostGIS de teste em `specs/001-core-doc/quickstart.md`.
+- [x] T017 [P] [US1] Criar helper de fixtures/autenticação em `tests/_support/AuthTestHelper.php`.
+- [x] T018 [P] [US1] Criar helper de limpeza transacional PostgreSQL em `tests/_support/PostgresTestCase.php`.
+- [x] T019 [US1] Substituir testes de exemplo por teste de saúde PostgreSQL/PostGIS em `tests/database/PostgresHealthTest.php`.
 
 ### Autorização e navegação
 
-- [ ] T020 [P] [US1] Revisar grupos e permissões canônicos em `app/Config/AuthGroups.php`.
-- [ ] T021 [P] [US1] Criar catálogo de permissões dos módulos em `app/Config/Permissions.php`.
-- [ ] T022 [US1] Criar serviço de autorização por ocorrência em `app/Services/Authorization/OccurrencePolicy.php`.
-- [ ] T023 [US1] Criar filtro para permissão e escopo de registro em `app/Filters/OccurrenceAccessFilter.php`.
-- [ ] T024 [US1] Registrar filtros e aliases em `app/Config/Filters.php`.
-- [ ] T025 [US1] Reorganizar grupos de rotas públicas e internas em `app/Config/Routes.php`, preservando URLs existentes por redirecionamento.
-- [ ] T026 [P] [US1] Criar teste de matriz de permissões em `tests/security/PermissionMatrixTest.php`.
-- [ ] T027 [P] [US1] Criar teste contra IDOR em ocorrências alheias em `tests/security/OccurrenceObjectAccessTest.php`.
+- [x] T020 [P] [US1] Revisar grupos e permissões canônicos em `app/Config/AuthGroups.php`.
+- [x] T021 [P] [US1] Criar catálogo de permissões dos módulos em `app/Config/Permissions.php`.
+- [x] T022 [US1] Criar serviço de autorização por ocorrência em `app/Services/Authorization/OccurrencePolicy.php`.
+- [x] T023 [US1] Criar filtro para permissão e escopo de registro em `app/Filters/OccurrenceAccessFilter.php`.
+- [x] T024 [US1] Registrar filtros e aliases em `app/Config/Filters.php`.
+- [x] T025 [US1] Reorganizar grupos de rotas públicas e internas em `app/Config/Routes.php`, preservando URLs existentes por redirecionamento.
+- [x] T026 [P] [US1] Criar teste de matriz de permissões em `tests/security/PermissionMatrixTest.php`.
+- [x] T027 [P] [US1] Criar testes contra IDOR em ocorrências alheias em `tests/security/OccurrenceObjectAccessTest.php` e `tests/security/OccurrenceRouteAccessTest.php`.
 
 ### Layouts e componentes
 
-- [ ] T028 [P] [US1] Criar layout de autenticação em `app/Views/layouts/auth.php`.
-- [ ] T029 [P] [US1] Criar layout interno em `app/Views/layouts/internal.php`.
+- [x] T028 [P] [US1] Criar layout de autenticação em `app/Views/layouts/auth.php`.
+- [x] T029 [P] [US1] Criar layout interno em `app/Views/layouts/internal.php`.
 - [ ] T030 [P] [US1] Revisar layout público em `app/Views/layouts/public.php`.
-- [ ] T031 [US1] Migrar login para o layout de autenticação em `app/Views/auth/login.php`.
-- [ ] T032 [P] [US1] Criar navegação interna por permissão em `app/Views/components/internal_nav.php`.
-- [ ] T033 [P] [US1] Criar breadcrumb em `app/Views/components/breadcrumb.php`.
-- [ ] T034 [P] [US1] Criar mensagens e erros de formulário em `app/Views/components/flash_messages.php` e `app/Views/components/validation_errors.php`.
-- [ ] T035 [P] [US1] Criar estilos dos layouts em `public/assets/css/layouts.css`.
-- [ ] T036 [P] [US1] Criar comportamento de navegação em `public/assets/js/navigation.js`, sem eventos inline.
-- [ ] T037 [US1] Migrar dashboard atual para `app/Controllers/Painel/Dashboard.php` e `app/Views/painel/dashboard.php`.
-- [ ] T038 [P] [US1] Testar renderização e menus por perfil em `tests/feature/LayoutAndNavigationTest.php`.
-- [ ] T039 [P] [US1] Testar login, logout e redirecionamento seguro em `tests/feature/AuthenticationFlowTest.php`.
+- [x] T031 [US1] Migrar login para o layout de autenticação em `app/Views/auth/login.php`.
+- [x] T032 [P] [US1] Criar navegação interna por permissão em `app/Views/components/internal_nav.php`.
+- [x] T033 [P] [US1] Criar breadcrumb em `app/Views/components/breadcrumb.php`.
+- [x] T034 [P] [US1] Criar mensagens e erros de formulário em `app/Views/components/flash_messages.php` e `app/Views/components/validation_errors.php`.
+- [x] T035 [P] [US1] Criar estilos dos layouts em `public/assets/css/layouts.css`.
+- [x] T036 [P] [US1] Criar comportamento de navegação em `public/assets/js/navigation.js`, sem eventos inline.
+- [x] T037 [US1] Migrar dashboard atual para `app/Controllers/Painel/Dashboard.php` e `app/Views/painel/dashboard.php`.
+- [x] T038 [P] [US1] Testar renderização e menus por perfil em `tests/feature/LayoutAndNavigationTest.php`.
+- [x] T039 [P] [US1] Testar login, logout e redirecionamento seguro em `tests/feature/AuthenticationFlowTest.php`.
 
 **Checkpoint US1**: fundação pronta; US2, partes visuais de US3 e conteúdo institucional de US5 podem avançar em paralelo.
 

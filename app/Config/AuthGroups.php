@@ -11,7 +11,7 @@ class AuthGroups extends ShieldAuthGroups
     /**
      * Grupo padrão para novos usuários registrados.
      */
-    public string $defaultGroup = 'voluntario';
+    public string $defaultGroup = 'usuario';
 
     /**
      * Grupos disponíveis no sistema OVPDH.
@@ -19,122 +19,80 @@ class AuthGroups extends ShieldAuthGroups
      * @var array<string, array<string, string>>
      */
     public array $groups = [
-        'superadmin' => [
-            'title'       => 'Super Administrador',
-            'description' => 'Controle total do sistema. Gerencia configurações, usuários e todos os módulos.',
+        'usuario' => [
+            'title'       => 'Usuário comum',
+            'description' => 'Documenta suas ocorrências e acompanha a curadoria. O escopo de cada registro é verificado separadamente.',
         ],
-        'admin' => [
+        'curador' => [
+            'title'       => 'Curador',
+            'description' => 'Documenta, revisa e publica ocorrências autorizadas. Não decide sobre registros de própria autoria.',
+        ],
+        'administrador' => [
             'title'       => 'Administrador',
-            'description' => 'Gerencia ocorrências, revisões, publicações e usuários comuns.',
+            'description' => 'Administra usuários, catálogos e conteúdo, além das atribuições de curadoria.',
         ],
-        'voluntario' => [
-            'title'       => 'Voluntário',
-            'description' => 'Cadastra e edita ocorrências. Não pode publicar — aguarda revisão.',
-        ],
-        'colaborador' => [
-            'title'       => 'Colaborador',
-            'description' => 'Revisa e comenta ocorrências cadastradas por voluntários.',
-        ],
-        'advogado' => [
-            'title'       => 'Advogado(a)',
-            'description' => 'Acessa dados jurídicos, exporta relatórios e acompanha processos.',
-        ],
-        'academico' => [
-            'title'       => 'Acadêmico(a)',
-            'description' => 'Acessa dados consolidados e gera relatórios para pesquisa.',
-        ],
-        'ativista' => [
-            'title'       => 'Ativista de Direitos Humanos',
-            'description' => 'Acesso de leitura a dados consolidados e publicados.',
+        'superadministrador' => [
+            'title'       => 'Superadministrador',
+            'description' => 'Administra configurações institucionais explicitamente concedidas; não herda acesso a ocorrências ou usuários.',
         ],
     ];
 
     /**
-     * Permissões disponíveis no sistema OVPDH.
+     * Permissões reconhecidas pelo Shield.
+     *
+     * O catálogo completo, com módulo e descrição, fica em Permissions.
+     *
+     * @var array<string, string>
      */
-    public array $permissions = [
-        // Admin
-        'admin.access'          => 'Acessa a área administrativa',
-        'admin.settings'        => 'Acessa configurações do sistema',
-
-        // Usuários
-        'users.manage'          => 'Gerencia todos os usuários',
-        'users.create'          => 'Cria novos usuários',
-        'users.edit'            => 'Edita usuários existentes',
-        'users.delete'          => 'Exclui usuários',
-
-        // Ocorrências
-        'ocorrencias.create'    => 'Cadastra novas ocorrências',
-        'ocorrencias.edit'      => 'Edita ocorrências existentes',
-        'ocorrencias.delete'    => 'Exclui ocorrências',
-        'ocorrencias.review'    => 'Revisa e aprova ocorrências',
-        'ocorrencias.publish'   => 'Publica ocorrências',
-        'ocorrencias.view_all'  => 'Visualiza todas as ocorrências (todos status)',
-
-        // Relatórios
-        'relatorios.view'       => 'Visualiza relatórios consolidados',
-        'relatorios.export'     => 'Exporta relatórios',
-
-        // Histórico e Produtos
-        'historico.manage'      => 'Gerencia o acervo histórico',
-        'produtos.manage'       => 'Gerencia publicações e produtos acadêmicos',
-    ];
+    public array $permissions = Permissions::CATALOG;
 
     /**
      * Matriz de permissões por grupo.
      */
     public array $matrix = [
-        'superadmin' => [
-            'admin.*',
-            'users.*',
-            'ocorrencias.*',
-            'relatorios.*',
-            'historico.*',
-            'produtos.*',
+        'usuario' => [
+            Permissions::OCORRENCIAS_CRIAR,
+            Permissions::OCORRENCIAS_EDITAR,
+            Permissions::OCORRENCIAS_ENVIAR_REVISAO,
         ],
-        'admin' => [
-            'admin.access',
-            'users.create',
-            'users.edit',
-            'users.delete',
-            'ocorrencias.create',
-            'ocorrencias.edit',
-            'ocorrencias.delete',
-            'ocorrencias.review',
-            'ocorrencias.publish',
-            'ocorrencias.view_all',
-            'relatorios.view',
-            'relatorios.export',
-            'historico.manage',
-            'produtos.manage',
+        'curador' => [
+            Permissions::OCORRENCIAS_CRIAR,
+            Permissions::OCORRENCIAS_EDITAR,
+            Permissions::OCORRENCIAS_ENVIAR_REVISAO,
+            Permissions::OCORRENCIAS_REVISAR,
+            Permissions::OCORRENCIAS_PUBLICAR,
+            Permissions::OCORRENCIAS_CONSULTAR_TODAS,
+            Permissions::OCORRENCIAS_ATRIBUIR,
+            Permissions::OCORRENCIAS_DESPUBLICAR,
+            Permissions::OCORRENCIAS_ARQUIVAR,
+            Permissions::OCORRENCIAS_LER_RESTRITAS,
+            Permissions::RELATORIOS_CONSULTAR,
         ],
-        'voluntario' => [
-            'admin.access',
-            'ocorrencias.create',
-            'ocorrencias.edit',
+        'administrador' => [
+            Permissions::ADMIN_ACESSAR,
+            Permissions::ADMIN_CONFIGURAR,
+            Permissions::USUARIOS_GERENCIAR,
+            Permissions::USUARIOS_CRIAR,
+            Permissions::USUARIOS_EDITAR,
+            Permissions::USUARIOS_DESATIVAR,
+            Permissions::OCORRENCIAS_CRIAR,
+            Permissions::OCORRENCIAS_EDITAR,
+            Permissions::OCORRENCIAS_EXCLUIR,
+            Permissions::OCORRENCIAS_ENVIAR_REVISAO,
+            Permissions::OCORRENCIAS_REVISAR,
+            Permissions::OCORRENCIAS_PUBLICAR,
+            Permissions::OCORRENCIAS_CONSULTAR_TODAS,
+            Permissions::OCORRENCIAS_ATRIBUIR,
+            Permissions::OCORRENCIAS_DESPUBLICAR,
+            Permissions::OCORRENCIAS_ARQUIVAR,
+            Permissions::OCORRENCIAS_LER_RESTRITAS,
+            Permissions::RELATORIOS_CONSULTAR,
+            Permissions::RELATORIOS_EXPORTAR,
+            Permissions::HISTORICO_GERENCIAR,
+            Permissions::PRODUTOS_GERENCIAR,
         ],
-        'colaborador' => [
-            'admin.access',
-            'ocorrencias.view_all',
-            'ocorrencias.review',
-            'relatorios.view',
-        ],
-        'advogado' => [
-            'admin.access',
-            'ocorrencias.view_all',
-            'relatorios.view',
-            'relatorios.export',
-        ],
-        'academico' => [
-            'admin.access',
-            'ocorrencias.view_all',
-            'relatorios.view',
-            'relatorios.export',
-        ],
-        'ativista' => [
-            'admin.access',
-            'ocorrencias.view_all',
-            'relatorios.view',
+        'superadministrador' => [
+            Permissions::ADMIN_CONFIGURAR,
         ],
     ];
 }

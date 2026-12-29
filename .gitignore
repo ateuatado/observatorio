@@ -127,3 +127,6 @@ _modules/*
 
 # Local database dumps and restoration material
 /bancos/
+
+# Saída local de diagnóstico PHP pode conter dados sensíveis do ambiente.
+/phpinfo.txt

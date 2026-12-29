@@ -59,13 +59,6 @@
             </a>
             <?php endif; ?>
 
-            <div class="sidebar-section-label mt-2">Cadastros</div>
-            <a href="<?= base_url('painel/vitimas') ?>" class="sidebar-link <?= str_contains(current_url(), '/vitimas') ? 'active' : '' ?>">
-                <i class="bi bi-person-heart"></i> Vítimas
-            </a>
-            <a href="<?= base_url('painel/agressores') ?>" class="sidebar-link <?= str_contains(current_url(), '/agressores') ? 'active' : '' ?>">
-                <i class="bi bi-shield-exclamation"></i> Agressores
-            </a>
 
             <?php if (auth()->user() && auth()->user()->can('relatorios.view')): ?>
             <div class="sidebar-section-label mt-2">Análise</div>

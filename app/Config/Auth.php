@@ -391,6 +391,15 @@ class Auth extends ShieldAuth
      */
     public ?string $DBGroup = null;
 
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (ENVIRONMENT === 'testing') {
+            $this->DBGroup = 'tests';
+        }
+    }
+
     /**
      * --------------------------------------------------------------------
      * Customize Name of Shield Tables
@@ -442,7 +451,19 @@ class Auth extends ShieldAuth
     public function loginRedirect(): string
     {
         $session = session();
-        $url     = $session->getTempdata('beforeLoginUrl') ?? setting('Auth.redirects')['login'];
+        $url = $session->getTempdata('beforeLoginUrl');
+        $base = parse_url((string) config('App')->baseURL);
+        $target = is_string($url) ? parse_url($url) : false;
+
+        if (! is_array($base) || ! is_array($target)
+            || ! isset($target['scheme'], $target['host'], $base['scheme'], $base['host'])
+            || strtolower($target['scheme']) !== strtolower($base['scheme'])
+            || strtolower($target['host']) !== strtolower($base['host'])
+            || ($target['port'] ?? null) !== ($base['port'] ?? null)
+            || isset($target['user']) || isset($target['pass'])
+            || str_contains($url, '\\')) {
+            $url = setting('Auth.redirects')['login'];
+        }
 
         return $this->getUrl($url);
     }

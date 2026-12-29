@@ -80,11 +80,11 @@ final class ExampleTest extends \Tests\Support\PostgresTestCase
 
     protected $migrate = true;
 
-    public function testVolunteerCanOpenTheWorkspace(): void
+    public function testUserCanOpenTheWorkspace(): void
     {
-        $user = $this->actingAsTestUser('voluntario');
+        $user = $this->actingAsTestUser('usuario');
 
-        $this->assertTrue($user->inGroup('voluntario'));
+        $this->assertTrue($user->inGroup('usuario'));
     }
 }
 ```

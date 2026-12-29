@@ -29,7 +29,7 @@ class Ocorrencias extends BaseController
         $query = $this->model->orderBy('created_at', 'DESC');
 
         // Voluntários veem apenas as próprias
-        if ($user->inGroup('voluntario')) {
+        if (! $user->can('ocorrencias.view_all')) {
             $query->where('user_id', $user->id);
         }
 

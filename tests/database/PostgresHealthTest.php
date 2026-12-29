@@ -37,6 +37,7 @@ final class PostgresHealthTest extends CIUnitTestCase
         )->getRowArray();
 
         $this->assertSame(4326, (int) ($spatial['srid'] ?? 0));
-        $testDatabase->close();
+        // O driver PostgreSQL pode reutilizar a conexão subjacente entre
+        // instâncias; o encerramento aqui invalidaria testes posteriores.
     }
 }
