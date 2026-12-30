@@ -6,7 +6,7 @@
 <div class="col-md-6"><div class="form-section h-100">
     <h2 class="h5"><?= esc($name) ?></h2>
     <p><?= esc($description) ?></p>
-    <p class="text-muted">Usado em: ficha de <?= str_starts_with($table, 'instituicao_') ? 'agentes ou instituições' : 'vítimas' ?><?= $restricted ? ' — seção restrita' : '' ?>.</p>
+    <p class="text-muted">Usado em: ficha de <?= isset(\Config\ViolationCatalogs::DEFINITIONS[$table]) ? 'violações' : (str_starts_with($table, 'instituicao_') ? 'agentes ou instituições' : 'vítimas') ?><?= $restricted ? ' — seção restrita' : '' ?>.</p>
     <a class="btn-ovpdh-outline" href="<?= base_url('painel/admin/catalogos/' . $table) ?>">Gerenciar opções</a>
 </div></div>
 <?php endforeach; ?>

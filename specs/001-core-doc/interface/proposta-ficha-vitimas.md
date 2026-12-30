@@ -2,7 +2,7 @@
 
 **Estado:** proposta para validação; não descreve funcionalidades já concluídas.
 
-**Implementação parcial:** a ficha foi ampliada com os nove catálogos recuperados, dados restritos para administradores autorizados e vínculos a violações já cadastradas. Permanecem em aberto o fluxo de vítimas coletivas, o cadastro detalhado de violações, a interpretação de desfecho, condições múltiplas e as decisões colegiadas de acesso. Esta seção distingue o que existe do restante da proposta.
+**Implementação parcial:** a ficha foi ampliada com os nove catálogos recuperados, dados restritos para administradores autorizados e vínculos a violações cadastradas no caso. A ficha detalhada de violações permite registrar conduta, enquadramento indicativo, meios e partes do corpo. Permanecem em aberto o fluxo de vítimas coletivas, a interpretação de desfecho, condições múltiplas e as decisões colegiadas de acesso. Esta seção distingue o que existe do restante da proposta.
 
 ## Objetivo e princípios
 
@@ -63,7 +63,7 @@ Na implementação parcial, informações de identificação não confirmada e o
 
 - Gênero, raça/cor e escolaridade podem usar os novos catálogos; os valores textuais anteriores são preservados quando não mapeados. Condição social e desfecho continuam como texto livre, enquanto suas definições não forem validadas.
 - A tabela legada já contém nome, idade, escolaridade, profissão e relato. A existência desses campos não garante proteção de acesso ou auditoria de leitura; revisar e migrar dados restritos antes de expor novas telas.
-- A ficha permite associar vítima a violações detalhadas já existentes no caso, preservando histórico de alterações. O cadastro detalhado de violações ainda precisa ser implementado; a informação textual do caso não gera automaticamente uma violação.
+- A ficha permite associar vítima a violações detalhadas já existentes no caso, preservando histórico de alterações. A informação textual do caso não gera automaticamente uma violação; ela deve ser cadastrada nos detalhes do caso.
 - Implementar campos ausentes por migrations aditivas, mantendo registros e identificadores. Distinguir `NULL` de respostas explícitas quando necessário para pesquisa.
 - Validar autorização por ocorrência, proteção CSRF, histórico das alterações, acesso restrito auditado e projeção pública sem dados identificáveis. Testar cadastro, edição, múltiplas vítimas, múltiplas violações, não informado, permissões e migração de valores legados.
 - Comparar a proposta com o banco e com os vocabulários do sistema anterior antes da importação; as imagens isoladas não mostram todos os valores ou regras do legado.

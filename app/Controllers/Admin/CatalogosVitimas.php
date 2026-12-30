@@ -8,6 +8,7 @@ use App\Controllers\BaseController;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Config\Database;
 use Config\VictimCatalogs;
+use Config\ViolationCatalogs;
 use DomainException;
 use RuntimeException;
 use Throwable;
@@ -21,14 +22,15 @@ final class CatalogosVitimas extends BaseController
     ];
     public function index(): string
     {
-        return view('admin/catalogos/index', ['title' => 'Catálogos — OVPDH', 'catalogos' => VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS]);
+        return view('admin/catalogos/index', ['title' => 'Catálogos — OVPDH', 'catalogos' => VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS + ViolationCatalogs::DEFINITIONS]);
     }
 
     public function show(string $table): string
     {
         $definition = $this->definition($table);
         $items = Database::connect()->table($table)->orderBy('nome')->get()->getResultArray();
-        $classes = $table === 'instituicao_tipos' ? Database::connect()->table('instituicao_classes')->orderBy('nome')->get()->getResultArray() : [];
+        $parentTable = ['instituicao_tipos' => 'instituicao_classes', 'tipos_juridicos' => 'classes_juridicas'][$table] ?? null;
+        $classes = $parentTable === null ? [] : Database::connect()->table($parentTable)->orderBy('nome')->get()->getResultArray();
         return view('admin/catalogos/show', ['title' => 'Catálogo — OVPDH', 'table' => $table, 'definition' => $definition, 'items' => $items, 'classes' => $classes]);
     }
 
@@ -54,17 +56,26 @@ final class CatalogosVitimas extends BaseController
         try {
             $before = null;
             if ($action === 'criar') {
-                $new = ['codigo' => 'manual_' . bin2hex(random_bytes(12)), 'nome' => $name, 'ativo' => true];
+                $integerActive = in_array($table, ['tipos_violencia', 'meios_instrumentos', 'lesoes_corpo'], true);
+                $new = ['codigo' => 'manual_' . bin2hex(random_bytes(12)), 'nome' => $name, 'ativo' => $integerActive ? 1 : true];
                 if ($table === 'instituicao_tipos') {
                     $parent = $this->request->getPost('instituicao_classe_id');
                     if (! is_string($parent) || ! ctype_digit($parent) || (int) $parent < 1 || $db->table('instituicao_classes')->where('id', (int) $parent)->where('ativo', true)->countAllResults() !== 1) throw new DomainException('Selecione uma instituição ativa.');
                     $new['instituicao_classe_id'] = (int) $parent;
                 }
+                if ($table === 'tipos_juridicos') {
+                    $parent = $this->request->getPost('classe_juridica_id');
+                    if ($parent !== '' && (! is_string($parent) || ! ctype_digit($parent) || (int) $parent < 1 || $db->table('classes_juridicas')->where('id', (int) $parent)->where('ativo', true)->countAllResults() !== 1)) throw new DomainException('Selecione uma classificação jurídica ativa.');
+                    $article = $this->request->getPost('artigo');
+                    if (! is_string($article) || mb_strlen($article) > 255) throw new DomainException('Confira o artigo informado.');
+                    $new['classe_juridica_id'] = $parent === '' ? null : (int) $parent;
+                    $new['artigo'] = trim($article) === '' ? null : trim($article);
+                }
                 if (! $db->table($table)->insert($new)) throw new RuntimeException('Não foi possível criar a opção.');
                 $id = (int) $db->insertID();
             } else {
                 $id = (int) $rawId;
-                $before = $db->query("SELECT id, codigo, nome, ativo FROM {$table} WHERE id = ? FOR UPDATE", [$id])->getRowArray();
+                $before = $db->query("SELECT * FROM {$table} WHERE id = ? FOR UPDATE", [$id])->getRowArray();
                 if ($before === null) throw PageNotFoundException::forPageNotFound();
                 if ($action === 'excluir') {
                     if (str_starts_with((string) $before['codigo'], 'legado_') || $this->isUsed($table, $id)) {
@@ -73,10 +84,19 @@ final class CatalogosVitimas extends BaseController
                     if (! $db->table($table)->where('id', $id)->delete()) throw new RuntimeException('Não foi possível excluir a opção.');
                     $new = null;
                 } else {
-                    if ($action === 'editar' && $name !== $before['nome'] && $this->isUsed($table, $id)) {
+                    if ($action === 'editar' && ($name !== $before['nome'] || $table === 'tipos_juridicos') && $this->isUsed($table, $id)) {
                         throw new DomainException('Esta opção já está em uso. Para preservar o histórico, inative-a e crie outra opção.');
                     }
-                    $update = $action === 'editar' ? ['nome' => $name] : ['ativo' => $action === 'ativar'];
+                    $integerActive = in_array($table, ['tipos_violencia', 'meios_instrumentos', 'lesoes_corpo'], true);
+                    $update = $action === 'editar' ? ['nome' => $name] : ['ativo' => $integerActive ? (int) ($action === 'ativar') : $action === 'ativar'];
+                    if ($action === 'editar' && $table === 'tipos_juridicos') {
+                        $article = $this->request->getPost('artigo');
+                        $parent = $this->request->getPost('classe_juridica_id');
+                        if (! is_string($article) || mb_strlen($article) > 255) throw new DomainException('Confira o artigo informado.');
+                        if (! is_string($parent) || ($parent !== '' && (! ctype_digit($parent) || (int) $parent < 1 || $db->table('classes_juridicas')->where('id', (int) $parent)->countAllResults() !== 1))) throw new DomainException('Selecione uma classificação jurídica válida.');
+                        $update['artigo'] = trim($article) === '' ? null : trim($article);
+                        $update['classe_juridica_id'] = $parent === '' ? null : (int) $parent;
+                    }
                     if (! $db->table($table)->where('id', $id)->update($update)) throw new RuntimeException('Não foi possível alterar a opção.');
                     $new = $db->table($table)->where('id', $id)->get()->getRowArray();
                 }
@@ -100,12 +120,18 @@ final class CatalogosVitimas extends BaseController
 
     private function definition(string $table): array
     {
-        return (VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS)[$table] ?? throw PageNotFoundException::forPageNotFound();
+        return (VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS + ViolationCatalogs::DEFINITIONS)[$table] ?? throw PageNotFoundException::forPageNotFound();
     }
 
     private function isUsed(string $table, int $id): bool
     {
         $db = Database::connect();
+        $violationFields = ['tipos_violencia' => 'tipo_violencia_id', 'condutas' => 'conduta_id', 'classes_juridicas' => 'classe_juridica_id', 'tipos_juridicos' => 'tipo_juridico_id'];
+        if (isset($violationFields[$table]) && $db->table('violacoes')->where($violationFields[$table], $id)->countAllResults() > 0) return true;
+        if ($table === 'classes_juridicas' && $db->table('tipos_juridicos')->where('classe_juridica_id', $id)->countAllResults() > 0) return true;
+        if ($table === 'meios_instrumentos' && $db->table('violacao_meios_instrumentos')->where('meio_instrumento_id', $id)->countAllResults() > 0) return true;
+        if ($table === 'lesoes_corpo' && $db->table('violacao_lesoes_corpo')->where('lesao_corpo_id', $id)->countAllResults() > 0) return true;
+        if ($table === 'tipos_violencia' && $db->table('ocorrencia_tipos_violencia')->where('tipo_violencia_id', $id)->countAllResults() > 0) return true;
         if ($table === 'instituicao_classes' && ($db->table('instituicao_tipos')->where('instituicao_classe_id', $id)->countAllResults() > 0 || $db->table('agressores')->where('instituicao_classe_id', $id)->countAllResults() > 0)) return true;
         if ($table === 'instituicao_tipos' && $db->table('agressores')->where('instituicao_tipo_id', $id)->countAllResults() > 0) return true;
         foreach ([['vitimas', VictimCatalogs::PUBLIC_FIELDS], ['vitima_perfil_restrito', VictimCatalogs::RESTRICTED_FIELDS]] as [$target, $fields]) {

@@ -51,9 +51,18 @@
             </div>
         </div>
 
+        <div class="form-section">
+            <h2 class="form-section-title"><span>2</span> Violações do caso</h2>
+            <?php if ($podeEditar): ?><a class="btn-ovpdh-outline mb-3" href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/violacoes/nova') ?>">Adicionar violação</a><?php endif; ?>
+            <?php if (empty($violacoes)): ?><p class="text-muted mb-0">Nenhuma violação detalhada cadastrada.</p><?php else: ?>
+            <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Registro</th><th>Violação</th><th>Conduta</th><th>Ações</th></tr></thead><tbody>
+            <?php foreach ($violacoes as $v): ?><tr><td>#<?= (int) $v['id'] ?></td><td><?= esc($v['tipo'] ?: 'Não informada') ?></td><td><?= esc($v['conduta'] ?: 'Não informada') ?></td><td><a href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/violacoes/' . $v['id']) ?>">Consultar</a><?php if ($podeEditar): ?> · <a href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/violacoes/' . $v['id'] . '/editar') ?>">Editar</a><?php endif; ?></td></tr><?php endforeach; ?>
+            </tbody></table></div><?php endif; ?>
+        </div>
+
         <!-- Vítimas vinculadas -->
         <div class="form-section">
-            <h2 class="form-section-title"><span>2</span> Vítimas do Caso</h2>
+            <h2 class="form-section-title"><span>3</span> Vítimas do Caso</h2>
             <?php if ($podeEditar): ?>
                 <a class="btn-ovpdh-outline mb-3" href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/vitimas/novo') ?>">Adicionar vítima</a>
             <?php endif; ?>
@@ -93,7 +102,7 @@
 
         <!-- Agressores vinculados -->
         <div class="form-section">
-            <h2 class="form-section-title"><span>3</span> Agressores (Agentes do Estado)</h2>
+            <h2 class="form-section-title"><span>4</span> Agressores (Agentes do Estado)</h2>
             <?php if ($podeEditar): ?>
                 <a class="btn-ovpdh-outline mb-3" href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/agentes/novo') ?>">Adicionar agente ou instituição</a>
             <?php endif; ?>

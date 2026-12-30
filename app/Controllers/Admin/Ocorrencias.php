@@ -92,6 +92,7 @@ class Ocorrencias extends BaseController
             'title'      => 'Ocorrência #' . $id . ' — OVPDH',
             'ocorrencia' => $ocorrencia,
             'vitimas'    => $victims,
+            'violacoes' => $db->table('violacoes v')->select('v.id, v.conduta, t.nome AS tipo')->join('tipos_violencia t', 't.id = v.tipo_violencia_id', 'left')->where('v.ocorrencia_id', $id)->orderBy('v.id')->get()->getResultArray(),
             'agressores' => $this->agressorModel->getByOcorrencia($id),
             'revisoes'   => $this->revisaoModel->getByOcorrencia($id),
             'user'       => auth()->user(),

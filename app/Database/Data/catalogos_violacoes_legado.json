@@ -1,0 +1,1060 @@
+{
+  "ovpdh_juridicoclasse": [
+    {
+      "id": 1,
+      "nome": "Crimes contra a vida (CP)"
+    },
+    {
+      "id": 2,
+      "nome": "Crimes de lesão corporal (CP)"
+    },
+    {
+      "id": 3,
+      "nome": "Crimes de periclitação da vida e da saúde (CP)"
+    },
+    {
+      "id": 4,
+      "nome": "Violência doméstica (Lei 11340/06)"
+    },
+    {
+      "id": 5,
+      "nome": "Crimes contra a honra (CP)"
+    },
+    {
+      "id": 6,
+      "nome": "Crimes contra a liberdade pessoal (CP)"
+    },
+    {
+      "id": 7,
+      "nome": "Crime de extorsão (CP)"
+    },
+    {
+      "id": 8,
+      "nome": "Crimes de dano (CP)"
+    },
+    {
+      "id": 9,
+      "nome": "Crimes contra o sentimento religioso (CP)"
+    },
+    {
+      "id": 10,
+      "nome": "Crimes contra a liberdade sexual (CP)"
+    },
+    {
+      "id": 11,
+      "nome": "Crimes de perigo comum (CP)"
+    },
+    {
+      "id": 13,
+      "nome": "Crimes contra a fé pública (CP)"
+    },
+    {
+      "id": 12,
+      "nome": "Crimes contra a paz pública (CP)"
+    },
+    {
+      "id": 14,
+      "nome": "Crimes contra a administração em geral (CP)"
+    },
+    {
+      "id": 15,
+      "nome": "Crimes contra a administração da justiça (CP)"
+    },
+    {
+      "id": 16,
+      "nome": "Crimes de tortura (Lei 9.455/1997)"
+    },
+    {
+      "id": 17,
+      "nome": "Crimes de abuso de autoridade (Lei 4.898/1965)"
+    },
+    {
+      "id": 18,
+      "nome": "Lei orgânica da magistratura (LC 35/1979)"
+    },
+    {
+      "id": 19,
+      "nome": "Deveres do Ministério Público (LC 734/1993)"
+    },
+    {
+      "id": 20,
+      "nome": "Abuso de autoridade do ECA (Lei 8.069/1990)"
+    },
+    {
+      "id": 21,
+      "nome": "Estatuto do índio (Lei 6.001/1973)"
+    },
+    {
+      "id": 22,
+      "nome": "CF 1988 - Cap. IV: dos índios"
+    },
+    {
+      "id": 23,
+      "nome": "CF 1988 - Cap. III: da educação"
+    },
+    {
+      "id": 24,
+      "nome": "Convenção contra o crime de genocídio"
+    },
+    {
+      "id": 25,
+      "nome": "CF 1988 - Cap. VII: fam, cri, adol, jovem e idoso"
+    },
+    {
+      "id": 26,
+      "nome": "Pacto Internacional e direitos econo/sociais/cultu"
+    }
+  ],
+  "ovpdh_meioinstrumento": [
+    {
+      "id": 1,
+      "nome": "Arma de fogo"
+    },
+    {
+      "id": 2,
+      "nome": "Fuzil"
+    },
+    {
+      "id": 3,
+      "nome": "Faca"
+    },
+    {
+      "id": 4,
+      "nome": "Torções / Estrangulamento"
+    },
+    {
+      "id": 5,
+      "nome": "Socos / Chutes"
+    },
+    {
+      "id": 6,
+      "nome": "Cães"
+    },
+    {
+      "id": 7,
+      "nome": "Cavalaria"
+    },
+    {
+      "id": 8,
+      "nome": "Bala de borracha"
+    },
+    {
+      "id": 9,
+      "nome": "Spray de pimenta"
+    },
+    {
+      "id": 10,
+      "nome": "Bomba de gás"
+    },
+    {
+      "id": 12,
+      "nome": "Coronhada"
+    },
+    {
+      "id": 13,
+      "nome": "Arma de choque"
+    },
+    {
+      "id": 14,
+      "nome": "Queda / Empurrão"
+    },
+    {
+      "id": 15,
+      "nome": "Tapa"
+    },
+    {
+      "id": 98,
+      "nome": "Outro"
+    },
+    {
+      "id": 11,
+      "nome": "Cassetete / Pau"
+    },
+    {
+      "id": 16,
+      "nome": "Atropelamento"
+    }
+  ],
+  "ovpdh_violacaotipo": [
+    {
+      "id": 1,
+      "nome": "Ameaça / Intimidação"
+    },
+    {
+      "id": 2,
+      "nome": "Agressão verbal (ofensa / humilhação)"
+    },
+    {
+      "id": 3,
+      "nome": "Agressão física (lesão corporal)"
+    },
+    {
+      "id": 4,
+      "nome": "Morte"
+    },
+    {
+      "id": 5,
+      "nome": "Tortura"
+    },
+    {
+      "id": 6,
+      "nome": "Massacre / Chacina"
+    },
+    {
+      "id": 7,
+      "nome": "Violação de direito político (reunião/ manifestação/ associação/ voto)"
+    },
+    {
+      "id": 8,
+      "nome": "Prisão ilegal"
+    },
+    {
+      "id": 9,
+      "nome": "Sequestro / Cárcere privado"
+    },
+    {
+      "id": 10,
+      "nome": "Violação de privacidade"
+    },
+    {
+      "id": 11,
+      "nome": "Invasão de domicílio"
+    },
+    {
+      "id": 12,
+      "nome": "Chantagem / Extorção"
+    },
+    {
+      "id": 13,
+      "nome": "Corrupção"
+    },
+    {
+      "id": 14,
+      "nome": "Dano ao patrimônio"
+    },
+    {
+      "id": 15,
+      "nome": "Roubo / Furto"
+    },
+    {
+      "id": 16,
+      "nome": "Assédio sexual"
+    },
+    {
+      "id": 17,
+      "nome": "Estupro"
+    },
+    {
+      "id": 18,
+      "nome": "Racismo"
+    },
+    {
+      "id": 19,
+      "nome": "Homofobia"
+    },
+    {
+      "id": 20,
+      "nome": "Discriminação religiosa"
+    },
+    {
+      "id": 21,
+      "nome": "Remoção / Expulsão"
+    },
+    {
+      "id": 22,
+      "nome": "Desaparecimento"
+    },
+    {
+      "id": 23,
+      "nome": "Omissão"
+    },
+    {
+      "id": 24,
+      "nome": "Sítio"
+    },
+    {
+      "id": 25,
+      "nome": "Alteração cena do crime / evidências"
+    },
+    {
+      "id": 98,
+      "nome": "Outra"
+    },
+    {
+      "id": 99,
+      "nome": "Dado ausente (bd antigo)"
+    },
+    {
+      "id": 26,
+      "nome": "Xenofobia"
+    }
+  ],
+  "ovpdh_conduta": [
+    {
+      "id": 1,
+      "nome": "Operação policial - Repressão a tráfico de drogas"
+    },
+    {
+      "id": 2,
+      "nome": "Operação policial - Reintegração de posse"
+    },
+    {
+      "id": 3,
+      "nome": "Operação policial - Repressão ao direito de reunião ou manifestação"
+    },
+    {
+      "id": 4,
+      "nome": "Operação policial - Infiltração de agente ou à paisana"
+    },
+    {
+      "id": 5,
+      "nome": "Operação policial - Blitz"
+    },
+    {
+      "id": 6,
+      "nome": "Operação policial - Outros"
+    },
+    {
+      "id": 7,
+      "nome": "Abordagem policial"
+    },
+    {
+      "id": 8,
+      "nome": "Abordagem policial – Perseguição"
+    },
+    {
+      "id": 9,
+      "nome": "Ação fora de serviço - Trabalho privado (bico policial)"
+    },
+    {
+      "id": 10,
+      "nome": "Ação fora de serviço - Reação a circunstância adversa"
+    },
+    {
+      "id": 11,
+      "nome": "Ação do Poder Judiciário"
+    },
+    {
+      "id": 12,
+      "nome": "Ação do Poder Legislativo"
+    },
+    {
+      "id": 13,
+      "nome": "Ação do Poder Executivo"
+    },
+    {
+      "id": 14,
+      "nome": "Ação da Administração Penal"
+    },
+    {
+      "id": 15,
+      "nome": "Perícia"
+    },
+    {
+      "id": 97,
+      "nome": "Não identificada"
+    },
+    {
+      "id": 98,
+      "nome": "Outra"
+    }
+  ],
+  "ovpdh_juridicotipo": [
+    {
+      "artigo": "Art. 121",
+      "id": 1,
+      "nome": "Homicídio simples",
+      "classe": 1
+    },
+    {
+      "artigo": "Art. 121 § 2º",
+      "id": 2,
+      "nome": "Homicídio qualificado",
+      "classe": 1
+    },
+    {
+      "artigo": "Art. 121 § 3º",
+      "id": 3,
+      "nome": "Homicídio culposo",
+      "classe": 1
+    },
+    {
+      "artigo": "Art.129",
+      "id": 4,
+      "nome": "Lesão corporal leve",
+      "classe": 2
+    },
+    {
+      "artigo": "Art. 129, § 1º",
+      "id": 5,
+      "nome": "Lesão corporal grave",
+      "classe": 2
+    },
+    {
+      "artigo": "Art. 129, § 2º",
+      "id": 6,
+      "nome": "Lesão corporal gravíssima",
+      "classe": 2
+    },
+    {
+      "artigo": "Art. 129, § 3º",
+      "id": 7,
+      "nome": "Lesão corporal seguida de morte",
+      "classe": 2
+    },
+    {
+      "artigo": "Art. 129, §6º",
+      "id": 8,
+      "nome": "Lesão corporal culposa",
+      "classe": 2
+    },
+    {
+      "artigo": "Art. 136",
+      "id": 9,
+      "nome": "Maus tratos",
+      "classe": 3
+    },
+    {
+      "artigo": "Art. 136, § 1º e 2º",
+      "id": 10,
+      "nome": "Maus tratos qualificado",
+      "classe": 3
+    },
+    {
+      "artigo": "Art. 5º Lei 11340/06",
+      "id": 11,
+      "nome": "Omissão estatal na  garantia e proteção das mulheres",
+      "classe": 4
+    },
+    {
+      "artigo": "Art. 138",
+      "id": 12,
+      "nome": "Calúnia",
+      "classe": 5
+    },
+    {
+      "artigo": "Art. 139",
+      "id": 13,
+      "nome": "Difamação",
+      "classe": 5
+    },
+    {
+      "artigo": "Art. 140",
+      "id": 14,
+      "nome": "Injúria simples",
+      "classe": 5
+    },
+    {
+      "artigo": "Art. 140, §2º",
+      "id": 15,
+      "nome": "Injúria real",
+      "classe": 5
+    },
+    {
+      "artigo": "Art. 140, §3º do CP; Art. 1° da ONU",
+      "id": 16,
+      "nome": "Injúria racial ou qualificada",
+      "classe": 5
+    },
+    {
+      "artigo": "Art. 146",
+      "id": 17,
+      "nome": "Constrangimento ilegal",
+      "classe": 6
+    },
+    {
+      "artigo": "Art. 146, §1º",
+      "id": 18,
+      "nome": "Constrangimento ilegal qualificado",
+      "classe": 6
+    },
+    {
+      "artigo": "Art. 147",
+      "id": 19,
+      "nome": "Ameaça",
+      "classe": 6
+    },
+    {
+      "artigo": "Art. 148",
+      "id": 20,
+      "nome": "Sequestro e cárcere privado",
+      "classe": 6
+    },
+    {
+      "artigo": "Art. 148, § 2º",
+      "id": 21,
+      "nome": "Sequestro e cárcere privado qualificado",
+      "classe": 6
+    },
+    {
+      "artigo": "Art. 158",
+      "id": 22,
+      "nome": "Chantagem (extorsão)",
+      "classe": 7
+    },
+    {
+      "artigo": "Art. 163",
+      "id": 23,
+      "nome": "Destruir ou inutilizar coisa alheia",
+      "classe": 8
+    },
+    {
+      "artigo": "Art. 208 do CP Art. 18 da DUDH e Art. 12 da CADH",
+      "id": 24,
+      "nome": "Desrespeito à liberdade de crença, de culto e de organização religiosa",
+      "classe": 9
+    },
+    {
+      "artigo": "Art. 213",
+      "id": 25,
+      "nome": "Estupro",
+      "classe": 10
+    },
+    {
+      "artigo": "Art. 213, § 1º",
+      "id": 26,
+      "nome": "Estupro qualificado",
+      "classe": 10
+    },
+    {
+      "artigo": "Art. 213, § 2º",
+      "id": 27,
+      "nome": "Estupro seguido de morte",
+      "classe": 10
+    },
+    {
+      "artigo": "Art.217-A",
+      "id": 28,
+      "nome": "Estupro de vulnerável",
+      "classe": 10
+    },
+    {
+      "artigo": "Art. 217-A, § 1º e 3º",
+      "id": 29,
+      "nome": "Estupro de vulnerável qualificado",
+      "classe": 10
+    },
+    {
+      "artigo": "Art. 217-A, § 4º",
+      "id": 30,
+      "nome": "Estupro de vulnerável seguido de morte",
+      "classe": 10
+    },
+    {
+      "artigo": "Art. 216-A",
+      "id": 31,
+      "nome": "Assédio sexual",
+      "classe": 10
+    },
+    {
+      "artigo": "Art. 216-A § 2º",
+      "id": 32,
+      "nome": "Assédio sexual qualificado",
+      "classe": 10
+    },
+    {
+      "artigo": "Art. 250",
+      "id": 33,
+      "nome": "Incêndio",
+      "classe": 11
+    },
+    {
+      "artigo": "Art. 251",
+      "id": 34,
+      "nome": "Explosão",
+      "classe": 11
+    },
+    {
+      "artigo": "Art. 252",
+      "id": 35,
+      "nome": "Uso de gás tóxico ou asfixiante",
+      "classe": 11
+    },
+    {
+      "artigo": "Art.286",
+      "id": 36,
+      "nome": "Incitação ao crime",
+      "classe": 12
+    },
+    {
+      "artigo": "Art.287",
+      "id": 37,
+      "nome": "Apologia de crime ou criminoso",
+      "classe": 12
+    },
+    {
+      "artigo": "Art.288",
+      "id": 38,
+      "nome": "Associação criminosa",
+      "classe": 12
+    },
+    {
+      "artigo": "Art. 288-A",
+      "id": 39,
+      "nome": "Constituição de milícia privada",
+      "classe": 12
+    },
+    {
+      "artigo": "Art. 299",
+      "id": 40,
+      "nome": "Falsidade documental e ou ideológica",
+      "classe": 13
+    },
+    {
+      "artigo": "Art. 305",
+      "id": 41,
+      "nome": "Supressão de documento",
+      "classe": 13
+    },
+    {
+      "artigo": "Art. 312",
+      "id": 42,
+      "nome": "Peculato",
+      "classe": 14
+    },
+    {
+      "artigo": "Art. 316",
+      "id": 43,
+      "nome": "Concussão",
+      "classe": 14
+    },
+    {
+      "artigo": "Art. 317",
+      "id": 44,
+      "nome": "Corrupção passiva",
+      "classe": 14
+    },
+    {
+      "artigo": "Art. 319",
+      "id": 45,
+      "nome": "Prevaricação",
+      "classe": 14
+    },
+    {
+      "artigo": "Art. 320",
+      "id": 46,
+      "nome": "Condescendência criminosa",
+      "classe": 14
+    },
+    {
+      "artigo": "Art. 322",
+      "id": 47,
+      "nome": "Violência arbitrária",
+      "classe": 14
+    },
+    {
+      "artigo": "Art. 325",
+      "id": 48,
+      "nome": "Violação de sigilo funcional",
+      "classe": 14
+    },
+    {
+      "artigo": "Art. 339",
+      "id": 49,
+      "nome": "Denunciar crime contra pessoa que sabe ser inocente",
+      "classe": 15
+    },
+    {
+      "artigo": "Art. 342",
+      "id": 50,
+      "nome": "Falso testemunho ou falsa perícia",
+      "classe": 15
+    },
+    {
+      "artigo": "Art. 344",
+      "id": 51,
+      "nome": "Coação no curso do processo",
+      "classe": 15
+    },
+    {
+      "artigo": "Art. 347",
+      "id": 52,
+      "nome": "Fraude processual",
+      "classe": 15
+    },
+    {
+      "artigo": "Art. 1º, I",
+      "id": 53,
+      "nome": "Constrangimento com emprego de violência ou grave ameaça que causa sofrimento físico ou mental",
+      "classe": 16
+    },
+    {
+      "artigo": "Art. 1º, II Lei 9.455/1997 Art. 5º, III da CF/88 Art. 5º da DUDH",
+      "id": 54,
+      "nome": "Uso de violência ou grave ameaça que cause sofrimento/castigue/coaja pessoa sob custódia do Estado",
+      "classe": 16
+    },
+    {
+      "artigo": "Art. 1º, § 3º",
+      "id": 55,
+      "nome": "Tortura qualificada",
+      "classe": 16
+    },
+    {
+      "artigo": "Art. 3º, “a” Art. 5º, XV CF/88",
+      "id": 56,
+      "nome": "Violação da liberdade de locomoção",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 3º “b” Art. 5º, XI CF/88",
+      "id": 57,
+      "nome": "Violação de domicilio",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 3º, “c” Art. 5º, XII CF/88",
+      "id": 58,
+      "nome": "Violação de correspondência",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 3º, ‘d” Art. 5º, VI e VIII CF/88",
+      "id": 59,
+      "nome": "Violação da liberdade de consciência e crença",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 3º “e” Art. 5º, VI CF/88",
+      "id": 60,
+      "nome": "Impedir ou perturbar o livre exercício do culto religioso",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 3º “f” Art. 5º, XVII, XVIII, XIX e XX CF/88",
+      "id": 61,
+      "nome": "Cerceamento à liberdade de associação",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 3º “g”",
+      "id": 62,
+      "nome": "Impedir ou cercear o exercício do voto",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 3º “h” Art. 5º, XVI CF/88",
+      "id": 63,
+      "nome": "Impedir ou cercear o direito de reunião",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 3º “i” Art. 5º, III e XLIX  CF/88",
+      "id": 64,
+      "nome": "Ameaçar a integridade física do indivíduo",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 3º “j” Art. 5º, XIII CF/88",
+      "id": 65,
+      "nome": "Impedir ou cercear o livre exercício profissional",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 4º, “a” Art. 5º, CF/88",
+      "id": 66,
+      "nome": "Encarceramento de forma ilegal ou com abuso de poder",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 4º “b” Art. 5º, XLIX CF/88",
+      "id": 67,
+      "nome": "Humilhar ou intimidar pessoas sob a guarda ou custódia do Estado",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 4º, “d” Art. 5º, LXV CF/88",
+      "id": 68,
+      "nome": "Não relaxar prisão ou detenção ilegal por inoperância do Juiz",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 4º, “e” Art.5º, LXVI C/88",
+      "id": 69,
+      "nome": "Não conceder fiança permitida em lei",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 4º, “f”",
+      "id": 70,
+      "nome": "Cobrança ilegal de valores em razão da prisão ou detenção",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 4º, “g”",
+      "id": 71,
+      "nome": "Não oferecer recibo de valor pago em razão da prisão ou detenção",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 4º, “h” Art. 5º, CF/88: III",
+      "id": 72,
+      "nome": "Ofensa à honra ou ao patrimônio",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 4º, “i”",
+      "id": 73,
+      "nome": "Prolongar a execução de prisão temporária, pena ou medida de segurança",
+      "classe": 17
+    },
+    {
+      "artigo": "Art. 35, I",
+      "id": 74,
+      "nome": "Não cumprir e não fazer cumprir as leis e os atos de ofício",
+      "classe": 18
+    },
+    {
+      "artigo": "Art. 35, II",
+      "id": 75,
+      "nome": "Não cumprir os prazos legais, sem justa causa",
+      "classe": 18
+    },
+    {
+      "artigo": "Art. 35, III",
+      "id": 76,
+      "nome": "Omissão para que atos processuais se realizem nos prazos legais",
+      "classe": 18
+    },
+    {
+      "artigo": "Art. 35, IV",
+      "id": 77,
+      "nome": "Omissão no atendimento a situações de urgência",
+      "classe": 18
+    },
+    {
+      "artigo": "Art. 35, VI",
+      "id": 78,
+      "nome": "Impontualidade, falta ou ausência injustificada ao expediente ou sessão",
+      "classe": 18
+    },
+    {
+      "artigo": "Art. 35, VII",
+      "id": 79,
+      "nome": "Não fiscalizar subordinados",
+      "classe": 18
+    },
+    {
+      "artigo": "Art. 169, IV",
+      "id": 80,
+      "nome": "Destratar as partes e testemunhas",
+      "classe": 19
+    },
+    {
+      "artigo": "Art. 169, V",
+      "id": 81,
+      "nome": "Não desempenhar com zelo e presteza as suas funções",
+      "classe": 19
+    },
+    {
+      "artigo": "Art. 169, VII",
+      "id": 82,
+      "nome": "Omitir fundamentos jurídicos de seus pronunciamentos processuais",
+      "classe": 19
+    },
+    {
+      "artigo": "Art. 169, VIII",
+      "id": 83,
+      "nome": "Não observar as formalidades legais",
+      "classe": 19
+    },
+    {
+      "artigo": "Art. 169, IX",
+      "id": 84,
+      "nome": "Atraso injustificado dos prazos processuais",
+      "classe": 19
+    },
+    {
+      "artigo": "Art. 169, X",
+      "id": 85,
+      "nome": "Não garantir o sigilo de documento ou informações de caráter sigiloso",
+      "classe": 19
+    },
+    {
+      "artigo": "Art. 169, XII",
+      "id": 86,
+      "nome": "Omissão quanto a irregularidades de que tenha conhecimento",
+      "classe": 19
+    },
+    {
+      "artigo": "Art. 169, XXI",
+      "id": 87,
+      "nome": "Omissão na fiscalização de servidores subordinados",
+      "classe": 19
+    },
+    {
+      "artigo": "Art. 230",
+      "id": 88,
+      "nome": "Privar liberdade sem flagrante infracional, sem ordem judicial ou sem observar formalidades legais",
+      "classe": 20
+    },
+    {
+      "artigo": "Art. 231",
+      "id": 89,
+      "nome": "Policial não comunicar ao juiz competente e a família a apreensão ou fazê-la de forma ilegal",
+      "classe": 20
+    },
+    {
+      "artigo": "Art. 232",
+      "id": 90,
+      "nome": "Humilhar ou intimidar criança ou adolescente",
+      "classe": 20
+    },
+    {
+      "artigo": "Art. 234",
+      "id": 91,
+      "nome": "Não liberar criança ou adolescente, no caso de apreensão ilegal",
+      "classe": 20
+    },
+    {
+      "artigo": "Art. 235",
+      "id": 92,
+      "nome": "Descumprir, sem justificativa, prazo que seja  melhor ao adolescente privado de liberdade",
+      "classe": 20
+    },
+    {
+      "artigo": "Art. 205 da CF/88; Art.26 da DUDH Art. 13, do Decreto no 591, de 1992 e do Pacto Int. sobre Direitos Econ., Sociais e Culturais Art. 28 da CIDC",
+      "id": 93,
+      "nome": "Impedimento do acesso à educação de qualidade",
+      "classe": 23
+    },
+    {
+      "artigo": "Art. 206, II",
+      "id": 94,
+      "nome": "Cerceamento à liberdade de cátedra",
+      "classe": 23
+    },
+    {
+      "artigo": "Art. 207",
+      "id": 95,
+      "nome": "Cerceamento à autonomia universitária",
+      "classe": 23
+    },
+    {
+      "artigo": "Art.226 CF/88 Art. 10 Decreto no 591, de 1992",
+      "id": 102,
+      "nome": "Omissão na proteção e assistência à família",
+      "classe": 26
+    },
+    {
+      "artigo": "Art. 11 Decreto no 591, de 1992",
+      "id": 103,
+      "nome": "Omissão no atendimento à miserabilidade: omissão as garantias de dignidade da pessoa humana",
+      "classe": 26
+    },
+    {
+      "artigo": "Art. 12 Decreto no 591, de 1992",
+      "id": 104,
+      "nome": "Omissão das garantias de acesso à saúde física e mental",
+      "classe": 26
+    },
+    {
+      "artigo": "Art.8 Decreto no 591/1992",
+      "id": 105,
+      "nome": "Impedir ou dificultar o direito de sindicalização e associação",
+      "classe": 26
+    },
+    {
+      "artigo": "Art. 2º, IX da Lei 6.001/1973  Art. 231, § 1º e 2º da CF/88  Art. 14 e 15 do Decreto nº 5.051/2004 e da Convenção 169 da OIT",
+      "id": 106,
+      "nome": "Violação do direito de posse das terras e do usufruto das riquezas naturais",
+      "classe": 21
+    },
+    {
+      "artigo": "Art. 231, § 3º Art.15 do Decreto nº 5.051/2004 e da Convenção 169 da OIT",
+      "id": 107,
+      "nome": "Viol. do direito de opinar sobre a explo. dos rec. minerais e part. dos resultados da lavra",
+      "classe": 22
+    },
+    {
+      "artigo": "Art. 231, § 5º CF/88 Art.16 do Decreto nº 5.051/2004 e da Convenção 169 da OIT",
+      "id": 108,
+      "nome": "Remover comunidade indígena ilegalmente ou não garantir o retorno imediato logo que cesse o risco",
+      "classe": 22
+    },
+    {
+      "artigo": "Art. 231, § 6º CF/88",
+      "id": 109,
+      "nome": "Violação dos direitos de domínio e posse de bens conferidos pela CF",
+      "classe": 22
+    },
+    {
+      "artigo": "Art. 232 CF/88 Art. 12 do Decreto nº 5.051, DE 2004 Convenção 169 da OIT",
+      "id": 110,
+      "nome": "Violação do direito de acesso à justiça",
+      "classe": 22
+    },
+    {
+      "artigo": "Art. 6, 1 “a” do Decreto nº 5.051, DE 2004 Convenção 169 da OIT",
+      "id": 111,
+      "nome": "Violação do direito de opinar e de representação nas esferas legislativas e administrativas",
+      "classe": 22
+    },
+    {
+      "artigo": "ART.II do Decreto nº 30.822 de 1952",
+      "id": 112,
+      "nome": "Atos lesivos contra grupo nacional, étnico, racial ou religioso",
+      "classe": 24
+    },
+    {
+      "artigo": "Art. 227 § 3º, IV",
+      "id": 113,
+      "nome": "Omissão de informações sobre ato infracional e das garantias processuais",
+      "classe": 25
+    },
+    {
+      "artigo": "Art. 227 § 3º, V",
+      "id": 114,
+      "nome": "Desobedecer princípios de brevidade, excepcionalidade e respeito ao jovem e adolescente no cárcere",
+      "classe": 25
+    },
+    {
+      "artigo": "Art. 135",
+      "id": 115,
+      "nome": "Omissão de socorro",
+      "classe": 3
+    },
+    {
+      "artigo": "Art.?",
+      "id": 116,
+      "nome": "Morte decorrente de intervenção policial",
+      "classe": 1
+    },
+    {
+      "artigo": "Art. 129",
+      "id": 117,
+      "nome": "Lesão corporal indeterminada",
+      "classe": 2
+    }
+  ],
+  "ovpdh_lesaocorpo": [
+    {
+      "id": 1,
+      "nome": "Cabeça"
+    },
+    {
+      "id": 2,
+      "nome": "Pescoço"
+    },
+    {
+      "id": 3,
+      "nome": "Costas/Nuca"
+    },
+    {
+      "id": 4,
+      "nome": "Torço/Corpo"
+    },
+    {
+      "id": 5,
+      "nome": "Braços"
+    },
+    {
+      "id": 6,
+      "nome": "Pernas"
+    },
+    {
+      "id": 9,
+      "nome": "Diversas (bd antigo)"
+    }
+  ]
+}

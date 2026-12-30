@@ -70,7 +70,7 @@ $select = static function (string $field, string $table, array $values, ?string 
         <?php else: ?>
             <input type="hidden" name="violacoes_presentes" value="1">
             <?php if ($violations === []): ?>
-                <p class="mb-0 text-muted">Nenhuma violação detalhada foi cadastrada para este caso. O cadastro detalhado de violações ainda será implementado; é possível salvar a vítima e fazer o vínculo depois.</p>
+                <p class="mb-0 text-muted">Nenhuma violação detalhada foi cadastrada para este caso. É possível salvar a vítima e cadastrar as violações nos detalhes do caso.</p>
             <?php else: ?>
                 <p>Selecione as violações deste caso relacionadas a esta vítima.</p>
                 <?php foreach ($violations as $violation): ?>
