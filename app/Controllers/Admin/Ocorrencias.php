@@ -64,6 +64,20 @@ class Ocorrencias extends BaseController
             : [];
         $permissions = auth()->user()->can(Permissions::OCORRENCIAS_EDITAR) ? [Permissions::OCORRENCIAS_EDITAR] : [];
         $podeEditar = (new OccurrencePolicy())->decide((int) auth()->id(), $permissions, $ocorrencia, OccurrencePolicy::EDIT, $atribuicoes)['allowed'];
+        $ator = auth()->user();
+        $podeIdentificar = $db->tableExists('pessoa_participacoes')
+            && (! CI_DEBUG || ENVIRONMENT === 'testing')
+            && (int) ($ocorrencia['user_id'] ?? 0) !== (int) $ator->id
+            && $ator->can(Permissions::OCORRENCIAS_REVISAR)
+            && $ator->can(Permissions::OCORRENCIAS_LER_RESTRITAS)
+            && $ator->can(Permissions::OCORRENCIAS_CONSULTAR_TODAS);
+        $identificacoes = ['vitimas' => [], 'agentes' => []];
+        if ($db->tableExists('pessoa_participacoes')) {
+            foreach ($db->table('pessoa_participacoes')->select('vitima_id, agressor_id')->where('ocorrencia_id', $id)->where('desfeito_em', null)->get()->getResultArray() as $link) {
+                if ($link['vitima_id'] !== null) $identificacoes['vitimas'][(int) $link['vitima_id']] = true;
+                if ($link['agressor_id'] !== null) $identificacoes['agentes'][(int) $link['agressor_id']] = true;
+            }
+        }
 
         return view('admin/ocorrencias/show', [
             'title'      => 'Ocorrência #' . $id . ' — OVPDH',
@@ -73,6 +87,8 @@ class Ocorrencias extends BaseController
             'revisoes'   => $this->revisaoModel->getByOcorrencia($id),
             'user'       => auth()->user(),
             'podeEditar' => $podeEditar,
+            'podeIdentificar' => $podeIdentificar,
+            'identificacoes' => $identificacoes,
         ]);
     }
 

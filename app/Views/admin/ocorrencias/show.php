@@ -69,7 +69,9 @@
                                 <th>Gênero</th>
                                 <th>Raça/Etnia</th>
                                 <th>Desfecho</th>
+                                <th>Identificação</th>
                                 <?php if ($podeEditar): ?><th>Ações</th><?php endif; ?>
+                                <?php if ($podeIdentificar): ?><th>Curadoria</th><?php endif; ?>
                             </tr>
                         </thead>
                         <tbody>
@@ -80,7 +82,9 @@
                                 <td><?= esc($v['genero'] ?? 'N/A') ?></td>
                                 <td><?= esc($v['raca_etnia'] ?? 'N/A') ?></td>
                                 <td><span class="badge bg-danger"><?= esc($v['desfecho'] ?? 'N/A') ?></span></td>
+                                <td><?= isset($identificacoes['vitimas'][(int) $v['id']]) ? 'Confirmada' : 'Não confirmada' ?></td>
                                 <?php if ($podeEditar): ?><td><a href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/vitimas/' . $v['id'] . '/editar') ?>">Editar</a></td><?php endif; ?>
+                                <?php if ($podeIdentificar): ?><td><a href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/vitimas/' . $v['id'] . '/identificacao') ?>">Identificação</a></td><?php endif; ?>
                             </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -107,6 +111,7 @@
                                 <th>Batalhão</th>
                                 <th>Identificado?</th>
                                 <?php if ($podeEditar): ?><th>Ações</th><?php endif; ?>
+                                <?php if ($podeIdentificar): ?><th>Curadoria</th><?php endif; ?>
                             </tr>
                         </thead>
                         <tbody>
@@ -115,8 +120,9 @@
                                 <td class="fw-bold"><?= esc($a['tipo_agente'] ?? 'N/A') ?></td>
                                 <td><?= esc($a['orgao'] ?? 'N/A') ?></td>
                                 <td><?= esc($a['batalhao'] ?? 'N/A') ?></td>
-                                <td><?= $a['identificado'] ? 'Sim (' . esc($a['identificacao']) . ')' : 'Não' ?></td>
+                                <td><?= isset($identificacoes['agentes'][(int) $a['id']]) ? 'Confirmada' : ($a['identificado'] ? 'Dado legado' : 'Não confirmada') ?></td>
                                 <?php if ($podeEditar): ?><td><a href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/agentes/' . $a['id'] . '/editar') ?>">Editar</a></td><?php endif; ?>
+                                <?php if ($podeIdentificar): ?><td><a href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/agentes/' . $a['id'] . '/identificacao') ?>">Identificação</a></td><?php endif; ?>
                             </tr>
                             <?php endforeach; ?>
                         </tbody>
