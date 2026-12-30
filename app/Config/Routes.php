@@ -68,6 +68,9 @@ $routes->group('painel', ['filter' => 'session'], function($routes) {
 
     // Administração de usuários. Os POSTs antigos são mantidos até os
     // formulários administrativos migrarem para o prefixo canônico.
+    $routes->get('admin/catalogos', 'Admin\CatalogosVitimas::index', ['filter' => 'permission:users.manage']);
+    $routes->get('admin/catalogos/(:segment)', 'Admin\CatalogosVitimas::show/$1', ['filter' => 'permission:users.manage']);
+    $routes->post('admin/catalogos/(:segment)', 'Admin\CatalogosVitimas::save/$1', ['filter' => ['permission:users.manage', 'csrf']]);
     $routes->get('admin/usuarios', 'Admin\Usuarios::index', ['filter' => 'permission:users.manage']);
     $routes->get('admin/usuarios/novo', 'Admin\Usuarios::create', ['filter' => 'permission:users.create']);
     $routes->post('admin/usuarios/novo', 'Admin\Usuarios::store', ['filter' => 'permission:users.create']);

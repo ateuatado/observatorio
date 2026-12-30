@@ -64,8 +64,7 @@
                     <table class="table table-sm" style="font-size: .85rem;">
                         <thead>
                             <tr>
-                                <th>Nome</th>
-                                <th>Idade</th>
+                                <th>Participação</th>
                                 <th>Gênero</th>
                                 <th>Raça/Etnia</th>
                                 <th>Desfecho</th>
@@ -77,8 +76,7 @@
                         <tbody>
                             <?php foreach ($vitimas as $v): ?>
                             <tr>
-                                <td class="fw-bold"><?= $v['anonimo'] ? 'Anônimo' : esc($v['nome'] ?: 'Não informado') ?></td>
-                                <td><?= esc($v['idade'] ?? 'N/A') ?></td>
+                                <td class="fw-bold">Vítima #<?= (int) $v['id'] ?></td>
                                 <td><?= esc($v['genero'] ?? 'N/A') ?></td>
                                 <td><?= esc($v['raca_etnia'] ?? 'N/A') ?></td>
                                 <td><span class="badge bg-danger"><?= esc($v['desfecho'] ?? 'N/A') ?></span></td>

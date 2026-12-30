@@ -20,7 +20,8 @@ class VitimaModel extends Model
 
     public function getByOcorrencia(int $ocorrenciaId): array
     {
-        return $this->where('ocorrencia_id', $ocorrenciaId)->findAll();
+        // A ficha de curadoria não deve carregar identificação ou idade exata sem acesso restrito auditado.
+        return $this->select('id, ocorrencia_id, genero, raca_etnia, desfecho')->where('ocorrencia_id', $ocorrenciaId)->findAll();
     }
 
     public function countByRaca(): array

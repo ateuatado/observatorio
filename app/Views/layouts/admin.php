@@ -87,6 +87,9 @@
             <a href="<?= base_url('painel/usuarios') ?>" class="sidebar-link <?= str_contains(current_url(), 'usuarios') ? 'active' : '' ?>">
                 <i class="bi bi-people"></i> Usuários
             </a>
+            <a href="<?= base_url('painel/admin/catalogos') ?>" class="sidebar-link <?= str_contains(current_url(), 'admin/catalogos') ? 'active' : '' ?>">
+                <i class="bi bi-list-check"></i> Catálogos
+            </a>
             <?php endif; ?>
 
             <div class="sidebar-section-label mt-2">Site Público</div>

@@ -1,0 +1,432 @@
+{
+  "main_entidadetipo": [
+    {
+      "id": 1,
+      "nome": "Indivíduo"
+    },
+    {
+      "id": 2,
+      "nome": "Coletividade"
+    },
+    {
+      "id": 3,
+      "nome": "Administração pública"
+    },
+    {
+      "id": 4,
+      "nome": "Dado ausente (bd antigo)"
+    },
+    {
+      "id": 5,
+      "nome": "Animal"
+    }
+  ],
+  "main_corraca": [
+    {
+      "id": 1,
+      "nome": "Negra"
+    },
+    {
+      "id": 2,
+      "nome": "Preta"
+    },
+    {
+      "id": 3,
+      "nome": "Parda"
+    },
+    {
+      "id": 4,
+      "nome": "Indígena"
+    },
+    {
+      "id": 5,
+      "nome": "Branca"
+    },
+    {
+      "id": 6,
+      "nome": "Amarela"
+    },
+    {
+      "id": 9,
+      "nome": "Outra"
+    }
+  ],
+  "main_genero": [
+    {
+      "id": 1,
+      "nome": "Feminino"
+    },
+    {
+      "id": 2,
+      "nome": "Masculino"
+    },
+    {
+      "id": 3,
+      "nome": "Feminino Trans / Travesti"
+    },
+    {
+      "id": 4,
+      "nome": "Masculino Trans"
+    },
+    {
+      "id": 5,
+      "nome": "Não-binário"
+    },
+    {
+      "id": 9,
+      "nome": "Outro"
+    },
+    {
+      "id": 8,
+      "nome": "Transexual (bd antigo)"
+    }
+  ],
+  "main_escolaridade": [
+    {
+      "id": 1,
+      "nome": "Não lê, nem escreve"
+    },
+    {
+      "id": 2,
+      "nome": "Lê e escreve"
+    },
+    {
+      "id": 3,
+      "nome": "Ensino fundamental"
+    },
+    {
+      "id": 4,
+      "nome": "Ensino médio"
+    },
+    {
+      "id": 5,
+      "nome": "Ensino superior"
+    }
+  ],
+  "main_habitacao": [
+    {
+      "id": 1,
+      "nome": "Em situação de rua"
+    },
+    {
+      "id": 2,
+      "nome": "Favela / Comunidade"
+    },
+    {
+      "id": 3,
+      "nome": "Ocupação"
+    },
+    {
+      "id": 4,
+      "nome": "Alugada"
+    },
+    {
+      "id": 5,
+      "nome": "Própria"
+    }
+  ],
+  "main_nacionalidade": [
+    {
+      "id": 1,
+      "nome": "Haitiana"
+    },
+    {
+      "id": 2,
+      "nome": "Venezuelana"
+    },
+    {
+      "id": 3,
+      "nome": "Paraguaia"
+    },
+    {
+      "id": 4,
+      "nome": "Argentina"
+    },
+    {
+      "id": 5,
+      "nome": "Angolana"
+    },
+    {
+      "id": 99,
+      "nome": "Z- Outra"
+    },
+    {
+      "id": 6,
+      "nome": "Brasileira"
+    }
+  ],
+  "main_ocupacao": [
+    {
+      "id": 1,
+      "nome": "Comerciante"
+    },
+    {
+      "id": 2,
+      "nome": "Jornalista"
+    },
+    {
+      "id": 3,
+      "nome": "Artista"
+    },
+    {
+      "id": 4,
+      "nome": "Desempregado(a)"
+    },
+    {
+      "id": 5,
+      "nome": "Professor(a)"
+    },
+    {
+      "id": 7,
+      "nome": "Catador(a) de lixo"
+    },
+    {
+      "id": 9,
+      "nome": "Doméstico(a)"
+    },
+    {
+      "id": 10,
+      "nome": "Profissional do sexo"
+    },
+    {
+      "id": 11,
+      "nome": "Advogado(a)"
+    },
+    {
+      "id": 12,
+      "nome": "Servidor(a) Público(a)"
+    },
+    {
+      "id": 13,
+      "nome": "Estudante"
+    },
+    {
+      "id": 14,
+      "nome": "Sindicalista"
+    },
+    {
+      "id": 15,
+      "nome": "Assistente social"
+    },
+    {
+      "id": 16,
+      "nome": "Marceneiro(a)"
+    },
+    {
+      "id": 17,
+      "nome": "Auxiliar de produção"
+    },
+    {
+      "id": 18,
+      "nome": "Servente"
+    },
+    {
+      "id": 20,
+      "nome": "Auxiliar de cozinha"
+    },
+    {
+      "id": 21,
+      "nome": "Eletricista"
+    },
+    {
+      "id": 22,
+      "nome": "Ajudante geral"
+    },
+    {
+      "id": 23,
+      "nome": "Orientador(a) sócio-educativo"
+    },
+    {
+      "id": 24,
+      "nome": "Pedreiro"
+    },
+    {
+      "id": 99,
+      "nome": "Z- Outra"
+    },
+    {
+      "id": 25,
+      "nome": "Ator / Atriz"
+    },
+    {
+      "id": 26,
+      "nome": "Policial militar"
+    },
+    {
+      "id": 27,
+      "nome": "Empresário(a)"
+    },
+    {
+      "id": 28,
+      "nome": "Cobrador"
+    },
+    {
+      "id": 8,
+      "nome": "Lavrador / Agricultor"
+    },
+    {
+      "id": 29,
+      "nome": "Policial penal / agente penitenciário"
+    },
+    {
+      "id": 30,
+      "nome": "Vereador"
+    },
+    {
+      "id": 31,
+      "nome": "Mecânico"
+    },
+    {
+      "id": 32,
+      "nome": "Motorista"
+    },
+    {
+      "id": 33,
+      "nome": "Porteiro"
+    },
+    {
+      "id": 34,
+      "nome": "Operário / fábrica"
+    },
+    {
+      "id": 35,
+      "nome": "Guarda municipal"
+    },
+    {
+      "id": 36,
+      "nome": "Policial civil"
+    },
+    {
+      "id": 37,
+      "nome": "Corretor de imóveis"
+    },
+    {
+      "id": 19,
+      "nome": "Motoboy / Entregador"
+    },
+    {
+      "id": 38,
+      "nome": "Enfermeiro"
+    },
+    {
+      "id": 39,
+      "nome": "Prestador de serviço de rua"
+    },
+    {
+      "id": 6,
+      "nome": "Vendedor autônomo / ambulante"
+    },
+    {
+      "id": 40,
+      "nome": "Garçom"
+    },
+    {
+      "id": 41,
+      "nome": "Cabeleireiro"
+    },
+    {
+      "id": 42,
+      "nome": "Manicure"
+    },
+    {
+      "id": 43,
+      "nome": "Frentista"
+    },
+    {
+      "id": 44,
+      "nome": "Caminhoneiro"
+    },
+    {
+      "id": 45,
+      "nome": "Logística"
+    },
+    {
+      "id": 46,
+      "nome": "Restauração predial"
+    },
+    {
+      "id": 47,
+      "nome": "Cuidador(a)"
+    },
+    {
+      "id": 48,
+      "nome": "Faxineiro / Limpeza"
+    }
+  ],
+  "main_orientacaosexual": [
+    {
+      "id": 1,
+      "nome": "Homossexual"
+    },
+    {
+      "id": 2,
+      "nome": "Bissexual"
+    },
+    {
+      "id": 3,
+      "nome": "Heterossexual"
+    },
+    {
+      "id": 4,
+      "nome": "Pansexual"
+    },
+    {
+      "id": 5,
+      "nome": "Assexual"
+    },
+    {
+      "id": 9,
+      "nome": "Outra"
+    }
+  ],
+  "main_religiaocredo": [
+    {
+      "id": 1,
+      "nome": "Católica"
+    },
+    {
+      "id": 2,
+      "nome": "Evangélica"
+    },
+    {
+      "id": 3,
+      "nome": "Espírita"
+    },
+    {
+      "id": 4,
+      "nome": "Testemunha de Jeová"
+    },
+    {
+      "id": 5,
+      "nome": "Umbanda"
+    },
+    {
+      "id": 6,
+      "nome": "Candomblé"
+    },
+    {
+      "id": 7,
+      "nome": "Mórmon"
+    },
+    {
+      "id": 8,
+      "nome": "Budista"
+    },
+    {
+      "id": 9,
+      "nome": "Judaica"
+    },
+    {
+      "id": 10,
+      "nome": "Islâmica"
+    },
+    {
+      "id": 98,
+      "nome": "Sem religião"
+    },
+    {
+      "id": 99,
+      "nome": "Outra"
+    }
+  ]
+}

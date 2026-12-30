@@ -78,11 +78,20 @@ class Ocorrencias extends BaseController
                 if ($link['agressor_id'] !== null) $identificacoes['agentes'][(int) $link['agressor_id']] = true;
             }
         }
+        // Dados de identificação e idade exata são exibidos somente na seção restrita auditada.
+        $victimQuery = $db->table('vitimas v')->select('v.id, v.ocorrencia_id, v.condicao_social, v.desfecho');
+        if ($db->fieldExists('genero_id', 'vitimas')) {
+            $victimQuery->select('COALESCE(g.nome, v.genero) AS genero, COALESCE(r.nome, v.raca_etnia) AS raca_etnia', false)
+                ->join('generos g', 'g.id = v.genero_id', 'left')->join('racas_cores r', 'r.id = v.raca_cor_id', 'left');
+        } else {
+            $victimQuery->select('v.genero, v.raca_etnia');
+        }
+        $victims = $victimQuery->where('v.ocorrencia_id', $id)->get()->getResultArray();
 
         return view('admin/ocorrencias/show', [
             'title'      => 'Ocorrência #' . $id . ' — OVPDH',
             'ocorrencia' => $ocorrencia,
-            'vitimas'    => $this->vitimaModel->getByOcorrencia($id),
+            'vitimas'    => $victims,
             'agressores' => $this->agressorModel->getByOcorrencia($id),
             'revisoes'   => $this->revisaoModel->getByOcorrencia($id),
             'user'       => auth()->user(),
