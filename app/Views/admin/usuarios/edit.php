@@ -9,6 +9,8 @@
     <p class="text-muted mb-0">Atualize o grupo ou status de acesso do usuário.</p>
 </div>
 
+<?= view('components/validation_errors') ?>
+
 <form method="POST" action="<?= base_url('painel/usuarios/' . $usuario->id . '/editar') ?>" class="form-admin">
     <?= csrf_field() ?>
 
@@ -26,13 +28,10 @@
             <div class="col-md-6">
                 <label for="group">Grupo / Perfil <span class="required-star">*</span></label>
                 <select name="group" id="group" class="form-select" required>
-                    <option value="superadmin" <?= in_array('superadmin', $usuario->grupos) ? 'selected' : '' ?>>Super Administrador</option>
-                    <option value="admin" <?= in_array('admin', $usuario->grupos) ? 'selected' : '' ?>>Administrador</option>
-                    <option value="voluntario" <?= in_array('voluntario', $usuario->grupos) ? 'selected' : '' ?>>Voluntário</option>
-                    <option value="colaborador" <?= in_array('colaborador', $usuario->grupos) ? 'selected' : '' ?>>Colaborador (Revisor)</option>
-                    <option value="advogado" <?= in_array('advogado', $usuario->grupos) ? 'selected' : '' ?>>Advogado(a)</option>
-                    <option value="academico" <?= in_array('academico', $usuario->grupos) ? 'selected' : '' ?>>Acadêmico(a)</option>
-                    <option value="ativista" <?= in_array('ativista', $usuario->grupos) ? 'selected' : '' ?>>Ativista de Direitos Humanos</option>
+                    <option value="">Selecione o perfil...</option>
+                    <?php foreach ($perfis as $codigo => $perfil): ?>
+                    <option value="<?= esc($codigo, 'attr') ?>" <?= in_array($codigo, $usuario->grupos, true) ? 'selected' : '' ?>><?= esc($perfil['title']) ?></option>
+                    <?php endforeach; ?>
                 </select>
             </div>
         </div>

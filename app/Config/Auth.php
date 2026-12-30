@@ -156,8 +156,10 @@ class Auth extends ShieldAuth
      * Allow Registration
      * --------------------------------------------------------------------
      * Determines whether users can register for the site.
+     *
+     * Contas são criadas somente pela administração (spec 001, Premissas).
      */
-    public bool $allowRegistration = true;
+    public bool $allowRegistration = false;
 
     /**
      * --------------------------------------------------------------------

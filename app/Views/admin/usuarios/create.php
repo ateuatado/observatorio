@@ -9,6 +9,8 @@
     <p class="text-muted mb-0">Cadastre um novo usuário com perfil de acesso específico no sistema.</p>
 </div>
 
+<?= view('components/validation_errors') ?>
+
 <form method="POST" action="<?= base_url('painel/usuarios/novo') ?>" class="form-admin">
     <?= csrf_field() ?>
 
@@ -17,11 +19,11 @@
         <div class="row g-3">
             <div class="col-md-6">
                 <label for="username">Nome de Usuário (Username) <span class="required-star">*</span></label>
-                <input type="text" name="username" id="username" class="form-control" required placeholder="Ex: voluntario.maria">
+                <input type="text" name="username" id="username" class="form-control" required value="<?= old('username') ?>" placeholder="Ex: voluntario.maria">
             </div>
             <div class="col-md-6">
                 <label for="email">E-mail <span class="required-star">*</span></label>
-                <input type="email" name="email" id="email" class="form-control" required placeholder="Ex: maria@ovpdh.pucsp.br">
+                <input type="email" name="email" id="email" class="form-control" required value="<?= old('email') ?>" placeholder="Ex: maria@ovpdh.pucsp.br">
             </div>
             <div class="col-md-6">
                 <label for="password">Senha <span class="required-star">*</span></label>
@@ -31,13 +33,9 @@
                 <label for="group">Grupo / Perfil de Acesso <span class="required-star">*</span></label>
                 <select name="group" id="group" class="form-select" required>
                     <option value="">Selecione o perfil...</option>
-                    <option value="superadmin">Super Administrador</option>
-                    <option value="admin">Administrador</option>
-                    <option value="voluntario" selected>Voluntário</option>
-                    <option value="colaborador">Colaborador (Revisor)</option>
-                    <option value="advogado">Advogado(a)</option>
-                    <option value="academico">Acadêmico(a)</option>
-                    <option value="ativista">Ativista de Direitos Humanos</option>
+                    <?php foreach ($perfis as $codigo => $perfil): ?>
+                    <option value="<?= esc($codigo, 'attr') ?>" <?= old('group') === $codigo ? 'selected' : '' ?>><?= esc($perfil['title']) ?></option>
+                    <?php endforeach; ?>
                 </select>
             </div>
         </div>

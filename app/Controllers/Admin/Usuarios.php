@@ -3,7 +3,11 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\Shield\Models\UserModel;
+use CodeIgniter\Shield\Validation\ValidationRules;
+use RuntimeException;
+use Throwable;
 
 class Usuarios extends BaseController
 {
@@ -33,26 +37,50 @@ class Usuarios extends BaseController
     {
         return view('admin/usuarios/create', [
             'title' => 'Novo Usuário — OVPDH',
+            'perfis' => config('AuthGroups')->groups,
             'user'  => auth()->user(),
         ]);
     }
 
     public function store()
     {
-        $userModel = model(UserModel::class);
+        $shieldRules = new ValidationRules();
+        $rules = $shieldRules->getRegistrationRules();
+        unset($rules['password_confirm']);
+        // A regra strong_password do Shield compara a senha com quem está logado.
+        // Aqui a força é conferida abaixo, com os dados da conta que será criada.
+        $rules['password'] = $shieldRules->getPasswordRules();
+        $rules['group']    = $this->groupRules();
+        if (! $this->validateData($this->request->getPost(), $rules)) {
+            return $this->backToCreateForm($this->validator->getErrors());
+        }
 
+        $data    = $this->validator->getValidated();
         $newUser = new \CodeIgniter\Shield\Entities\User([
-            'username' => $this->request->getPost('username'),
-            'email'    => $this->request->getPost('email'),
-            'password' => $this->request->getPost('password'),
+            'username' => $data['username'],
+            'email'    => $data['email'],
+            'password' => $data['password'],
             'active'   => 1,
         ]);
+        $strength = service('passwords')->check($data['password'], $newUser);
+        if (! $strength->isOK()) {
+            return $this->backToCreateForm(['password' => $strength->reason()]);
+        }
 
-        $userModel->save($newUser);
-        $savedUser = $userModel->findById($userModel->getInsertID());
-        $group = $this->request->getPost('group');
-        if ($group) {
-            $savedUser->addGroup($group);
+        $userModel = model(UserModel::class);
+        $db        = db_connect();
+        if (! $db->transBegin()) {
+            throw new RuntimeException('Não foi possível iniciar a operação.');
+        }
+        try {
+            $userModel->save($newUser);
+            $userModel->findById($userModel->getInsertID())->syncGroups($data['group']);
+            if (! $db->transStatus() || ! $db->transCommit()) {
+                throw new RuntimeException('Não foi possível criar o usuário.');
+            }
+        } catch (Throwable $e) {
+            $db->transRollback();
+            throw $e;
         }
 
         return redirect()->to('/painel/usuarios')->with('success', 'Usuário criado com sucesso.');
@@ -74,6 +102,7 @@ class Usuarios extends BaseController
         return view('admin/usuarios/edit', [
             'title'   => 'Editar Usuário — OVPDH',
             'usuario' => $usuario,
+            'perfis'  => config('AuthGroups')->groups,
             'user'    => auth()->user(),
         ]);
     }
@@ -84,14 +113,26 @@ class Usuarios extends BaseController
         $usuario   = $userModel->findById($id);
         if (! $usuario) throw new \CodeIgniter\Exceptions\PageNotFoundException();
  
-        $db = \Config\Database::connect();
-        // Atualizar grupo
-        $db->table('auth_groups_users')->where('user_id', $id)->delete();
-        $grupo = $this->request->getPost('group');
-        if ($grupo) {
-            $usuario->addGroup($grupo);
+        // O perfil é validado antes de qualquer alteração: um valor desconhecido
+        // não pode remover o acesso atual.
+        if (! $this->validateData($this->request->getPost(), ['group' => $this->groupRules()])) {
+            return redirect()->back()->with('errors', $this->validator->getErrors());
         }
- 
+
+        $db = db_connect();
+        if (! $db->transBegin()) {
+            throw new RuntimeException('Não foi possível iniciar a operação.');
+        }
+        try {
+            $usuario->syncGroups($this->validator->getValidated()['group']);
+            if (! $db->transStatus() || ! $db->transCommit()) {
+                throw new RuntimeException('Não foi possível atualizar o usuário.');
+            }
+        } catch (Throwable $e) {
+            $db->transRollback();
+            throw $e;
+        }
+
         return redirect()->to('/painel/usuarios')->with('success', 'Usuário atualizado.');
     }
  
@@ -107,5 +148,40 @@ class Usuarios extends BaseController
  
         $msg = $newActive ? 'Usuário ativado.' : 'Usuário desativado.';
         return redirect()->to('/painel/usuarios')->with('success', $msg);
+    }
+
+    /**
+     * @return array{label: string, rules: string, errors: array<string, string>}
+     */
+    private function groupRules(): array
+    {
+        return [
+            'label'  => 'Perfil',
+            'rules'  => 'required|in_list[' . implode(',', array_keys(config('AuthGroups')->groups)) . ']',
+            'errors' => [
+                'required' => 'Selecione um perfil de acesso.',
+                'in_list'  => 'Selecione um perfil de acesso válido.',
+            ],
+        ];
+    }
+
+    /**
+     * Volta ao formulário com os dados digitados; a senha nunca é guardada na sessão.
+     *
+     * @param array<string, string> $errors
+     */
+    private function backToCreateForm(array $errors): RedirectResponse
+    {
+        $input = [];
+        foreach (['username', 'email', 'group'] as $field) {
+            $value = $this->request->getPost($field);
+            if (is_string($value)) {
+                $input[$field] = $value;
+            }
+        }
+
+        return redirect()->back()
+            ->with('_ci_old_input', ['get' => [], 'post' => $input])
+            ->with('errors', $errors);
     }
 }
