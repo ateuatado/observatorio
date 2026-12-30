@@ -173,6 +173,8 @@ Estados da ocorrência são códigos controlados no domínio, não catálogo edi
 | `agressor_violacoes` (N) | `(agressor_id, violacao_id)` | não implica condenação |
 | `fonte_violacoes` (N) | `(fonte_id, violacao_id)` | sustenta a alegação específica |
 
+As três tabelas de vínculo incluem `ocorrencia_id` obrigatório. Chaves estrangeiras compostas garantem que os dois extremos pertençam à mesma ocorrência; a exclusão de registros vinculados é restringida. A associação entre uma mesma pessoa e ocorrências distintas segue a decisão de identidade descrita em `identidade-pessoas.md`, ainda pendente de implementação.
+
 ## 6. Vítimas e grupos afetados
 
 ### 6.1 `vitimas` (E, evolução aditiva)

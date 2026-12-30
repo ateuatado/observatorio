@@ -91,7 +91,7 @@ Cada item segue `[ID] [P?] [US?] descrição com caminho`.
 
 - [ ] T040 Criar migration de catálogos territoriais e de domínio em `app/Database/Migrations/2026-08-25-000003_CreateCanonicalCatalogs.php` (depende de T012).
 - [ ] T041 [P] Criar migration de versões, publicações e atribuições em `app/Database/Migrations/2026-08-25-000004_CreateOccurrenceWorkflowTables.php` (depende de T012).
-- [ ] T042 [P] Criar migration de vínculos vítima/agente/fonte–violação em `app/Database/Migrations/2026-08-25-000005_CreateViolationRelations.php` (depende de T012).
+- [X] T042 [P] Criar migration de vínculos vítima/agente/fonte–violação em `app/Database/Migrations/2026-08-25-000005_CreateViolationRelations.php` (depende de T012).
 - [ ] T043 [P] Criar migration de dados restritos e autorizações acadêmicas em `app/Database/Migrations/2026-08-25-000006_CreateRestrictedDataTables.php` (depende de T012).
 - [ ] T044 [P] Criar migration de arquivos e derivações expurgadas em `app/Database/Migrations/2026-08-25-000007_CreateFileTables.php` (depende de T012).
 - [ ] T045 [P] Criar migration de auditoria e pendências de qualificação em `app/Database/Migrations/2026-08-25-000008_CreateGovernanceTables.php` (depende de T012).
@@ -102,7 +102,7 @@ Cada item segue `[ID] [P?] [US?] descrição com caminho`.
 - [ ] T050 [P] Criar models de auditoria e acesso em `app/Models/Governance/`.
 - [ ] T051 [P] Criar entities tipadas em `app/Entities/` para ocorrência, versão, publicação e autorização.
 - [ ] T052 Criar teste de subida/rollback seguro das migrations em `tests/database/CanonicalMigrationsTest.php` (depende de T040–T046).
-- [ ] T053 [P] Criar testes de unicidade e integridade N:N em `tests/database/ViolationRelationsTest.php`.
+- [X] T053 [P] Criar testes de unicidade e integridade N:N em `tests/database/ViolationRelationsTest.php`.
 - [ ] T054 [P] Criar testes de `RESTRICT` e exclusão lógica em `tests/database/DocumentPreservationTest.php`.
 - [ ] T055 [P] Criar testes de geometria 4326 e índice espacial em `tests/database/OccurrenceGeometryTest.php`.
 
