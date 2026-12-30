@@ -15,16 +15,21 @@ use Throwable;
 /** Administração de catálogos sem remover valores legados ou em uso. */
 final class CatalogosVitimas extends BaseController
 {
+    private const AGENT_CATALOGS = [
+        'instituicao_classes' => ['Instituições', 'Identifica o órgão ou corporação atribuído à participação.', 'ovpdh_instituicaoclasse', false],
+        'instituicao_tipos' => ['Unidades ou subunidades', 'Identifica unidades vinculadas a uma instituição.', 'ovpdh_instituicaotipo', false],
+    ];
     public function index(): string
     {
-        return view('admin/catalogos/index', ['title' => 'Catálogos — OVPDH', 'catalogos' => VictimCatalogs::DEFINITIONS]);
+        return view('admin/catalogos/index', ['title' => 'Catálogos — OVPDH', 'catalogos' => VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS]);
     }
 
     public function show(string $table): string
     {
         $definition = $this->definition($table);
         $items = Database::connect()->table($table)->orderBy('nome')->get()->getResultArray();
-        return view('admin/catalogos/show', ['title' => 'Catálogo — OVPDH', 'table' => $table, 'definition' => $definition, 'items' => $items]);
+        $classes = $table === 'instituicao_tipos' ? Database::connect()->table('instituicao_classes')->orderBy('nome')->get()->getResultArray() : [];
+        return view('admin/catalogos/show', ['title' => 'Catálogo — OVPDH', 'table' => $table, 'definition' => $definition, 'items' => $items, 'classes' => $classes]);
     }
 
     public function save(string $table)
@@ -50,6 +55,11 @@ final class CatalogosVitimas extends BaseController
             $before = null;
             if ($action === 'criar') {
                 $new = ['codigo' => 'manual_' . bin2hex(random_bytes(12)), 'nome' => $name, 'ativo' => true];
+                if ($table === 'instituicao_tipos') {
+                    $parent = $this->request->getPost('instituicao_classe_id');
+                    if (! is_string($parent) || ! ctype_digit($parent) || (int) $parent < 1 || $db->table('instituicao_classes')->where('id', (int) $parent)->where('ativo', true)->countAllResults() !== 1) throw new DomainException('Selecione uma instituição ativa.');
+                    $new['instituicao_classe_id'] = (int) $parent;
+                }
                 if (! $db->table($table)->insert($new)) throw new RuntimeException('Não foi possível criar a opção.');
                 $id = (int) $db->insertID();
             } else {
@@ -90,12 +100,14 @@ final class CatalogosVitimas extends BaseController
 
     private function definition(string $table): array
     {
-        return VictimCatalogs::DEFINITIONS[$table] ?? throw PageNotFoundException::forPageNotFound();
+        return (VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS)[$table] ?? throw PageNotFoundException::forPageNotFound();
     }
 
     private function isUsed(string $table, int $id): bool
     {
         $db = Database::connect();
+        if ($table === 'instituicao_classes' && ($db->table('instituicao_tipos')->where('instituicao_classe_id', $id)->countAllResults() > 0 || $db->table('agressores')->where('instituicao_classe_id', $id)->countAllResults() > 0)) return true;
+        if ($table === 'instituicao_tipos' && $db->table('agressores')->where('instituicao_tipo_id', $id)->countAllResults() > 0) return true;
         foreach ([['vitimas', VictimCatalogs::PUBLIC_FIELDS], ['vitima_perfil_restrito', VictimCatalogs::RESTRICTED_FIELDS]] as [$target, $fields]) {
             foreach ($fields as $field => $catalog) {
                 if ($catalog === $table && $db->table($target)->where($field, $id)->countAllResults() > 0) return true;

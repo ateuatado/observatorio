@@ -1,0 +1,307 @@
+{
+  "classes": [
+    {
+      "id": 1,
+      "nome": "Policia Militar"
+    },
+    {
+      "id": 2,
+      "nome": "Polícia Civil"
+    },
+    {
+      "id": 3,
+      "nome": "Polícia Científica"
+    },
+    {
+      "id": 4,
+      "nome": "Guarda Civil Municipal"
+    },
+    {
+      "id": 5,
+      "nome": "Polícia Federal"
+    },
+    {
+      "id": 6,
+      "nome": "Polícia Rodoviária Federal"
+    },
+    {
+      "id": 7,
+      "nome": "Polícia Ferroviária Federal"
+    },
+    {
+      "id": 8,
+      "nome": "Força Nacional de Segurança Pública"
+    },
+    {
+      "id": 9,
+      "nome": "Grupo Especial de Segurança de Fronteira (Gefron)"
+    },
+    {
+      "id": 10,
+      "nome": "Exército"
+    },
+    {
+      "id": 11,
+      "nome": "Marinha"
+    },
+    {
+      "id": 12,
+      "nome": "Aeronáutica"
+    },
+    {
+      "id": 13,
+      "nome": "Corpus de Bombeiros"
+    },
+    {
+      "id": 14,
+      "nome": "Polícia Legislativa"
+    },
+    {
+      "id": 15,
+      "nome": "Sistema penitenciário"
+    },
+    {
+      "id": 16,
+      "nome": "Agentes privados (vigilante / segurança)"
+    },
+    {
+      "id": 19,
+      "nome": "Outra"
+    },
+    {
+      "id": 99,
+      "nome": "Dado ausente (bd antigo)"
+    },
+    {
+      "id": 17,
+      "nome": "Ministério Público"
+    }
+  ],
+  "tipos": [
+    {
+      "id": 1,
+      "nome": "Força Tática",
+      "classe": 1
+    },
+    {
+      "id": 2,
+      "nome": "Batalhão de Operações Policiais Especiais (BOPE)",
+      "classe": 1
+    },
+    {
+      "id": 3,
+      "nome": "Rondas Ostensivas Tobias de Aguiar (ROTA)",
+      "classe": 1
+    },
+    {
+      "id": 4,
+      "nome": "Ronda Tática Metropolitana (ROTAM)",
+      "classe": 1
+    },
+    {
+      "id": 5,
+      "nome": "Rondas Ostensivas de Natureza Especial (RONE)",
+      "classe": 1
+    },
+    {
+      "id": 6,
+      "nome": "Ronda Ostensiva Com Apoio de Motocicletas (ROCAM)",
+      "classe": 1
+    },
+    {
+      "id": 7,
+      "nome": "Rondas Ostensivas Cândido Mariano (ROCAM)",
+      "classe": 1
+    },
+    {
+      "id": 8,
+      "nome": "Companhia Independente de Polícia Militar (CIEP)",
+      "classe": 1
+    },
+    {
+      "id": 9,
+      "nome": "Companhia Independente de Policiamento Especializado (CIPE)",
+      "classe": 1
+    },
+    {
+      "id": 10,
+      "nome": "Pelotão de Emprego Tático Operacional (PETO)",
+      "classe": 1
+    },
+    {
+      "id": 11,
+      "nome": "Polícia Militar Rodoviária",
+      "classe": 1
+    },
+    {
+      "id": 12,
+      "nome": "Tático Ostensivo Rodoviário (TOR)",
+      "classe": 1
+    },
+    {
+      "id": 13,
+      "nome": "Grupo Armado de Repressão a Roubos e Assaltos (Garra)",
+      "classe": 2
+    },
+    {
+      "id": 14,
+      "nome": "Departamento de Investigações sobre Crime Organizado (Deic)",
+      "classe": 2
+    },
+    {
+      "id": 15,
+      "nome": "Delegacia de Investigações sobre Entorpecentes (Dise)",
+      "classe": 2
+    },
+    {
+      "id": 16,
+      "nome": "Grupo de Operações Especiais (GOE)",
+      "classe": 2
+    },
+    {
+      "id": 17,
+      "nome": "Setor de Investigações Gerais Oeste (SIG Oeste)",
+      "classe": 2
+    },
+    {
+      "id": 18,
+      "nome": "Grupo de Intervenções Rápidas (GIR)",
+      "classe": 15
+    },
+    {
+      "id": 19,
+      "nome": "Judiciário",
+      "classe": 19
+    },
+    {
+      "id": 20,
+      "nome": "Ministério Público",
+      "classe": 19
+    },
+    {
+      "id": 21,
+      "nome": "Defensoria Pública",
+      "classe": 19
+    },
+    {
+      "id": 22,
+      "nome": "Outras",
+      "classe": 1
+    },
+    {
+      "id": 23,
+      "nome": "Outras",
+      "classe": 2
+    },
+    {
+      "id": 24,
+      "nome": "Outras",
+      "classe": 15
+    },
+    {
+      "id": 25,
+      "nome": "Outras",
+      "classe": 19
+    },
+    {
+      "id": 26,
+      "nome": "Batalhão de Choque",
+      "classe": 1
+    },
+    {
+      "id": 27,
+      "nome": "Batalhão de Ações Especiais de Polícia (BAEP)",
+      "classe": 1
+    },
+    {
+      "id": 28,
+      "nome": "Inspetoria de Operações Especiais (Iope)",
+      "classe": 4
+    },
+    {
+      "id": 29,
+      "nome": "Grupo Tático Operacional (GTOP)",
+      "classe": 1
+    },
+    {
+      "id": 30,
+      "nome": "Coordenadoria de Recursos Especiais (Core)",
+      "classe": 2
+    },
+    {
+      "id": 31,
+      "nome": "Batalhão Especializado de Policiamento do Interior (BEPI)",
+      "classe": 1
+    },
+    {
+      "id": 32,
+      "nome": "Rondas Ostensivas Tático Móvel (ROTAM)",
+      "classe": 1
+    },
+    {
+      "id": 33,
+      "nome": "Polícia Militar Ambiental",
+      "classe": 1
+    },
+    {
+      "id": 34,
+      "nome": "Rondas Especiais (Rondesp)",
+      "classe": 1
+    },
+    {
+      "id": 35,
+      "nome": "Companhia de Policiamento Especializado (CPE)",
+      "classe": 1
+    },
+    {
+      "id": 36,
+      "nome": "Ronda Ostensiva Municipal (Romu)",
+      "classe": 4
+    },
+    {
+      "id": 37,
+      "nome": "Departamento Geral de Polícia Especializada (DGPE)",
+      "classe": 2
+    },
+    {
+      "id": 38,
+      "nome": "Polinter",
+      "classe": 2
+    },
+    {
+      "id": 39,
+      "nome": "Batalhão de Rondas Especiais e Controle de Multidão (RECOM)",
+      "classe": 1
+    },
+    {
+      "id": 40,
+      "nome": "Batalhão Gêmeos",
+      "classe": 1
+    },
+    {
+      "id": 41,
+      "nome": "Batalhão de Guardas",
+      "classe": 1
+    },
+    {
+      "id": 42,
+      "nome": "Divisão Estadual de Narcóticos (Denarc)",
+      "classe": 2
+    },
+    {
+      "id": 43,
+      "nome": "Batalhão de Patrulhamento Tático Móvel (BPATAMO)",
+      "classe": 1
+    },
+    {
+      "id": 44,
+      "nome": "Instituto Médico Legal (IML)",
+      "classe": 3
+    },
+    {
+      "id": 45,
+      "nome": "Pelotão de Operações Especiais (Pelopes)",
+      "classe": 1
+    }
+  ]
+}

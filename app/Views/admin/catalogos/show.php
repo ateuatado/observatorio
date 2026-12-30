@@ -4,7 +4,7 @@
 <div class="mb-4">
     <a href="<?= base_url('painel/admin/catalogos') ?>" class="text-muted text-decoration-none">← Voltar aos catálogos</a>
     <h1 class="page-title-admin mt-2"><?= esc($definition[0]) ?></h1>
-    <p><?= esc($definition[1]) ?> Usado na ficha de vítimas<?= $definition[3] ? ', na seção restrita' : '' ?>.</p>
+    <p><?= esc($definition[1]) ?> Usado na ficha de <?= str_starts_with($table, 'instituicao_') ? 'agentes ou instituições' : 'vítimas' ?><?= $definition[3] ? ', na seção restrita' : '' ?>.</p>
 </div>
 <div class="form-section">
     <h2 class="h5">Nova opção</h2>
@@ -13,6 +13,7 @@
         <div class="row g-3">
             <div class="col-md-6"><label for="novo-nome">Nome</label><input class="form-control" id="novo-nome" name="nome" required maxlength="255"></div>
             <div class="col-md-6"><label for="novo-motivo">Justificativa</label><input class="form-control" id="novo-motivo" name="motivo" required maxlength="1000"></div>
+            <?php if ($table === 'instituicao_tipos'): ?><div class="col-md-6"><label for="instituicao_classe_id">Instituição</label><select id="instituicao_classe_id" name="instituicao_classe_id" class="form-select" required><option value="">Selecione</option><?php foreach ($classes as $class): ?><?php if (in_array($class['ativo'], [true, 1, '1', 't'], true)): ?><option value="<?= (int) $class['id'] ?>"><?= esc($class['nome']) ?></option><?php endif; ?><?php endforeach; ?></select></div><?php endif; ?>
         </div>
         <button class="btn-ovpdh-primary mt-3" name="acao" value="criar">Adicionar opção</button>
     </form>
@@ -24,6 +25,7 @@
     <?php $active = in_array($item['ativo'], [true, 1, '1', 't'], true); ?>
     <form method="post" action="<?= $url ?>" class="form-admin border-top py-3">
         <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $item['id'] ?>">
+        <?php if ($table === 'instituicao_tipos'): ?><?php foreach ($classes as $class): ?><?php if ((int) $class['id'] === (int) $item['instituicao_classe_id']): ?><p class="text-muted mb-1">Instituição: <?= esc($class['nome']) ?></p><?php endif; ?><?php endforeach; ?><?php endif; ?>
         <div class="row g-2 align-items-end">
             <div class="col-md-4"><label for="nome-<?= (int) $item['id'] ?>">Nome</label><input class="form-control" id="nome-<?= (int) $item['id'] ?>" name="nome" maxlength="255" value="<?= esc($item['nome'], 'attr') ?>"></div>
             <div class="col-md-4"><label for="motivo-<?= (int) $item['id'] ?>">Justificativa</label><input class="form-control" id="motivo-<?= (int) $item['id'] ?>" name="motivo" maxlength="1000" required></div>
