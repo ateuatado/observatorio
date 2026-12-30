@@ -31,7 +31,7 @@ final class OccurrenceRouteAccessTest extends PostgresTestCase
         $read->assertStatus(404);
         self::assertStringNotContainsString('Conteúdo reservado para teste', $read->getBody());
 
-        $write = $this->post('painel/ocorrencias/' . $id . '/editar', ['titulo' => 'Alteração indevida']);
+        $write = $this->post('painel/ocorrencias/' . $id . '/editar', ['titulo' => 'Alteração indevida', csrf_token() => csrf_hash()]);
         $write->assertStatus(404);
         self::assertSame('Conteúdo reservado para teste', $this->db->table('ocorrencias')->where('id', $id)->get()->getRow('titulo'));
     }

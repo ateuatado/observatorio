@@ -35,11 +35,11 @@ final class AuthenticationFlowTest extends PostgresTestCase
     public function testValidCredentialsAuthenticateAndInvalidCredentialsDoNot(): void
     {
         $user = $this->createTestUser();
-        $invalid = $this->post('login', ['email' => $user->email, 'password' => 'senha-incorreta']);
+        $invalid = $this->post('login', ['email' => $user->email, 'password' => 'senha-incorreta', csrf_token() => csrf_hash()]);
         $invalid->assertRedirect();
         self::assertFalse(auth()->loggedIn());
 
-        $valid = $this->post('login', ['email' => $user->email, 'password' => 'Test@123456!']);
+        $valid = $this->post('login', ['email' => $user->email, 'password' => 'Test@123456!', csrf_token() => csrf_hash()]);
         $valid->assertRedirect();
         self::assertTrue(auth()->loggedIn());
         self::assertSame((int) $user->id, (int) auth()->id());

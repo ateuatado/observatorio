@@ -58,6 +58,6 @@ Não publique `phpinfo.txt`, `.env`, backups ou o diretório do projeto acima de
 
 - Há alterações locais ainda não versionadas: um `git clone` da branch remota não contém necessariamente o trabalho atual.
 - As tabelas e o fluxo de publicação ainda estão em construção. As telas legadas de vítimas e agentes foram desativadas enquanto se implementa a autorização por ocorrência.
-- CSRF global está desativado na configuração atual; a autocuradoria e a publicação precisam dos fluxos de auditoria e privacidade completos antes de dados reais.
+- A proteção CSRF está ativa em todas as requisições de escrita; a autocuradoria e a publicação precisam dos fluxos de auditoria e privacidade completos antes de dados reais.
 - Antes de executar migrations, confirme o banco e o ambiente de destino, faça backup e valide a sequência completa em homologação. Não execute `migrate:refresh`, `db:wipe` nem importe o legado na VPS de produção.
 - Defina estratégia de publicação do código, backup, rollback e autenticação inicial sem expor senhas no histórico de comandos. A aplicação deve permanecer protegida até a verificação de segurança.

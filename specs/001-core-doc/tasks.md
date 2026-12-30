@@ -331,7 +331,7 @@ Cada item segue `[ID] [P?] [US?] descrição com caminho`.
 - [ ] T180 [P] Revisar rótulos, ajuda, mensagens de erro e contraste dos componentes.
 - [ ] T181 [P] Aplicar e testar CSP sem scripts inline em `app/Config/ContentSecurityPolicy.php`.
 - [ ] T182 [P] Testar upload por MIME, tamanho e armazenamento não executável em `tests/security/SecureUploadTest.php`.
-- [ ] T183 [P] Testar CSRF nas mutações críticas em `tests/security/CsrfProtectionTest.php`.
+- [x] T183 [P] Testar CSRF nas mutações críticas em `tests/security/CsrfProtectionTest.php`.
 - [ ] T184 [P] Testar paginação e tempo das listas com volume equivalente ao legado em `tests/integration/LegacyScaleQueryTest.php`.
 - [ ] T185 Executar suíte completa com `composer test` e corrigir falhas.
 - [ ] T186 Validar migrations em banco PostgreSQL vazio e cópia de homologação.
