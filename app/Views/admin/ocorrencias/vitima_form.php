@@ -40,7 +40,7 @@ $select = static function (string $field, string $table, array $values, ?string 
         <p class="text-muted mt-3 mb-0">A ficha específica para vítimas coletivas será definida com os especialistas.</p>
     </div>
 
-    <?php if ($message !== null): ?><div class="alert-ovpdh-error mb-3"><?= esc($message) ?></div><?php endif; ?>
+    <?php if ($message !== null): ?><div class="alert-ovpdh-error mb-3" role="alert"><?= esc($message) ?></div><?php endif; ?>
     <?php if (! $protected && $message === null): ?><p class="text-muted">Os dados de identificação e outras informações restritas são acessíveis a administradores autorizados.</p><?php endif; ?>
     <?php if ($protected): ?>
     <div class="form-section">

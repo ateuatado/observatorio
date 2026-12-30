@@ -141,7 +141,7 @@
 <!-- Bootstrap JS (local) -->
 <script src="<?= base_url('assets/js/bootstrap.bundle.min.js') ?>"></script>
 <!-- OVPDH JS -->
-<script src="<?= base_url('assets/js/ovpdh.js') ?>"></script>
+<script src="<?= base_url('assets/js/ovpdh.js') ?>?v=<?= (int) filemtime(FCPATH . 'assets/js/ovpdh.js') ?>"></script>
 <?= $this->renderSection('scripts') ?>
 
 </body>

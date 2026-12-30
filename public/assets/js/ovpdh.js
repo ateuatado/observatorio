@@ -4,8 +4,8 @@
  */
 
 document.addEventListener("DOMContentLoaded", function() {
-    // Alertas que desaparecem após alguns segundos
-    const alerts = document.querySelectorAll('.alert-ovpdh-success, .alert-ovpdh-error');
+    // Somente confirmações desaparecem; erros permanecem disponíveis para leitura.
+    const alerts = document.querySelectorAll('.alert-ovpdh-success');
     alerts.forEach(function(alert) {
         setTimeout(function() {
             alert.style.transition = 'opacity 0.5s ease';

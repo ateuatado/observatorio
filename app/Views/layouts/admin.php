@@ -184,7 +184,7 @@
 <!-- Chart.js (local) -->
 <script src="<?= base_url('assets/js/chart.umd.min.js') ?>"></script>
 <!-- OVPDH JS -->
-<script src="<?= base_url('assets/js/ovpdh.js') ?>"></script>
+<script src="<?= base_url('assets/js/ovpdh.js') ?>?v=<?= (int) filemtime(FCPATH . 'assets/js/ovpdh.js') ?>"></script>
 <script>
 // Sidebar toggle mobile
 document.getElementById('sidebarToggle')?.addEventListener('click', function() {
