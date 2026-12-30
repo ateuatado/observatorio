@@ -7,6 +7,8 @@ use App\Models\OcorrenciaModel;
 use App\Models\VitimaModel;
 use App\Models\AgressorModel;
 use App\Models\RevisaoModel;
+use App\Services\Authorization\OccurrencePolicy;
+use Config\Permissions;
 
 class Ocorrencias extends BaseController
 {
@@ -56,6 +58,13 @@ class Ocorrencias extends BaseController
             throw new \CodeIgniter\Exceptions\PageNotFoundException();
         }
 
+        $db = db_connect();
+        $atribuicoes = $db->tableExists('ocorrencia_atribuicoes')
+            ? array_map(static fn (array $row): int => (int) $row['user_id'], $db->table('ocorrencia_atribuicoes')->select('user_id')->where('ocorrencia_id', $id)->where('fim_em', null)->get()->getResultArray())
+            : [];
+        $permissions = auth()->user()->can(Permissions::OCORRENCIAS_EDITAR) ? [Permissions::OCORRENCIAS_EDITAR] : [];
+        $podeEditar = (new OccurrencePolicy())->decide((int) auth()->id(), $permissions, $ocorrencia, OccurrencePolicy::EDIT, $atribuicoes)['allowed'];
+
         return view('admin/ocorrencias/show', [
             'title'      => 'Ocorrência #' . $id . ' — OVPDH',
             'ocorrencia' => $ocorrencia,
@@ -63,6 +72,7 @@ class Ocorrencias extends BaseController
             'agressores' => $this->agressorModel->getByOcorrencia($id),
             'revisoes'   => $this->revisaoModel->getByOcorrencia($id),
             'user'       => auth()->user(),
+            'podeEditar' => $podeEditar,
         ]);
     }
 

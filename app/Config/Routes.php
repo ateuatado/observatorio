@@ -44,6 +44,10 @@ $routes->group('painel', ['filter' => 'session'], function($routes) {
     $routes->get('ocorrencias/(:num)', 'Admin\Ocorrencias::show/$1', ['filter' => 'occurrence-access:view,3']);
     $routes->get('ocorrencias/(:num)/editar', 'Admin\Ocorrencias::edit/$1', ['filter' => 'occurrence-access:edit,3']);
     $routes->post('ocorrencias/(:num)/editar', 'Admin\Ocorrencias::update/$1', ['filter' => 'occurrence-access:edit,3']);
+    $routes->get('ocorrencias/(:num)/participantes/(:segment)/novo', 'Admin\Participantes::form/$1/$2', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/participantes/(:segment)/novo', 'Admin\Participantes::save/$1/$2', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
+    $routes->get('ocorrencias/(:num)/participantes/(:segment)/(:num)/editar', 'Admin\Participantes::form/$1/$2/$3', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/participantes/(:segment)/(:num)/editar', 'Admin\Participantes::save/$1/$2/$3', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
     $routes->post('ocorrencias/(:num)/status', 'Admin\Ocorrencias::updateStatus/$1', ['filter' => 'occurrence-access:review,3']);
 
     // Os cadastros legados expõem dados entre ocorrências e serão substituídos

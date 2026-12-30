@@ -8,7 +8,7 @@
     <div class="d-flex justify-content-between align-items-center mt-2">
         <h1 class="page-title-admin">Detalhes do Caso <span>#<?= $ocorrencia['id'] ?></span></h1>
         <div class="d-flex gap-2">
-            <?php if (auth()->user()->can('ocorrencias.edit')): ?>
+            <?php if ($podeEditar): ?>
             <a href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/editar') ?>" class="btn-ovpdh-outline">
                 <i class="bi bi-pencil"></i> Editar Caso
             </a>
@@ -54,6 +54,9 @@
         <!-- Vítimas vinculadas -->
         <div class="form-section">
             <h2 class="form-section-title"><span>2</span> Vítimas do Caso</h2>
+            <?php if ($podeEditar): ?>
+                <a class="btn-ovpdh-outline mb-3" href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/vitimas/novo') ?>">Adicionar vítima</a>
+            <?php endif; ?>
             <?php if (empty($vitimas)): ?>
                 <div class="text-muted py-2" style="font-size: .9rem;">Nenhuma vítima vinculada a este caso.</div>
             <?php else: ?>
@@ -66,16 +69,18 @@
                                 <th>Gênero</th>
                                 <th>Raça/Etnia</th>
                                 <th>Desfecho</th>
+                                <?php if ($podeEditar): ?><th>Ações</th><?php endif; ?>
                             </tr>
                         </thead>
                         <tbody>
                             <?php foreach ($vitimas as $v): ?>
                             <tr>
-                                <td class="fw-bold"><?= $v['anonimo'] ? 'Anônimo' : esc($v['nome']) ?></td>
+                                <td class="fw-bold"><?= $v['anonimo'] ? 'Anônimo' : esc($v['nome'] ?: 'Não informado') ?></td>
                                 <td><?= esc($v['idade'] ?? 'N/A') ?></td>
                                 <td><?= esc($v['genero'] ?? 'N/A') ?></td>
                                 <td><?= esc($v['raca_etnia'] ?? 'N/A') ?></td>
                                 <td><span class="badge bg-danger"><?= esc($v['desfecho'] ?? 'N/A') ?></span></td>
+                                <?php if ($podeEditar): ?><td><a href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/vitimas/' . $v['id'] . '/editar') ?>">Editar</a></td><?php endif; ?>
                             </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -87,6 +92,9 @@
         <!-- Agressores vinculados -->
         <div class="form-section">
             <h2 class="form-section-title"><span>3</span> Agressores (Agentes do Estado)</h2>
+            <?php if ($podeEditar): ?>
+                <a class="btn-ovpdh-outline mb-3" href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/agentes/novo') ?>">Adicionar agente ou instituição</a>
+            <?php endif; ?>
             <?php if (empty($agressores)): ?>
                 <div class="text-muted py-2" style="font-size: .9rem;">Nenhum agressor cadastrado.</div>
             <?php else: ?>
@@ -98,6 +106,7 @@
                                 <th>Órgão/Corporação</th>
                                 <th>Batalhão</th>
                                 <th>Identificado?</th>
+                                <?php if ($podeEditar): ?><th>Ações</th><?php endif; ?>
                             </tr>
                         </thead>
                         <tbody>
@@ -107,6 +116,7 @@
                                 <td><?= esc($a['orgao'] ?? 'N/A') ?></td>
                                 <td><?= esc($a['batalhao'] ?? 'N/A') ?></td>
                                 <td><?= $a['identificado'] ? 'Sim (' . esc($a['identificacao']) . ')' : 'Não' ?></td>
+                                <?php if ($podeEditar): ?><td><a href="<?= base_url('painel/ocorrencias/' . $ocorrencia['id'] . '/participantes/agentes/' . $a['id'] . '/editar') ?>">Editar</a></td><?php endif; ?>
                             </tr>
                             <?php endforeach; ?>
                         </tbody>
