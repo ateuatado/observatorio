@@ -156,8 +156,11 @@ class App extends BaseConfig
      * made via a secure connection (HTTPS). If the incoming request is not
      * secure, the user will be redirected to a secure version of the page
      * and the HTTP Strict Transport Security (HSTS) header will be set.
+     *
+     * Ativo somente em produção. O NGINX precisa informar HTTPS ao PHP; sem
+     * isso, o redirecionamento entra em laço.
      */
-    public bool $forceGlobalSecureRequests = false;
+    public bool $forceGlobalSecureRequests = (ENVIRONMENT === 'production');
 
     /**
      * --------------------------------------------------------------------------
