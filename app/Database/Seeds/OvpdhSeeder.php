@@ -2,30 +2,36 @@
 
 namespace App\Database\Seeds;
 
+use App\Database\Seeds\Concerns\UsesDemoPassword;
 use CodeIgniter\Database\Seeder;
 
 class OvpdhSeeder extends Seeder
 {
+    use UsesDemoPassword;
+
     public function run(): void
     {
-        $this->seedUsers();
+        // Conferida antes de qualquer gravação.
+        $password = $this->demoPassword();
+
+        $this->seedUsers($password);
         $this->seedHistorico();
         $this->seedProdutos();
         $this->seedOcorrencias();
     }
 
-    private function seedUsers(): void
+    private function seedUsers(#[\SensitiveParameter] string $password): void
     {
         $users = auth()->getProvider();
 
         $usersData = [
-            ['email' => 'admin@ovpdh.pucsp.br',       'username' => 'admin',       'password' => 'Admin@2024!',   'group' => 'admin',        'name' => 'Administrador OVPDH'],
-            ['email' => 'superadmin@ovpdh.pucsp.br',  'username' => 'superadmin',  'password' => 'Super@2024!',   'group' => 'superadmin',   'name' => 'Super Administrador'],
-            ['email' => 'voluntario@ovpdh.pucsp.br',  'username' => 'voluntario1', 'password' => 'Voluntario@24', 'group' => 'voluntario',   'name' => 'Maria das Graças Silva'],
-            ['email' => 'colaborador@ovpdh.pucsp.br', 'username' => 'colaborador1','password' => 'Colab@2024!',   'group' => 'colaborador',  'name' => 'João Paulo Ferreira'],
-            ['email' => 'advogado@ovpdh.pucsp.br',    'username' => 'advogado1',   'password' => 'Adv@2024!',     'group' => 'advogado',     'name' => 'Dr. Carlos Eduardo Mendes'],
-            ['email' => 'academico@ovpdh.pucsp.br',   'username' => 'academico1',  'password' => 'Acad@2024!',    'group' => 'academico',    'name' => 'Profa. Dra. Ana Lúcia Borges'],
-            ['email' => 'ativista@ovpdh.pucsp.br',    'username' => 'ativista1',   'password' => 'Ativi@2024!',   'group' => 'ativista',     'name' => 'Pedro Henrique Costa'],
+            ['email' => 'admin@ovpdh.pucsp.br', 'username' => 'admin', 'group' => 'administrador', 'name' => 'Administrador OVPDH'],
+            ['email' => 'superadmin@ovpdh.pucsp.br', 'username' => 'superadmin', 'group' => 'superadministrador', 'name' => 'Super Administrador'],
+            ['email' => 'voluntario@ovpdh.pucsp.br', 'username' => 'voluntario1', 'group' => 'usuario', 'name' => 'Maria das Graças Silva'],
+            ['email' => 'colaborador@ovpdh.pucsp.br', 'username' => 'colaborador1', 'group' => 'curador', 'name' => 'João Paulo Ferreira'],
+            ['email' => 'advogado@ovpdh.pucsp.br', 'username' => 'advogado1', 'group' => 'usuario', 'name' => 'Dr. Carlos Eduardo Mendes'],
+            ['email' => 'academico@ovpdh.pucsp.br', 'username' => 'academico1', 'group' => 'usuario', 'name' => 'Profa. Dra. Ana Lúcia Borges'],
+            ['email' => 'ativista@ovpdh.pucsp.br', 'username' => 'ativista1', 'group' => 'usuario', 'name' => 'Pedro Henrique Costa'],
         ];
 
         foreach ($usersData as $ud) {
@@ -37,7 +43,7 @@ class OvpdhSeeder extends Seeder
             $user = new \CodeIgniter\Shield\Entities\User([
                 'username' => $ud['username'],
                 'email'    => $ud['email'],
-                'password' => $ud['password'],
+                'password' => $password,
                 'active'   => 1,
             ]);
             $users->save($user);

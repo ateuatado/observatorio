@@ -56,6 +56,14 @@
 # encryption.key =
 
 #--------------------------------------------------------------------
+# DEMO ACCOUNTS
+#--------------------------------------------------------------------
+
+# Senha das contas criadas pelos seeders de demonstracao (minimo de 12
+# caracteres). Nunca registre o valor no Git; nao use em producao.
+# ovpdh.senhaDemonstracao =
+
+#--------------------------------------------------------------------
 # SESSION
 #--------------------------------------------------------------------
 

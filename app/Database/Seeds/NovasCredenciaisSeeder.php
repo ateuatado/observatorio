@@ -2,6 +2,7 @@
 
 namespace App\Database\Seeds;
 
+use App\Database\Seeds\Concerns\UsesDemoPassword;
 use CodeIgniter\Database\Seeder;
 use CodeIgniter\Shield\Entities\User;
 use CodeIgniter\Shield\Models\UserModel;
@@ -9,12 +10,18 @@ use CodeIgniter\Shield\Models\UserModel;
 /**
  * Cria usuários adicionais de teste alinhados aos grupos oficiais do OVPDH.
  * 
+ * Requer ovpdh.senhaDemonstracao no ambiente e não executa em produção.
+ *
  * Uso: php spark db:seed NovasCredenciaisSeeder
  */
 class NovasCredenciaisSeeder extends Seeder
 {
+    use UsesDemoPassword;
+
     public function run(): void
     {
+        $password = $this->demoPassword();
+
         $users = new UserModel();
 
         // Lista de novos usuários de teste
@@ -22,38 +29,32 @@ class NovasCredenciaisSeeder extends Seeder
             [
                 'username' => 'teste_superadmin',
                 'email'    => 'superadmin@teste.ovp',
-                'password' => 'Teste@Super2026',
-                'group'    => 'superadmin',
+                'group'    => 'superadministrador',
             ],
             [
                 'username' => 'teste_admin',
                 'email'    => 'admin@teste.ovp',
-                'password' => 'Teste@Admin2026',
-                'group'    => 'admin',
+                'group'    => 'administrador',
             ],
             [
                 'username' => 'teste_voluntario',
                 'email'    => 'voluntario@teste.ovp',
-                'password' => 'Teste@Voluntario2026',
-                'group'    => 'voluntario',
+                'group'    => 'usuario',
             ],
             [
                 'username' => 'teste_colaborador',
                 'email'    => 'colaborador@teste.ovp',
-                'password' => 'Teste@Colab2026',
-                'group'    => 'colaborador',
+                'group'    => 'curador',
             ],
             [
                 'username' => 'teste_advogado',
                 'email'    => 'advogado@teste.ovp',
-                'password' => 'Teste@Advogado2026',
-                'group'    => 'advogado',
+                'group'    => 'usuario',
             ],
             [
                 'username' => 'teste_academico',
                 'email'    => 'academico@teste.ovp',
-                'password' => 'Teste@Academico2026',
-                'group'    => 'academico',
+                'group'    => 'usuario',
             ],
         ];
 
@@ -79,13 +80,13 @@ class NovasCredenciaisSeeder extends Seeder
             $user = $users->findById($userId);
             $user->createEmailIdentity([
                 'email'    => $dados['email'],
-                'password' => $dados['password'],
+                'password' => $password,
             ]);
 
             $user->addGroup($dados['group']);
 
             echo "✅ [{$dados['group']}] {$dados['username']} criado!\n";
-            echo "   📧 {$dados['email']} | 🔑 {$dados['password']}\n";
+            echo "   📧 {$dados['email']}\n";
         }
     }
 }
