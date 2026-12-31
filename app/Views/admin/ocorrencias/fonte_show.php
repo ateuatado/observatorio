@@ -1,0 +1,11 @@
+<?= $this->extend('layouts/admin') ?>
+<?= $this->section('content') ?>
+<div class="mb-4"><a href="<?= base_url('painel/ocorrencias/' . $caseId) ?>">← Voltar ao caso</a><h1 class="page-title-admin mt-2">Fonte <span>#<?= (int) $source['id'] ?></span></h1><p>Caso #<?= (int) $caseId ?> · <?= (int) $source['restrita'] === 1 ? 'Restrita' : 'Interna ao caso' ?></p></div>
+<div class="form-section"><div class="row g-3">
+<?php foreach (['tipo' => 'Tipo de fonte', 'titulo' => 'Título', 'data_fonte' => 'Data da fonte', 'data_acesso' => 'Data de acesso', 'referencia' => 'Referência ou forma de acesso', 'descricao' => 'Observações', 'tipo_audiovisual_nome' => 'Tipo de conteúdo audiovisual', 'acesso_audiovisual' => 'Acesso audiovisual'] as $field => $label): ?><div class="col-md-6"><strong><?= esc($label) ?></strong><p><?= nl2br(esc($source[$field] ?: 'Não informado')) ?></p></div><?php endforeach; ?>
+<div class="col-md-6"><strong>Link</strong><p><?php $url = $source['url'] ?? ''; if ($url !== '' && filter_var($url, FILTER_VALIDATE_URL) && in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true)): ?><a href="<?= esc($url, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc($url) ?></a><?php else: ?><?= esc($url ?: 'Não informado') ?><?php endif; ?></p></div>
+<div class="col-md-6"><strong>Denúncia</strong><p><?= $source['denuncia'] === null ? 'Não informado' : (in_array($source['denuncia'], [true, 1, '1', 't'], true) ? 'Sim' : 'Não') ?></p></div>
+</div></div>
+<div class="form-section"><h2 class="h5">Violações relacionadas</h2><?php if ($violations === []): ?><p class="text-muted">Nenhuma violação vinculada.</p><?php else: ?><ul><?php foreach ($violations as $v): ?><li>#<?= (int) $v['id'] ?> — <?= esc($v['tipo'] ?: ($v['conduta'] ?: 'Violação sem classificação')) ?></li><?php endforeach; ?></ul><?php endif; ?></div>
+<div class="form-section"><h2 class="h5">Arquivos</h2><?php if ($files === []): ?><p class="text-muted">Nenhum arquivo anexado.</p><?php else: ?><ul><?php foreach ($files as $file): ?><li><a href="<?= base_url('painel/ocorrencias/' . $caseId . '/fontes/' . $source['id'] . '/arquivos/' . $file['id']) ?>"><?= esc($file['nome_original']) ?></a> (<?= number_format((int) $file['tamanho_bytes'] / 1024, 1, ',', '.') ?> KB)</li><?php endforeach; ?></ul><?php endif; ?></div>
+<?= $this->endSection() ?>

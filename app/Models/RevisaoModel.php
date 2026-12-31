@@ -21,8 +21,10 @@ class RevisaoModel extends Model
 
     public function getByOcorrencia(int $ocorrenciaId): array
     {
-        return $this->where('ocorrencia_id', $ocorrenciaId)
-            ->orderBy('created_at', 'DESC')
+        return $this->select('ocorrencia_revisoes.*, users.username AS autor')
+            ->join('users', 'users.id = ocorrencia_revisoes.user_id', 'left')
+            ->where('ocorrencia_revisoes.ocorrencia_id', $ocorrenciaId)
+            ->orderBy('ocorrencia_revisoes.created_at', 'DESC')
             ->findAll();
     }
 }

@@ -6,9 +6,12 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Services\Ocorrencias\ViolationFormService;
+use App\Services\Ocorrencias\SourceAccess;
+use App\Services\Authorization\OccurrencePolicy;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Config\Database;
 use Config\ViolationCatalogs;
+use Config\Permissions;
 use DomainException;
 
 final class Violacoes extends BaseController
@@ -20,8 +23,21 @@ final class Violacoes extends BaseController
         if ($item === null) throw PageNotFoundException::forPageNotFound();
         $meios = $db->table('violacao_meios_instrumentos x')->select('m.nome')->join('meios_instrumentos m', 'm.id = x.meio_instrumento_id')->where('x.violacao_id', $id)->orderBy('m.nome')->get()->getResultArray();
         $corpo = $db->table('violacao_lesoes_corpo x')->select('c.nome')->join('lesoes_corpo c', 'c.id = x.lesao_corpo_id')->where('x.violacao_id', $id)->orderBy('c.nome')->get()->getResultArray();
+        $case = $db->table('ocorrencias')->select('id, user_id, status')->where('id', $caseId)->where('deleted_at', null)->get()->getRowArray();
+        if ($case === null) throw PageNotFoundException::forPageNotFound();
+        $assignments = $db->tableExists('ocorrencia_atribuicoes') ? array_map(static fn (array $row): int => (int) $row['user_id'], $db->table('ocorrencia_atribuicoes')->select('user_id')->where('ocorrencia_id', $caseId)->where('fim_em', null)->get()->getResultArray()) : [];
+        $permissions = auth()->user()->can(Permissions::OCORRENCIAS_EDITAR) ? [Permissions::OCORRENCIAS_EDITAR] : [];
+        $canEdit = (new OccurrencePolicy())->decide((int) auth()->id(), $permissions, $case, OccurrencePolicy::EDIT, $assignments)['allowed'];
+        $relations = $db->table('violacao_atribuicoes r')->select('r.id, r.vitima_id, r.agressor_id, a.tipo_agente, a.orgao')->join('agressores a', 'a.id = r.agressor_id')->where('r.ocorrencia_id', $caseId)->where('r.violacao_id', $id)->where('r.removido_em', null)->orderBy('r.id')->get()->getResultArray();
+        $sourceLinks = [];
+        if ($relations !== []) {
+            $relationIds = array_map(static fn (array $row): int => (int) $row['id'], $relations);
+            $rows = $db->table('atribuicao_fontes af')->select('af.atribuicao_id, f.id, f.restrita')->join('ocorrencia_fontes f', 'f.id = af.fonte_id')->whereIn('af.atribuicao_id', $relationIds)->where('af.removido_em', null)->orderBy('f.id')->get()->getResultArray();
+            foreach ($rows as $row) $sourceLinks[(int) $row['atribuicao_id']][] = ['id' => (int) $row['id'], 'allowed' => SourceAccess::allowed(auth()->user(), $row)];
+        }
         $this->response->setHeader('Cache-Control', 'no-store, private');
-        return view('admin/ocorrencias/violacao_show', ['title' => 'Violação — OVPDH', 'caseId' => $caseId, 'item' => $item, 'meios' => $meios, 'corpo' => $corpo]);
+        $links = (new \App\Services\Ocorrencias\ViolationLinkSummary($db))->forCase($caseId)[$id] ?? ['vitimas' => 0, 'agentes' => 0, 'fontes' => 0];
+        return view('admin/ocorrencias/violacao_show', ['title' => 'Violação — OVPDH', 'caseId' => $caseId, 'item' => $item, 'meios' => $meios, 'corpo' => $corpo, 'relations' => $relations, 'sourceLinks' => $sourceLinks, 'canEdit' => $canEdit, 'links' => $links]);
     }
 
     public function form(int $caseId, ?int $id = null, ?array $submitted = null, ?string $error = null): string

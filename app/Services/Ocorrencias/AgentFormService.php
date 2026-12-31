@@ -80,6 +80,7 @@ final class AgentFormService
             $wanted = isset($selected[$violation]);
             $active = $row['removido_em'] === null;
             if ($wanted !== $active) {
+                if (! $wanted && $this->db->tableExists('violacao_atribuicoes') && $this->db->table('violacao_atribuicoes')->where('violacao_id', $violation)->where('agressor_id', $id)->where('removido_em', null)->countAllResults() > 0) throw new DomainException('Desfaça primeiro as relações entre este agente e vítimas nesta violação.');
                 if (! $this->db->table('agressor_violacoes')->where('agressor_id', $id)->where('violacao_id', $violation)->update(['removido_em' => $wanted ? null : date('Y-m-d H:i:s')])) throw new RuntimeException('Não foi possível alterar o vínculo.');
                 $this->event($actor, $id, $violation, $wanted ? 'vinculado' : 'desvinculado');
             }

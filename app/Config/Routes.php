@@ -44,11 +44,22 @@ $routes->group('painel', ['filter' => 'session'], function($routes) {
     $routes->get('ocorrencias/(:num)', 'Admin\Ocorrencias::show/$1', ['filter' => 'occurrence-access:view,3']);
     $routes->get('ocorrencias/(:num)/editar', 'Admin\Ocorrencias::edit/$1', ['filter' => 'occurrence-access:edit,3']);
     $routes->post('ocorrencias/(:num)/editar', 'Admin\Ocorrencias::update/$1', ['filter' => 'occurrence-access:edit,3']);
+    $routes->get('ocorrencias/(:num)/fontes/nova', 'Admin\Fontes::form/$1', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/fontes/nova', 'Admin\Fontes::save/$1', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
+    $routes->get('ocorrencias/(:num)/fontes/(:num)', 'Admin\Fontes::show/$1/$2', ['filter' => 'occurrence-access:view,3']);
+    $routes->get('ocorrencias/(:num)/fontes/(:num)/editar', 'Admin\Fontes::form/$1/$2', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/fontes/(:num)/editar', 'Admin\Fontes::save/$1/$2', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
+    $routes->get('ocorrencias/(:num)/fontes/(:num)/arquivos/(:num)', 'Admin\Fontes::download/$1/$2/$3', ['filter' => 'occurrence-access:view,3']);
     $routes->get('ocorrencias/(:num)/violacoes/nova', 'Admin\Violacoes::form/$1', ['filter' => 'occurrence-access:edit,3']);
     $routes->post('ocorrencias/(:num)/violacoes/nova', 'Admin\Violacoes::save/$1', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
     $routes->get('ocorrencias/(:num)/violacoes/(:num)', 'Admin\Violacoes::show/$1/$2', ['filter' => 'occurrence-access:view,3']);
     $routes->get('ocorrencias/(:num)/violacoes/(:num)/editar', 'Admin\Violacoes::form/$1/$2', ['filter' => 'occurrence-access:edit,3']);
     $routes->post('ocorrencias/(:num)/violacoes/(:num)/editar', 'Admin\Violacoes::save/$1/$2', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
+    $routes->get('ocorrencias/(:num)/violacoes/(:num)/relacoes/nova', 'Admin\Atribuicoes::form/$1/$2', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/violacoes/(:num)/relacoes/nova', 'Admin\Atribuicoes::save/$1/$2', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
+    $routes->get('ocorrencias/(:num)/violacoes/(:num)/relacoes/(:num)/editar', 'Admin\Atribuicoes::form/$1/$2/$3', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/violacoes/(:num)/relacoes/(:num)/editar', 'Admin\Atribuicoes::save/$1/$2/$3', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
+    $routes->post('ocorrencias/(:num)/violacoes/(:num)/relacoes/(:num)/desfazer', 'Admin\Atribuicoes::remove/$1/$2/$3', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
     $routes->get('ocorrencias/(:num)/participantes/(:segment)/novo', 'Admin\Participantes::form/$1/$2', ['filter' => 'occurrence-access:edit,3']);
     $routes->post('ocorrencias/(:num)/participantes/(:segment)/novo', 'Admin\Participantes::save/$1/$2', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
     $routes->get('ocorrencias/(:num)/participantes/(:segment)/(:num)/editar', 'Admin\Participantes::form/$1/$2/$3', ['filter' => 'occurrence-access:edit,3']);
@@ -56,6 +67,11 @@ $routes->group('painel', ['filter' => 'session'], function($routes) {
     $routes->get('ocorrencias/(:num)/participantes/(:segment)/(:num)/identificacao', 'Admin\Identificacao::form/$1/$2/$3', ['filter' => 'occurrence-access:view,3']);
     $routes->post('ocorrencias/(:num)/participantes/(:segment)/(:num)/identificacao', 'Admin\Identificacao::process/$1/$2/$3', ['filter' => ['occurrence-access:view,3', 'csrf']]);
     $routes->post('ocorrencias/(:num)/status', 'Admin\Ocorrencias::updateStatus/$1', ['filter' => 'occurrence-access:review,3']);
+    $routes->get('ocorrencias/(:num)/preparacao-publica', 'Admin\PreparacaoPublica::form/$1', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/preparacao-publica', 'Admin\PreparacaoPublica::save/$1', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
+    $routes->get('ocorrencias/(:num)/preparacao-publica/fontes', 'Admin\FontesResumo::form/$1', ['filter' => 'occurrence-access:edit,3']);
+    $routes->post('ocorrencias/(:num)/preparacao-publica/fontes', 'Admin\FontesResumo::save/$1', ['filter' => ['occurrence-access:edit,3', 'csrf']]);
+    $routes->get('ocorrencias/(:num)/privacidade', 'Admin\PrivacidadeCaso::show/$1', ['filter' => 'occurrence-access:view,3']);
 
     // Os cadastros legados expõem dados entre ocorrências e serão substituídos
     // pela ficha integrada, com autorização por ocorrência e auditoria.

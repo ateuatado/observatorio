@@ -8,6 +8,8 @@ use App\Models\VitimaModel;
 use App\Models\AgressorModel;
 use App\Models\RevisaoModel;
 use App\Services\Authorization\OccurrencePolicy;
+use App\Services\Ocorrencias\CaseFormService;
+use App\Services\Ocorrencias\SourceAccess;
 use Config\Permissions;
 
 class Ocorrencias extends BaseController
@@ -40,7 +42,7 @@ class Ocorrencias extends BaseController
             $query->where('status', $status);
         }
 
-        $ocorrencias = $query->paginate(15);
+        $ocorrencias = $this->model->comResumoViolacoes($query->paginate(15));
 
         return view('admin/ocorrencias/index', [
             'title'       => 'Ocorrências — OVPDH',
@@ -87,13 +89,29 @@ class Ocorrencias extends BaseController
             $victimQuery->select('v.genero, v.raca_etnia');
         }
         $victims = $victimQuery->where('v.ocorrencia_id', $id)->get()->getResultArray();
+        $ocorrencia = $this->model->comResumoViolacoes([$ocorrencia])[0];
+        $periodo = empty($ocorrencia['periodo_dia_id']) ? null : $db->table('periodos_dia')->select('nome')->where('id', $ocorrencia['periodo_dia_id'])->get()->getRow('nome');
+        // Não carrega títulos de fontes restritas na tela geral nem no depurador.
+        $sources = $db->table('ocorrencia_fontes')->select('id, restrita, CASE WHEN restrita = 0 THEN titulo ELSE NULL END AS titulo', false)->where('ocorrencia_id', $id)->orderBy('id')->get()->getResultArray();
+
+        $violations = $db->table('violacoes v')->select('v.id, v.conduta, t.nome AS tipo')->join('tipos_violencia t', 't.id = v.tipo_violencia_id', 'left')->where('v.ocorrencia_id', $id)->orderBy('v.id')->get()->getResultArray();
+        $agents = $this->agressorModel->getByOcorrencia($id);
+        $checklist = \App\Services\Ocorrencias\CaseChecklist::evaluate($ocorrencia, $violations, $victims, $agents, $sources);
+        $links = (new \App\Services\Ocorrencias\ViolationLinkSummary($db))->forCase($id);
+        $reviewIssues = (new \App\Services\Ocorrencias\EvaluateOccurrenceCompleteness())->forReview($ocorrencia, $violations, $victims, $sources, $links);
 
         return view('admin/ocorrencias/show', [
             'title'      => 'Ocorrência #' . $id . ' — OVPDH',
             'ocorrencia' => $ocorrencia,
+            'periodo' => $periodo,
+            'fontesEstruturadas' => $sources,
+            'podeLerFontesRestritas' => SourceAccess::canReadRestricted($ator),
             'vitimas'    => $victims,
-            'violacoes' => $db->table('violacoes v')->select('v.id, v.conduta, t.nome AS tipo')->join('tipos_violencia t', 't.id = v.tipo_violencia_id', 'left')->where('v.ocorrencia_id', $id)->orderBy('v.id')->get()->getResultArray(),
-            'agressores' => $this->agressorModel->getByOcorrencia($id),
+            'violacoes' => $violations,
+            'resumoVinculos' => $links,
+            'agressores' => $agents,
+            'conferencia' => $checklist,
+            'pendenciasCuradoria' => $reviewIssues,
             'revisoes'   => $this->revisaoModel->getByOcorrencia($id),
             'user'       => auth()->user(),
             'podeEditar' => $podeEditar,
@@ -107,45 +125,14 @@ class Ocorrencias extends BaseController
         return view('admin/ocorrencias/create', [
             'title' => 'Nova Ocorrência — OVPDH',
             'user'  => auth()->user(),
+            'catalogos' => $this->caseCatalogs(),
         ]);
     }
 
     public function store()
     {
-        $rules = [
-            'titulo'         => 'required|min_length[5]|max_length[255]',
-            'tipo_violencia' => 'required',
-        ];
-
-        if (! $this->validate($rules)) {
-            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
-        }
-
-        $id = $this->model->insert([
-            'titulo'          => $this->request->getPost('titulo'),
-            'descricao'       => $this->request->getPost('descricao'),
-            'data_ocorrencia' => $this->request->getPost('data_ocorrencia') ?: null,
-            'hora_ocorrencia' => $this->request->getPost('hora_ocorrencia') ?: null,
-            'tipo_violencia'  => $this->request->getPost('tipo_violencia'),
-            'subtipo'         => $this->request->getPost('subtipo') ?: null,
-            'local_descricao' => $this->request->getPost('local_descricao'),
-            'bairro'          => $this->request->getPost('bairro'),
-            'cidade'          => $this->request->getPost('cidade') ?: 'Belo Horizonte',
-            'estado'          => $this->request->getPost('estado') ?: 'MG',
-            'fontes'          => $this->request->getPost('fontes'),
-            'status'          => 'rascunho',
-            'prioridade'      => $this->request->getPost('prioridade') ?: 'normal',
-            'user_id'         => auth()->id(),
-        ]);
-
-        // Log revisão
-        $this->revisaoModel->insert([
-            'ocorrencia_id' => $id,
-            'user_id'       => auth()->id(),
-            'acao'          => 'criado',
-            'status_novo'   => 'rascunho',
-            'comentario'    => 'Ocorrência cadastrada.',
-        ]);
+        try { $id = (new CaseFormService(db_connect()))->save(auth()->user(), null, $this->request->getPost()); }
+        catch (\DomainException $e) { return redirect()->back()->withInput()->with('errors', [$e->getMessage()]); }
 
         return redirect()->to('/painel/ocorrencias/' . $id)
             ->with('success', 'Ocorrência cadastrada com sucesso! Status: Rascunho.');
@@ -160,6 +147,7 @@ class Ocorrencias extends BaseController
             'title'      => 'Editar Ocorrência #' . $id,
             'ocorrencia' => $ocorrencia,
             'user'       => auth()->user(),
+            'catalogos'  => $this->caseCatalogs(),
         ]);
     }
 
@@ -168,22 +156,17 @@ class Ocorrencias extends BaseController
         $ocorrencia = $this->model->find($id);
         if (! $ocorrencia) throw new \CodeIgniter\Exceptions\PageNotFoundException();
 
-        $this->model->update($id, [
-            'titulo'          => $this->request->getPost('titulo'),
-            'descricao'       => $this->request->getPost('descricao'),
-            'data_ocorrencia' => $this->request->getPost('data_ocorrencia') ?: null,
-            'hora_ocorrencia' => $this->request->getPost('hora_ocorrencia') ?: null,
-            'tipo_violencia'  => $this->request->getPost('tipo_violencia'),
-            'subtipo'         => $this->request->getPost('subtipo') ?: null,
-            'local_descricao' => $this->request->getPost('local_descricao'),
-            'bairro'          => $this->request->getPost('bairro'),
-            'cidade'          => $this->request->getPost('cidade') ?: 'Belo Horizonte',
-            'estado'          => $this->request->getPost('estado') ?: 'MG',
-            'fontes'          => $this->request->getPost('fontes'),
-            'prioridade'      => $this->request->getPost('prioridade') ?: 'normal',
-        ]);
+        try { (new CaseFormService(db_connect()))->save(auth()->user(), $id, $this->request->getPost()); }
+        catch (\DomainException $e) { return redirect()->back()->withInput()->with('errors', [$e->getMessage()]); }
 
         return redirect()->to('/painel/ocorrencias/' . $id)->with('success', 'Ocorrência atualizada.');
+    }
+
+    private function caseCatalogs(): array
+    {
+        $db = db_connect(); $result = [];
+        foreach (['ufs', 'municipios', 'periodos_dia'] as $table) $result[$table] = $db->table($table)->orderBy('nome')->get()->getResultArray();
+        return $result;
     }
 
     public function updateStatus(int $id)
@@ -191,34 +174,7 @@ class Ocorrencias extends BaseController
         $ocorrencia = $this->model->find($id);
         if (! $ocorrencia) throw new \CodeIgniter\Exceptions\PageNotFoundException();
 
-        $novoStatus = $this->request->getPost('status');
-        $statusValidos = ['rascunho', 'em_revisao', 'aprovado', 'publicado', 'arquivado'];
-
-        if (! in_array($novoStatus, $statusValidos)) {
-            return redirect()->back()->with('error', 'Status inválido.');
-        }
-
-        $update = ['status' => $novoStatus];
-        if ($novoStatus === 'publicado') {
-            $update['publicado_em'] = date('Y-m-d H:i:s');
-        }
-        if (in_array($novoStatus, ['aprovado','publicado'])) {
-            $update['revisor_id']  = auth()->id();
-            $update['revisado_em'] = date('Y-m-d H:i:s');
-        }
-
-        $this->model->update($id, $update);
-
-        $this->revisaoModel->insert([
-            'ocorrencia_id'  => $id,
-            'user_id'        => auth()->id(),
-            'acao'           => $novoStatus,
-            'status_anterior'=> $ocorrencia['status'],
-            'status_novo'    => $novoStatus,
-            'comentario'     => $this->request->getPost('comentario') ?: null,
-        ]);
-
         return redirect()->to('/painel/ocorrencias/' . $id)
-            ->with('success', 'Status atualizado para: ' . $novoStatus);
+            ->with('error', 'A alteração direta de status está indisponível enquanto o fluxo de curadoria é concluído.');
     }
 }

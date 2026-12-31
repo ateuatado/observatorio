@@ -64,4 +64,13 @@ Não publique `phpinfo.txt`, `.env`, backups ou o diretório do projeto acima de
   login não entra em laço e que o cookie de sessão tem `Secure`.
 - A proteção CSRF está ativa em todas as requisições de escrita; a autocuradoria e a publicação precisam dos fluxos de auditoria e privacidade completos antes de dados reais.
 - Antes de executar migrations, confirme o banco e o ambiente de destino, faça backup e valide a sequência completa em homologação. Não execute `migrate:refresh`, `db:wipe` nem importe o legado na VPS de produção.
+- Arquivos anexados a fontes ficam em `writable/evidencias_fontes`, fora da pasta pública. O backup PostgreSQL não contém esses arquivos: o plano de backup e restauração precisa preservar tanto o banco quanto esse diretório, de forma protegida e consistente.
 - Defina estratégia de publicação do código, backup, rollback e autenticação inicial sem expor senhas no histórico de comandos. A aplicação deve permanecer protegida até a verificação de segurança.
+
+## Atualização de homologação da ficha
+
+O pacote da ficha acrescenta as migrations 018 a 022, incluindo fontes, relações entre participantes e preparação do resumo público. Os anexos permanecem em `writable/evidencias_fontes`. A aprovação e a publicação de casos permanecem bloqueadas; não confundir a preparação do resumo com uma versão aprovada ou publicada.
+
+O versionamento imutável do caso, o fluxo completo de envio e revisão, a classificação completa de privacidade e a projeção pública segura ainda precisam ser implementados. O backlog em `tasks.md` também contém outras fases em aberto, como indicadores e importação do legado. Este pacote destina-se a testes de homologação, não é uma conclusão da Etapa 1.
+
+Antes de atualizar, confira a branch e as alterações locais do servidor com `git branch --show-current` e `git status --short`. Se houver alterações locais, preserve-as e examine-as antes de prosseguir. Confirme o banco configurado sem expor credenciais e gere um backup PostgreSQL legível; preserve também os anexos separadamente. Na branch `codex/homologacao`, use `git pull --ff-only origin codex/homologacao` e, somente após sucesso, execute `sudo -u ovpdh -H php8.4 spark migrate:status`, `sudo -u ovpdh -H php8.4 spark migrate --all` e novamente `migrate:status`. Não use comandos de limpeza do banco.

@@ -24,7 +24,7 @@
                 <tr>
                     <td>#<?= $p['id'] ?></td>
                     <td><div class="fw-bold text-dark"><?= esc($p['titulo']) ?></div></td>
-                    <td><span class="card-tipo-badge"><?= esc($p['tipo_violencia']) ?></span></td>
+                    <td><span class="card-tipo-badge"><?= esc($p['classificacao_resumo']) ?></span></td>
                     <td><?= esc($p['bairro']) ?> / <?= esc($p['cidade']) ?></td>
                     <td><?= date('d/m/Y H:i', strtotime($p['created_at'])) ?></td>
                     <td class="text-end">

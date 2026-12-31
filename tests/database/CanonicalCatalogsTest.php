@@ -13,7 +13,7 @@ final class CanonicalCatalogsTest extends PostgresTestCase
 
     public function testTerritorialCatalogsEnforceUniquenessAndReferences(): void
     {
-        $this->db->table('ufs')->insert(['codigo' => 'uf-teste', 'nome' => 'Unidade teste', 'sigla' => 'ZZ']);
+        $this->db->table('ufs')->insert(['codigo' => 'uf-teste', 'nome' => 'Unidade teste', 'sigla' => 'XY']);
         $ufId = (int) $this->db->insertID();
         $this->db->table('municipios')->insert(['codigo' => 'municipio-teste', 'nome' => 'Município teste', 'uf_id' => $ufId]);
         $municipio = $this->db->table('municipios')->where('codigo', 'municipio-teste')->get()->getRowArray();

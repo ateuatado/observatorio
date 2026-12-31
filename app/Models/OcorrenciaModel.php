@@ -23,7 +23,7 @@ class OcorrenciaModel extends Model
 
     protected $validationRules = [
         'titulo'         => 'required|min_length[5]|max_length[255]',
-        'tipo_violencia' => 'required',
+        'tipo_violencia' => 'permit_empty|max_length[100]',
         'data_ocorrencia'=> 'permit_empty|valid_date',
     ];
 
@@ -73,13 +73,30 @@ class OcorrenciaModel extends Model
 
     public function countByTipo(): array
     {
-        return $this->db->table('ocorrencias')
-            ->select('tipo_violencia, COUNT(*) as total')
-            ->where('status', 'publicado')
-            ->where('deleted_at IS NULL')
-            ->groupBy('tipo_violencia')
-            ->orderBy('total', 'DESC')
-            ->get()->getResultArray();
+        return $this->db->query("SELECT tipo_violencia, COUNT(*) AS total FROM (
+            SELECT DISTINCT o.id, t.nome AS tipo_violencia FROM ocorrencias o
+            JOIN violacoes v ON v.ocorrencia_id = o.id JOIN tipos_violencia t ON t.id = v.tipo_violencia_id
+            WHERE o.status = 'publicado' AND o.deleted_at IS NULL
+            UNION ALL
+            SELECT o.id, o.tipo_violencia FROM ocorrencias o
+            WHERE o.status = 'publicado' AND o.deleted_at IS NULL AND o.tipo_violencia IS NOT NULL AND btrim(o.tipo_violencia) <> ''
+            AND NOT EXISTS (SELECT 1 FROM violacoes v WHERE v.ocorrencia_id = o.id AND v.tipo_violencia_id IS NOT NULL)
+        ) AS classificacoes GROUP BY tipo_violencia ORDER BY total DESC, tipo_violencia")->getResultArray();
+    }
+
+    /** Resume as violações detalhadas; preserva a classificação antiga quando ainda não há violação classificada. */
+    public function comResumoViolacoes(array $casos): array
+    {
+        if ($casos === []) return [];
+        $ids = array_map(static fn (array $caso): int => (int) $caso['id'], $casos);
+        $rows = $this->db->table('violacoes v')->distinct()->select('v.ocorrencia_id, t.nome')
+            ->join('tipos_violencia t', 't.id = v.tipo_violencia_id')->whereIn('v.ocorrencia_id', $ids)
+            ->orderBy('t.nome')->get()->getResultArray();
+        $nomes = [];
+        foreach ($rows as $row) $nomes[(int) $row['ocorrencia_id']][] = $row['nome'];
+        foreach ($casos as &$caso) $caso['classificacao_resumo'] = isset($nomes[(int) $caso['id']]) ? implode(', ', $nomes[(int) $caso['id']]) : ($caso['tipo_violencia'] ?: 'Não informada');
+        unset($caso);
+        return $casos;
     }
 
     public function countByMes(int $meses = 12): array

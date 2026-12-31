@@ -9,6 +9,8 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 use Config\Database;
 use Config\VictimCatalogs;
 use Config\ViolationCatalogs;
+use Config\CaseCatalogs;
+use Config\SourceCatalogs;
 use DomainException;
 use RuntimeException;
 use Throwable;
@@ -22,16 +24,19 @@ final class CatalogosVitimas extends BaseController
     ];
     public function index(): string
     {
-        return view('admin/catalogos/index', ['title' => 'Catálogos — OVPDH', 'catalogos' => VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS + ViolationCatalogs::DEFINITIONS]);
+        return view('admin/catalogos/index', ['title' => 'Catálogos — OVPDH', 'catalogos' => VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS + ViolationCatalogs::DEFINITIONS + CaseCatalogs::DEFINITIONS + SourceCatalogs::DEFINITIONS]);
     }
 
     public function show(string $table): string
     {
         $definition = $this->definition($table);
-        $items = Database::connect()->table($table)->orderBy('nome')->get()->getResultArray();
-        $parentTable = ['instituicao_tipos' => 'instituicao_classes', 'tipos_juridicos' => 'classes_juridicas'][$table] ?? null;
+        $page = max(1, (int) ($this->request->getGet('pagina') ?? 1));
+        $total = Database::connect()->table($table)->countAllResults();
+        $page = min($page, max(1, (int) ceil($total / 100)));
+        $items = Database::connect()->table($table)->orderBy('nome')->get(100, ($page - 1) * 100)->getResultArray();
+        $parentTable = ['instituicao_tipos' => 'instituicao_classes', 'tipos_juridicos' => 'classes_juridicas', 'municipios' => 'ufs'][$table] ?? null;
         $classes = $parentTable === null ? [] : Database::connect()->table($parentTable)->orderBy('nome')->get()->getResultArray();
-        return view('admin/catalogos/show', ['title' => 'Catálogo — OVPDH', 'table' => $table, 'definition' => $definition, 'items' => $items, 'classes' => $classes]);
+        return view('admin/catalogos/show', ['title' => 'Catálogo — OVPDH', 'table' => $table, 'definition' => $definition, 'items' => $items, 'classes' => $classes, 'page' => $page, 'total' => $total]);
     }
 
     public function save(string $table)
@@ -50,6 +55,8 @@ final class CatalogosVitimas extends BaseController
         if ($reason === '' || mb_strlen($reason) > 1000 || (in_array($action, ['criar', 'editar'], true) && ($name === '' || mb_strlen($name) > 255))) {
             return redirect()->back()->with('error', 'Informe o nome válido e uma justificativa de até 1.000 caracteres.');
         }
+        if ($table === 'municipios' && in_array($action, ['criar', 'editar'], true) && mb_strlen($name) > 100) return redirect()->back()->with('error', 'O município deve ter no máximo 100 caracteres.');
+        if ($table === 'tipos_fonte' && in_array($action, ['criar', 'editar'], true) && mb_strlen($name) > 100) return redirect()->back()->with('error', 'O tipo de fonte deve ter no máximo 100 caracteres.');
         if ($action !== 'criar' && ($rawId === null || ! ctype_digit($rawId) || (int) $rawId < 1)) throw PageNotFoundException::forPageNotFound();
         $db = Database::connect();
         if (! $db->transBegin()) throw new RuntimeException('Não foi possível iniciar a operação.');
@@ -70,6 +77,17 @@ final class CatalogosVitimas extends BaseController
                     if (! is_string($article) || mb_strlen($article) > 255) throw new DomainException('Confira o artigo informado.');
                     $new['classe_juridica_id'] = $parent === '' ? null : (int) $parent;
                     $new['artigo'] = trim($article) === '' ? null : trim($article);
+                }
+                if ($table === 'ufs') {
+                    $sigla = $this->request->getPost('sigla');
+                    if (! is_string($sigla) || ! preg_match('/^[A-Z]{2}$/', $sigla) || $db->table('ufs')->where('sigla', $sigla)->countAllResults() > 0) throw new DomainException('Informe uma sigla de UF válida e ainda não cadastrada.');
+                    $new['sigla'] = $sigla;
+                }
+                if ($table === 'municipios') {
+                    $parent = $this->request->getPost('uf_id');
+                    if (! is_string($parent) || ! ctype_digit($parent) || (int) $parent < 1 || $db->table('ufs')->where('id', (int) $parent)->where('ativo', true)->countAllResults() !== 1) throw new DomainException('Selecione uma UF ativa.');
+                    if ($db->table('municipios')->where('uf_id', (int) $parent)->where('nome', $name)->countAllResults() > 0) throw new DomainException('Esse município já existe nesta UF.');
+                    $new['uf_id'] = (int) $parent;
                 }
                 if (! $db->table($table)->insert($new)) throw new RuntimeException('Não foi possível criar a opção.');
                 $id = (int) $db->insertID();
@@ -97,6 +115,19 @@ final class CatalogosVitimas extends BaseController
                         $update['artigo'] = trim($article) === '' ? null : trim($article);
                         $update['classe_juridica_id'] = $parent === '' ? null : (int) $parent;
                     }
+                    if ($action === 'editar' && $table === 'ufs') {
+                        $sigla = $this->request->getPost('sigla');
+                        if (! is_string($sigla) || ! preg_match('/^[A-Z]{2}$/', $sigla) || $db->table('ufs')->where('sigla', $sigla)->where('id !=', $id)->countAllResults() > 0) throw new DomainException('Informe uma sigla de UF válida e ainda não cadastrada.');
+                        if ($sigla !== trim($before['sigla']) && $this->isUsed($table, $id)) throw new DomainException('Esta UF está em uso. Inative-a e crie outra.');
+                        $update['sigla'] = $sigla;
+                    }
+                    if ($action === 'editar' && $table === 'municipios') {
+                        $parent = $this->request->getPost('uf_id');
+                        if (! is_string($parent) || ! ctype_digit($parent) || $db->table('ufs')->where('id', (int) $parent)->countAllResults() !== 1) throw new DomainException('Selecione uma UF válida.');
+                        if ((int) $parent !== (int) $before['uf_id'] && $this->isUsed($table, $id)) throw new DomainException('Este município está em uso. Inative-o e crie outro.');
+                        if ($db->table('municipios')->where('uf_id', (int) $parent)->where('nome', $name)->where('id !=', $id)->countAllResults() > 0) throw new DomainException('Esse município já existe nesta UF.');
+                        $update['uf_id'] = (int) $parent;
+                    }
                     if (! $db->table($table)->where('id', $id)->update($update)) throw new RuntimeException('Não foi possível alterar a opção.');
                     $new = $db->table($table)->where('id', $id)->get()->getRowArray();
                 }
@@ -120,12 +151,17 @@ final class CatalogosVitimas extends BaseController
 
     private function definition(string $table): array
     {
-        return (VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS + ViolationCatalogs::DEFINITIONS)[$table] ?? throw PageNotFoundException::forPageNotFound();
+        return (VictimCatalogs::DEFINITIONS + self::AGENT_CATALOGS + ViolationCatalogs::DEFINITIONS + CaseCatalogs::DEFINITIONS + SourceCatalogs::DEFINITIONS)[$table] ?? throw PageNotFoundException::forPageNotFound();
     }
 
     private function isUsed(string $table, int $id): bool
     {
         $db = Database::connect();
+        if ($table === 'tipos_fonte' && $db->table('ocorrencia_fontes')->where('tipo_fonte_id', $id)->countAllResults() > 0) return true;
+        if ($table === 'tipos_audiovisual' && $db->table('ocorrencia_fontes')->where('tipo_audiovisual_id', $id)->countAllResults() > 0) return true;
+        if ($table === 'ufs' && ($db->table('municipios')->where('uf_id', $id)->countAllResults() > 0 || $db->table('ocorrencias')->where('uf_id', $id)->countAllResults() > 0)) return true;
+        if ($table === 'municipios' && $db->table('ocorrencias')->where('municipio_id', $id)->countAllResults() > 0) return true;
+        if ($table === 'periodos_dia' && $db->table('ocorrencias')->where('periodo_dia_id', $id)->countAllResults() > 0) return true;
         $violationFields = ['tipos_violencia' => 'tipo_violencia_id', 'condutas' => 'conduta_id', 'classes_juridicas' => 'classe_juridica_id', 'tipos_juridicos' => 'tipo_juridico_id'];
         if (isset($violationFields[$table]) && $db->table('violacoes')->where($violationFields[$table], $id)->countAllResults() > 0) return true;
         if ($table === 'classes_juridicas' && $db->table('tipos_juridicos')->where('classe_juridica_id', $id)->countAllResults() > 0) return true;

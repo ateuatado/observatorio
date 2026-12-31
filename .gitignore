@@ -59,6 +59,7 @@ Vagrantfile
 
 /writable/uploads/*
 !/writable/uploads/index.html
+/writable/evidencias_fontes/
 
 /writable/debugbar/*
 !/writable/debugbar/index.html

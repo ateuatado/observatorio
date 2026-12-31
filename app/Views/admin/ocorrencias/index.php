@@ -52,7 +52,7 @@
                         <div class="fw-bold text-dark"><?= esc($o['titulo']) ?></div>
                         <div class="text-muted" style="font-size: .75rem;">Adicionado em: <?= date('d/m/Y H:i', strtotime($o['created_at'])) ?></div>
                     </td>
-                    <td><span class="card-tipo-badge"><?= esc($o['tipo_violencia']) ?></span></td>
+                    <td><span class="card-tipo-badge"><?= esc($o['classificacao_resumo']) ?></span></td>
                     <td><?= $o['data_ocorrencia'] ? date('d/m/Y', strtotime($o['data_ocorrencia'])) : 'N/A' ?></td>
                     <td><?= esc($o['bairro']) ?> / <?= esc($o['cidade']) ?></td>
                     <td><span class="badge-status badge-<?= $o['status'] ?>"><?= $o['status'] ?></span></td>

@@ -1,0 +1,1070 @@
+{
+  "main_fontetipo": [
+    {
+      "id": 1,
+      "nome": "Estadão"
+    },
+    {
+      "id": 2,
+      "nome": "Folha de São Paulo"
+    },
+    {
+      "id": 3,
+      "nome": "Ponte"
+    },
+    {
+      "id": 4,
+      "nome": "Brasil de Fato"
+    },
+    {
+      "id": 5,
+      "nome": "Jornalistas Livres"
+    },
+    {
+      "id": 6,
+      "nome": "Fórum"
+    },
+    {
+      "id": 7,
+      "nome": "El País"
+    },
+    {
+      "id": 8,
+      "nome": "O Globo"
+    },
+    {
+      "id": 9,
+      "nome": "G1"
+    },
+    {
+      "id": 10,
+      "nome": "UOL"
+    },
+    {
+      "id": 11,
+      "nome": "Informação recebida via aplicação"
+    },
+    {
+      "id": 12,
+      "nome": "Terra Sem Males"
+    },
+    {
+      "id": 13,
+      "nome": "Pragmatismo Político"
+    },
+    {
+      "id": 14,
+      "nome": "Esquerda Diário"
+    },
+    {
+      "id": 15,
+      "nome": "Globo Online"
+    },
+    {
+      "id": 16,
+      "nome": "Agora"
+    },
+    {
+      "id": 17,
+      "nome": "Jornal da Cidade (Bauru)"
+    },
+    {
+      "id": 18,
+      "nome": "Jornal da Tarde"
+    },
+    {
+      "id": 19,
+      "nome": "TV TEM (Bauru)"
+    },
+    {
+      "id": 20,
+      "nome": "Terra"
+    },
+    {
+      "id": 21,
+      "nome": "Diadema Jornal"
+    },
+    {
+      "id": 22,
+      "nome": "Agência Estado"
+    },
+    {
+      "id": 23,
+      "nome": "Jornal de Piracicaba"
+    },
+    {
+      "id": 24,
+      "nome": "DiárioWeb (S.J. Rio Preto)"
+    },
+    {
+      "id": 25,
+      "nome": "IG"
+    },
+    {
+      "id": 26,
+      "nome": "Jornal Diário (Marília)"
+    },
+    {
+      "id": 27,
+      "nome": "Diário do Grande ABC (Santo André)"
+    },
+    {
+      "id": 29,
+      "nome": "Todo Dia (Americana)"
+    },
+    {
+      "id": 30,
+      "nome": "A Tribuna de Santos"
+    },
+    {
+      "id": 31,
+      "nome": "Mogi News"
+    },
+    {
+      "id": 32,
+      "nome": "Correio Popular (Campinas)"
+    },
+    {
+      "id": 33,
+      "nome": "Vale Paraibano (São José dos Campos)"
+    },
+    {
+      "id": 34,
+      "nome": "Yahoo News"
+    },
+    {
+      "id": 35,
+      "nome": "Gazeta de Limeira"
+    },
+    {
+      "id": 36,
+      "nome": "Diário do Povo (Campinas)"
+    },
+    {
+      "id": 37,
+      "nome": "Jornal Cruzeiro do Sul (Sorocaba)"
+    },
+    {
+      "id": 38,
+      "nome": "Revista Imprensa"
+    },
+    {
+      "id": 39,
+      "nome": "Diário de Suzano"
+    },
+    {
+      "id": 40,
+      "nome": "Comércio de Franca"
+    },
+    {
+      "id": 41,
+      "nome": "Diário do Comércio"
+    },
+    {
+      "id": 42,
+      "nome": "Cosmo On-Line (Campinas)"
+    },
+    {
+      "id": 43,
+      "nome": "Jornal de Itatiba"
+    },
+    {
+      "id": 44,
+      "nome": "IstoÉ"
+    },
+    {
+      "id": 45,
+      "nome": "Carta Maior"
+    },
+    {
+      "id": 46,
+      "nome": "Comércio do Jahu"
+    },
+    {
+      "id": 47,
+      "nome": "Jornal de Jundiaí"
+    },
+    {
+      "id": 48,
+      "nome": "Tribuna Impressa (Araraquara)"
+    },
+    {
+      "id": 49,
+      "nome": "Jornal Panorama Brasil"
+    },
+    {
+      "id": 50,
+      "nome": "Diário de Franca (Franca-SP)"
+    },
+    {
+      "id": 51,
+      "nome": "Jornal Cidade (Rio Claro-SP)"
+    },
+    {
+      "id": 52,
+      "nome": "O Imparcial (Pres. Prudente-SP)"
+    },
+    {
+      "id": 53,
+      "nome": "Click Campos"
+    },
+    {
+      "id": 54,
+      "nome": "O Dia"
+    },
+    {
+      "id": 55,
+      "nome": "Conexão Amazonas"
+    },
+    {
+      "id": 56,
+      "nome": "Canal 4"
+    },
+    {
+      "id": 57,
+      "nome": "O bom da notícia"
+    },
+    {
+      "id": 58,
+      "nome": "Minas Hoje"
+    },
+    {
+      "id": 59,
+      "nome": "Top Mídias News"
+    },
+    {
+      "id": 60,
+      "nome": "Cut"
+    },
+    {
+      "id": 61,
+      "nome": "Periferia em movimento"
+    },
+    {
+      "id": 62,
+      "nome": "Blog do Walterley Kuhin"
+    },
+    {
+      "id": 63,
+      "nome": "Gazeta do Triângulo"
+    },
+    {
+      "id": 64,
+      "nome": "Século Diário"
+    },
+    {
+      "id": 65,
+      "nome": "Folha do ES"
+    },
+    {
+      "id": 66,
+      "nome": "BNews"
+    },
+    {
+      "id": 67,
+      "nome": "Portal Amazon Web TV"
+    },
+    {
+      "id": 68,
+      "nome": "Ric Mais"
+    },
+    {
+      "id": 69,
+      "nome": "Blog Bahia"
+    },
+    {
+      "id": 70,
+      "nome": "Alô Alô Salomão"
+    },
+    {
+      "id": 71,
+      "nome": "Barreiras Notícias"
+    },
+    {
+      "id": 72,
+      "nome": "Blog Braga"
+    },
+    {
+      "id": 73,
+      "nome": "Diário de Tatuí"
+    },
+    {
+      "id": 74,
+      "nome": "AAA"
+    },
+    {
+      "id": 75,
+      "nome": "Acopiara Alerta"
+    },
+    {
+      "id": 76,
+      "nome": "Aconteceu IPU"
+    },
+    {
+      "id": 77,
+      "nome": "Jornal Tijucas"
+    },
+    {
+      "id": 78,
+      "nome": "Gazeta do Acre"
+    },
+    {
+      "id": 79,
+      "nome": "Gazeta MT"
+    },
+    {
+      "id": 80,
+      "nome": "Portal de notícias AM 1"
+    },
+    {
+      "id": 81,
+      "nome": "Em Tempo"
+    },
+    {
+      "id": 82,
+      "nome": "Diário do Litoral"
+    },
+    {
+      "id": 83,
+      "nome": "Medeiros Dia Dia"
+    },
+    {
+      "id": 84,
+      "nome": "O Liberal"
+    },
+    {
+      "id": 85,
+      "nome": "Patrocínio Online"
+    },
+    {
+      "id": 86,
+      "nome": "Infosaj"
+    },
+    {
+      "id": 87,
+      "nome": "O Tempo"
+    },
+    {
+      "id": 88,
+      "nome": "CGN"
+    },
+    {
+      "id": 89,
+      "nome": "Portal CBN Campinas"
+    },
+    {
+      "id": 90,
+      "nome": "Paiquerê"
+    },
+    {
+      "id": 91,
+      "nome": "Infonet"
+    },
+    {
+      "id": 92,
+      "nome": "PTN News"
+    },
+    {
+      "id": 93,
+      "nome": "Alagoas 24 horas"
+    },
+    {
+      "id": 94,
+      "nome": "Diário do Nordeste"
+    },
+    {
+      "id": 95,
+      "nome": "O Estado"
+    },
+    {
+      "id": 96,
+      "nome": "O Presente"
+    },
+    {
+      "id": 97,
+      "nome": "Blog Macaubense"
+    },
+    {
+      "id": 98,
+      "nome": "F5 New"
+    },
+    {
+      "id": 99,
+      "nome": "Novo extra"
+    },
+    {
+      "id": 100,
+      "nome": "TV Jornal"
+    },
+    {
+      "id": 101,
+      "nome": "Extra"
+    },
+    {
+      "id": 102,
+      "nome": "Oeste Goiano"
+    },
+    {
+      "id": 103,
+      "nome": "Candeia Mix"
+    },
+    {
+      "id": 104,
+      "nome": "Fato Concreto"
+    },
+    {
+      "id": 105,
+      "nome": "Diário da Serra"
+    },
+    {
+      "id": 106,
+      "nome": "TV Jaguar"
+    },
+    {
+      "id": 107,
+      "nome": "ND Mais"
+    },
+    {
+      "id": 108,
+      "nome": "Poções 24hs"
+    },
+    {
+      "id": 109,
+      "nome": "Enfoque MS"
+    },
+    {
+      "id": 110,
+      "nome": "Correio do Vale"
+    },
+    {
+      "id": 111,
+      "nome": "Meia Hora"
+    },
+    {
+      "id": 112,
+      "nome": "Bem Paraná"
+    },
+    {
+      "id": 113,
+      "nome": "No minuto"
+    },
+    {
+      "id": 114,
+      "nome": "O Informativo"
+    },
+    {
+      "id": 115,
+      "nome": "NMT"
+    },
+    {
+      "id": 116,
+      "nome": "Portal Catalão"
+    },
+    {
+      "id": 117,
+      "nome": "Melhor Notícia"
+    },
+    {
+      "id": 118,
+      "nome": "Rádio Guaíba"
+    },
+    {
+      "id": 119,
+      "nome": "Folha do Vale"
+    },
+    {
+      "id": 120,
+      "nome": "Notícias da Lapa"
+    },
+    {
+      "id": 121,
+      "nome": "Blog do Banana"
+    },
+    {
+      "id": 122,
+      "nome": "O Juruá em Tempo"
+    },
+    {
+      "id": 123,
+      "nome": "Meu timão"
+    },
+    {
+      "id": 124,
+      "nome": "Diário do Aço"
+    },
+    {
+      "id": 125,
+      "nome": "Giro SA"
+    },
+    {
+      "id": 126,
+      "nome": "O Câmera"
+    },
+    {
+      "id": 127,
+      "nome": "Rede GN"
+    },
+    {
+      "id": 128,
+      "nome": "Bahia Extra Online"
+    },
+    {
+      "id": 129,
+      "nome": "Reconvale"
+    },
+    {
+      "id": 130,
+      "nome": "Jornal da Nova"
+    },
+    {
+      "id": 132,
+      "nome": "Tamoio News"
+    },
+    {
+      "id": 133,
+      "nome": "Alexandre José"
+    },
+    {
+      "id": 134,
+      "nome": "Folha Vitória"
+    },
+    {
+      "id": 135,
+      "nome": "NE Notícias"
+    },
+    {
+      "id": 136,
+      "nome": "Siga mais"
+    },
+    {
+      "id": 137,
+      "nome": "Maracaju Speedy"
+    },
+    {
+      "id": 138,
+      "nome": "Jornal da Chapada"
+    },
+    {
+      "id": 139,
+      "nome": "Mída News"
+    },
+    {
+      "id": 141,
+      "nome": "Espião Notícias"
+    },
+    {
+      "id": 142,
+      "nome": "Umuarama Ilustrado"
+    },
+    {
+      "id": 143,
+      "nome": "A Crítica"
+    },
+    {
+      "id": 144,
+      "nome": "Guarulhos Web"
+    },
+    {
+      "id": 145,
+      "nome": "Jornal Primeira Página"
+    },
+    {
+      "id": 146,
+      "nome": "News AM"
+    },
+    {
+      "id": 147,
+      "nome": "Folha de Dourados"
+    },
+    {
+      "id": 148,
+      "nome": "Giro Ipiaú"
+    },
+    {
+      "id": 149,
+      "nome": "Amazonia Real"
+    },
+    {
+      "id": 150,
+      "nome": "O Popular"
+    },
+    {
+      "id": 151,
+      "nome": "R7"
+    },
+    {
+      "id": 152,
+      "nome": "ContilNet Notícias"
+    },
+    {
+      "id": 153,
+      "nome": "De Fato Online"
+    },
+    {
+      "id": 154,
+      "nome": "Acessa.com"
+    },
+    {
+      "id": 155,
+      "nome": "Blog do Tim"
+    },
+    {
+      "id": 156,
+      "nome": "ICL notícias"
+    },
+    {
+      "id": 157,
+      "nome": "Portal Catarinas"
+    },
+    {
+      "id": 140,
+      "nome": "Metrópoles"
+    },
+    {
+      "id": 158,
+      "nome": "CNN-Brasil"
+    },
+    {
+      "id": 159,
+      "nome": "TNH1"
+    },
+    {
+      "id": 160,
+      "nome": "Folha BV"
+    },
+    {
+      "id": 161,
+      "nome": "A Gazeta"
+    },
+    {
+      "id": 162,
+      "nome": "Correio do Povo do Paraná"
+    },
+    {
+      "id": 163,
+      "nome": "A Nova Democracia"
+    },
+    {
+      "id": 164,
+      "nome": "A Verdade dos Fatos"
+    },
+    {
+      "id": 165,
+      "nome": "7 segundos"
+    },
+    {
+      "id": 166,
+      "nome": "Diário do Rio"
+    },
+    {
+      "id": 167,
+      "nome": "Band Multi"
+    },
+    {
+      "id": 168,
+      "nome": "aRede"
+    },
+    {
+      "id": 169,
+      "nome": "ExpressoPB"
+    },
+    {
+      "id": 170,
+      "nome": "Diário do centro do mundo"
+    },
+    {
+      "id": 171,
+      "nome": "Estado de Minas"
+    },
+    {
+      "id": 172,
+      "nome": "Jornal GGN"
+    },
+    {
+      "id": 173,
+      "nome": "Boca no Trombone"
+    },
+    {
+      "id": 174,
+      "nome": "Mais Goiás"
+    },
+    {
+      "id": 175,
+      "nome": "Notícia Marajó"
+    },
+    {
+      "id": 176,
+      "nome": "Primeiro Jornal"
+    },
+    {
+      "id": 177,
+      "nome": "JB Litoral"
+    },
+    {
+      "id": 178,
+      "nome": "Sete Segundos"
+    },
+    {
+      "id": 179,
+      "nome": "J1 Agora"
+    },
+    {
+      "id": 180,
+      "nome": "Tribuna Liberal"
+    },
+    {
+      "id": 181,
+      "nome": "Ilhéus 24h"
+    },
+    {
+      "id": 182,
+      "nome": "Correio Braziliense"
+    },
+    {
+      "id": 183,
+      "nome": "Poder 360"
+    },
+    {
+      "id": 184,
+      "nome": "Folha de Pernambuco"
+    },
+    {
+      "id": 185,
+      "nome": "Midia Max"
+    },
+    {
+      "id": 186,
+      "nome": "JC NET"
+    },
+    {
+      "id": 187,
+      "nome": "Dol"
+    },
+    {
+      "id": 188,
+      "nome": "Portal do Zacarias"
+    },
+    {
+      "id": 189,
+      "nome": "Olhar Alerta"
+    },
+    {
+      "id": 190,
+      "nome": "GMC online"
+    },
+    {
+      "id": 191,
+      "nome": "Banda B"
+    },
+    {
+      "id": 192,
+      "nome": "Sampi"
+    },
+    {
+      "id": 193,
+      "nome": "Zatum"
+    },
+    {
+      "id": 194,
+      "nome": "Dourados News"
+    },
+    {
+      "id": 195,
+      "nome": "Santa Portal"
+    },
+    {
+      "id": 196,
+      "nome": "Itatiaia"
+    },
+    {
+      "id": 197,
+      "nome": "Bahia no ar"
+    },
+    {
+      "id": 198,
+      "nome": "A Verdade"
+    },
+    {
+      "id": 199,
+      "nome": "Agência Pública"
+    },
+    {
+      "id": 200,
+      "nome": "Massa.com.br"
+    },
+    {
+      "id": 201,
+      "nome": "Jornal de Brasília"
+    },
+    {
+      "id": 202,
+      "nome": "Jornal Brasil de Fato"
+    },
+    {
+      "id": 203,
+      "nome": "abc+"
+    },
+    {
+      "id": 204,
+      "nome": "Alma Preta"
+    },
+    {
+      "id": 205,
+      "nome": "Alma Preta"
+    },
+    {
+      "id": 206,
+      "nome": "G1 Ceará"
+    },
+    {
+      "id": 207,
+      "nome": "Jornal Democracia"
+    },
+    {
+      "id": 208,
+      "nome": "Jornal Democracia"
+    },
+    {
+      "id": 209,
+      "nome": "Jornal Democracia"
+    },
+    {
+      "id": 210,
+      "nome": "G1 SP e TV Globo"
+    },
+    {
+      "id": 211,
+      "nome": "O Antagonista"
+    },
+    {
+      "id": 212,
+      "nome": "G1 Santos e Região e Globo"
+    },
+    {
+      "id": 213,
+      "nome": "G1 Santos e Região e Globo"
+    },
+    {
+      "id": 214,
+      "nome": "OVALE - Sampi Vale do Paraiba"
+    },
+    {
+      "id": 215,
+      "nome": "OVALE - Sampi Vale do Paraiba"
+    },
+    {
+      "id": 216,
+      "nome": "G1 Bahia"
+    },
+    {
+      "id": 217,
+      "nome": "SBT News"
+    },
+    {
+      "id": 218,
+      "nome": "G1 Goiás"
+    },
+    {
+      "id": 219,
+      "nome": "O Globo Rio de Janeiro"
+    },
+    {
+      "id": 220,
+      "nome": "TV Globo. Bom dia Rio"
+    },
+    {
+      "id": 221,
+      "nome": "G1 Rio de Janeiro. O Globo"
+    },
+    {
+      "id": 222,
+      "nome": "G1 Rio de Janeiro. O Globo"
+    },
+    {
+      "id": 223,
+      "nome": "G1 São Paulo"
+    },
+    {
+      "id": 224,
+      "nome": "video"
+    },
+    {
+      "id": 225,
+      "nome": "cnn"
+    },
+    {
+      "id": 226,
+      "nome": "G1 Campinas"
+    },
+    {
+      "id": 227,
+      "nome": "G1 São José do Rio Preto. SP"
+    },
+    {
+      "id": 228,
+      "nome": "G1 Bauru e Marília"
+    },
+    {
+      "id": 229,
+      "nome": "A Gazeta de São Paulo"
+    },
+    {
+      "id": 230,
+      "nome": "G1 Paraná"
+    },
+    {
+      "id": 231,
+      "nome": "Eco Serrano"
+    },
+    {
+      "id": 232,
+      "nome": "G1 Bahia e Tv Subae"
+    },
+    {
+      "id": 233,
+      "nome": "G1 Triangulo- Paracatú"
+    },
+    {
+      "id": 234,
+      "nome": "G1 Bahia"
+    },
+    {
+      "id": 235,
+      "nome": "O São Gonçalo."
+    },
+    {
+      "id": 236,
+      "nome": "Gazeta Digital"
+    },
+    {
+      "id": 237,
+      "nome": "jornal"
+    },
+    {
+      "id": 238,
+      "nome": "G1 Minas Gerais."
+    },
+    {
+      "id": 239,
+      "nome": "G1 Maringá"
+    },
+    {
+      "id": 240,
+      "nome": "G1 Espírito Santo."
+    },
+    {
+      "id": 241,
+      "nome": "Radio Portal Sudoeste Bahia"
+    },
+    {
+      "id": 242,
+      "nome": "Agencia CENARIUM- Amazonas"
+    },
+    {
+      "id": 243,
+      "nome": "A Nova Democracia. João Pessoa"
+    },
+    {
+      "id": 244,
+      "nome": "JMais.Canoinhas.Paraná"
+    },
+    {
+      "id": 245,
+      "nome": "G1 Globo Maranhão"
+    },
+    {
+      "id": 246,
+      "nome": "Correio 24 Horas. Bahia"
+    },
+    {
+      "id": 247,
+      "nome": "Portal MarcosSantos. AM"
+    },
+    {
+      "id": 248,
+      "nome": "Jornal Plural Curitiba"
+    },
+    {
+      "id": 249,
+      "nome": "ABCP Santos"
+    },
+    {
+      "id": 250,
+      "nome": "ARede Ponta Grossa"
+    },
+    {
+      "id": 251,
+      "nome": "ARede Ponta Grossa"
+    },
+    {
+      "id": 252,
+      "nome": "R7 Amazonas Record"
+    },
+    {
+      "id": 253,
+      "nome": "Cotia & Cia"
+    },
+    {
+      "id": 254,
+      "nome": "CBN"
+    },
+    {
+      "id": 255,
+      "nome": "Band.com.br"
+    },
+    {
+      "id": 256,
+      "nome": "Agência Brasil"
+    },
+    {
+      "id": 257,
+      "nome": "G1 - Santa Catarina"
+    },
+    {
+      "id": 258,
+      "nome": "G1 - Vale do Paraíba e Região"
+    },
+    {
+      "id": 259,
+      "nome": "PortalPE10"
+    },
+    {
+      "id": 260,
+      "nome": "Radar Amazônico"
+    },
+    {
+      "id": 261,
+      "nome": "G1 MS"
+    },
+    {
+      "id": 262,
+      "nome": "Portal AZ"
+    },
+    {
+      "id": 263,
+      "nome": "Correio do Povo"
+    },
+    {
+      "id": 264,
+      "nome": "G1 - São Carlos e Araraquara"
+    }
+  ],
+  "main_audiovisualtipo": [
+    {
+      "id": 1,
+      "nome": "Fotografia"
+    },
+    {
+      "id": 2,
+      "nome": "Vídeo"
+    },
+    {
+      "id": 3,
+      "nome": "Fotografia e vídeo"
+    },
+    {
+      "id": 4,
+      "nome": "Áudio"
+    }
+  ]
+}

@@ -113,18 +113,53 @@ class Usuarios extends BaseController
         $usuario   = $userModel->findById($id);
         if (! $usuario) throw new \CodeIgniter\Exceptions\PageNotFoundException();
  
-        // O perfil é validado antes de qualquer alteração: um valor desconhecido
-        // não pode remover o acesso atual.
-        if (! $this->validateData($this->request->getPost(), ['group' => $this->groupRules()])) {
-            return redirect()->back()->with('errors', $this->validator->getErrors());
-        }
-
         $db = db_connect();
         if (! $db->transBegin()) {
             throw new RuntimeException('Não foi possível iniciar a operação.');
         }
         try {
-            $usuario->syncGroups($this->validator->getValidated()['group']);
+            // Serializa atualizações dos grupos da mesma conta.
+            $db->query('SELECT id FROM users WHERE id = ? FOR UPDATE', [$id]);
+            $current = array_column($db->table('auth_groups_users')->select('group')->where('user_id', $id)->get()->getResultArray(), 'group');
+            $known = array_keys(config('AuthGroups')->groups);
+            if ($this->request->getPost('versao_grupos') === '2') {
+                $requested = $this->request->getPost('groups');
+                $shown = $this->request->getPost('grupos_atuais') ?? [];
+                if (! is_array($requested) || $requested === [] || ! is_array($shown) || count($requested) > count($known) || count($shown) > 100) {
+                    $db->transRollback();
+                    return redirect()->back()->with('errors', ['group' => 'Selecione ao menos um perfil válido.']);
+                }
+                foreach ($requested as $group) {
+                    if (! is_string($group) || ! in_array($group, $known, true)) {
+                        $db->transRollback();
+                        return redirect()->back()->with('errors', ['group' => 'Selecione apenas perfis válidos.']);
+                    }
+                }
+                foreach ($shown as $group) {
+                    if (! is_string($group)) {
+                        $db->transRollback();
+                        return redirect()->back()->with('errors', ['group' => 'Os perfis foram alterados. Reabra a página e tente novamente.']);
+                    }
+                }
+                sort($current); sort($shown);
+                if ($current !== $shown) {
+                    $db->transRollback();
+                    return redirect()->back()->with('errors', ['group' => 'Os perfis foram alterados. Reabra a página e tente novamente.']);
+                }
+                // Perfis legados não exibidos permanecem associados à conta.
+                $groups = array_values(array_unique(array_merge($requested, array_diff($current, $known))));
+            } else {
+                // Um cliente antigo de seleção única não pode apagar perfis adicionais.
+                if (count($current) > 1 || array_diff($current, $known) !== [] || ! $this->validateData($this->request->getPost(), ['group' => $this->groupRules()])) {
+                    $db->transRollback();
+                    return redirect()->back()->with('errors', ['group' => 'Reabra a edição e selecione os perfis desejados.']);
+                }
+                $groups = [$this->validator->getValidated()['group']];
+            }
+            $removed = array_values(array_diff($current, $groups));
+            $added = array_values(array_diff($groups, $current));
+            if ($removed !== []) $usuario->removeGroup(...$removed);
+            if ($added !== []) $usuario->addGroup(...$added);
             if (! $db->transStatus() || ! $db->transCommit()) {
                 throw new RuntimeException('Não foi possível atualizar o usuário.');
             }

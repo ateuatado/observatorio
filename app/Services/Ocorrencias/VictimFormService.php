@@ -138,6 +138,7 @@ final class VictimFormService
                 }
                 unset($selected[$violationId]);
             } elseif ($active) {
+                if ($this->db->tableExists('violacao_atribuicoes') && $this->db->table('violacao_atribuicoes')->where('violacao_id', $violationId)->where('vitima_id', $victimId)->where('removido_em', null)->countAllResults() > 0) throw new DomainException('Desfaça primeiro as relações entre esta vítima e agentes nesta violação.');
                 if (! $this->db->table('vitima_violacoes')->where('vitima_id', $victimId)->where('violacao_id', $violationId)->set('removido_em', 'CURRENT_TIMESTAMP', false)->update()) throw new RuntimeException('Não foi possível alterar o vínculo.');
                 $this->recordViolation($actor, $victimId, $violationId, 'desvinculado');
             }

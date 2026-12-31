@@ -33,19 +33,7 @@
                 <label for="titulo">Título do Caso <span class="required-star">*</span></label>
                 <input type="text" name="titulo" id="titulo" class="form-control" required value="<?= old('titulo', $ocorrencia['titulo']) ?>">
             </div>
-            <div class="col-md-6">
-                <label for="tipo_violencia">Tipo de Violência <span class="required-star">*</span></label>
-                <select name="tipo_violencia" id="tipo_violencia" class="form-select" required>
-                    <option value="">Selecione...</option>
-                    <option value="Homicídio" <?= old('tipo_violencia', $ocorrencia['tipo_violencia']) === 'Homicídio' ? 'selected' : '' ?>>Homicídio</option>
-                    <option value="Lesão Corporal" <?= old('tipo_violencia', $ocorrencia['tipo_violencia']) === 'Lesão Corporal' ? 'selected' : '' ?>>Lesão Corporal</option>
-                    <option value="Abuso de Autoridade" <?= old('tipo_violencia', $ocorrencia['tipo_violencia']) === 'Abuso de Autoridade' ? 'selected' : '' ?>>Abuso de Autoridade</option>
-                    <option value="Tortura" <?= old('tipo_violencia', $ocorrencia['tipo_violencia']) === 'Tortura' ? 'selected' : '' ?>>Tortura</option>
-                    <option value="Prisão Arbitrária" <?= old('tipo_violencia', $ocorrencia['tipo_violencia']) === 'Prisão Arbitrária' ? 'selected' : '' ?>>Prisão Arbitrária</option>
-                    <option value="Violência Sexual" <?= old('tipo_violencia', $ocorrencia['tipo_violencia']) === 'Violência Sexual' ? 'selected' : '' ?>>Violência Sexual</option>
-                    <option value="Execução Extrajudicial" <?= old('tipo_violencia', $ocorrencia['tipo_violencia']) === 'Execução Extrajudicial' ? 'selected' : '' ?>>Execução Extrajudicial</option>
-                </select>
-            </div>
+            <div class="col-12"><p class="text-muted mb-0">As violações são registradas nos detalhes do caso.<?php if (! empty($ocorrencia['tipo_violencia'])): ?> Classificação anterior preservada: <?= esc($ocorrencia['tipo_violencia']) ?>.<?php endif; ?></p></div>
             <div class="col-md-6">
                 <label for="subtipo">Subtipo / Especificação</label>
                 <input type="text" name="subtipo" id="subtipo" class="form-control" value="<?= old('subtipo', $ocorrencia['subtipo']) ?>">
@@ -60,6 +48,7 @@
                 <input type="time" name="hora_ocorrencia" id="hora_ocorrencia" data-relogio-input class="form-control" value="<?= old('hora_ocorrencia', $ocorrencia['hora_ocorrencia']) ?>">
                 </div>
             </div>
+            <?= view('admin/ocorrencias/_periodo', ['catalogos' => $catalogos, 'ocorrencia' => $ocorrencia]) ?>
         </div>
     </div>
 
@@ -74,14 +63,7 @@
                 <label for="bairro">Bairro</label>
                 <input type="text" name="bairro" id="bairro" class="form-control" value="<?= old('bairro', $ocorrencia['bairro']) ?>">
             </div>
-            <div class="col-md-3">
-                <label for="cidade">Cidade</label>
-                <input type="text" name="cidade" id="cidade" class="form-control" value="<?= old('cidade', $ocorrencia['cidade']) ?>">
-            </div>
-            <div class="col-md-2">
-                <label for="estado">Estado</label>
-                <input type="text" name="estado" id="estado" class="form-control" value="<?= old('estado', $ocorrencia['estado']) ?>" maxlength="2">
-            </div>
+            <?= view('admin/ocorrencias/_localizacao', ['catalogos' => $catalogos, 'ocorrencia' => $ocorrencia]) ?>
         </div>
     </div>
 
@@ -117,4 +99,5 @@
 
 <?= $this->section('scripts') ?>
 <script src="<?= base_url('assets/js/relogio-hora.js') ?>?v=<?= (int) filemtime(FCPATH . 'assets/js/relogio-hora.js') ?>"></script>
+<script src="<?= base_url('assets/js/localizacao-caso.js') ?>?v=<?= (int) filemtime(FCPATH . 'assets/js/localizacao-caso.js') ?>"></script>
 <?= $this->endSection() ?>

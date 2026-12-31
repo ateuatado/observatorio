@@ -21,7 +21,7 @@
                 </div>
                 <div class="col-md-6">
                     <div style="font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--ovpdh-cinza);">Tipo de Violência</div>
-                    <span class="card-tipo-badge mt-1"><?= esc($ocorrencia['tipo_violencia']) ?></span>
+                    <span class="card-tipo-badge mt-1"><?= esc($ocorrencia['classificacao_resumo']) ?></span>
                 </div>
                 <div class="col-md-6">
                     <div style="font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--ovpdh-cinza);">Data / Hora</div>
@@ -99,22 +99,18 @@
     <div class="col-lg-4">
         <div class="form-section">
             <h2 class="form-section-title">Decisão de Curadoria</h2>
+            <p class="text-muted">A aprovação e a publicação estarão disponíveis após a conclusão das verificações de curadoria e privacidade.</p>
+            <?php if ($ocorrencia['status'] === 'em_revisao'): ?>
             <form method="POST" action="<?= base_url('painel/revisao/' . $ocorrencia['id'] . '/acao') ?>" class="form-admin">
                 <?= csrf_field() ?>
+                <input type="hidden" name="acao" value="rejeitar">
                 <div class="mb-3">
-                    <label for="acao">Ação Metodológica</label>
-                    <select name="acao" id="acao" class="form-select">
-                        <option value="aprovar">Aprovar Registro (Interno)</option>
-                        <option value="publicar">Publicar no Site Público</option>
-                        <option value="rejeitar">Rejeitar (Retornar para Rascunho)</option>
-                    </select>
+                    <label for="comentario">Justificativa para devolução</label>
+                    <textarea name="comentario" id="comentario" class="form-control" rows="4" maxlength="5000" required placeholder="Informe as correções necessárias..."></textarea>
                 </div>
-                <div class="mb-3">
-                    <label for="comentario">Comentários de Revisão</label>
-                    <textarea name="comentario" id="comentario" class="form-control" rows="4" placeholder="Insira os apontamentos, correções necessárias ou justificativa..."></textarea>
-                </div>
-                <button type="submit" class="btn-ovpdh-primary w-100 justify-content-center">Aplicar Ação</button>
+                <button type="submit" class="btn-ovpdh-primary w-100 justify-content-center">Devolver para correção</button>
             </form>
+            <?php endif; ?>
         </div>
 
         <div class="form-section">

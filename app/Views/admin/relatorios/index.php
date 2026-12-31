@@ -46,6 +46,7 @@
     <div class="col-md-6">
         <div class="form-section">
             <div class="chart-card-title"><i class="bi bi-tag"></i> Distribuição por Tipologia de Violência</div>
+            <p class="text-muted">Casos publicados por tipo de violação. Um caso com tipos diferentes aparece em cada categoria; a soma pode superar o total de casos. Para casos sem classificação detalhada, usa-se o tipo anterior, quando disponível.</p>
             <div class="table-responsive">
                 <table class="table table-sm align-middle" style="font-size: .85rem;">
                     <thead>

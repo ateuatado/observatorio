@@ -83,10 +83,58 @@ final class UserAccountsTest extends PostgresTestCase
 
         $form = $this->get($path);
         $form->assertStatus(200);
-        self::assertMatchesRegularExpression('/value="curador"\s+selected/', $form->getBody());
+        self::assertMatchesRegularExpression('/value="curador"\s+checked/', $form->getBody());
 
         $this->post($path, $this->withToken(['group' => 'usuario']))->assertRedirectTo('/painel/usuarios');
         self::assertSame(['usuario'], $this->groupsOf((int) $target->id));
+    }
+
+    public function testEditingMultipleGroupsPreservesAndChangesOnlySelectedGroups(): void
+    {
+        $target = $this->createTestUser('administrador');
+        $target->addGroup('superadministrador');
+        $this->actingAsTestUser('administrador');
+        $path = 'painel/admin/usuarios/' . $target->id . '/editar';
+        $form = $this->get($path);
+        $form->assertStatus(200);
+        self::assertMatchesRegularExpression('/value="administrador"\s+checked/', $form->getBody());
+        self::assertMatchesRegularExpression('/value="superadministrador"\s+checked/', $form->getBody());
+        $current = ['administrador', 'superadministrador'];
+        $this->post($path, $this->withToken(['versao_grupos' => '2', 'groups' => $current, 'grupos_atuais' => $current]))->assertRedirectTo('/painel/usuarios');
+        $actual = $this->groupsOf((int) $target->id); sort($actual);
+        self::assertSame($current, $actual);
+        $this->post($path, $this->withToken(['group' => 'usuario']))->assertRedirect();
+        $actual = $this->groupsOf((int) $target->id); sort($actual);
+        self::assertSame($current, $actual);
+        $this->post($path, $this->withToken(['versao_grupos' => '2', 'groups' => ['administrador'], 'grupos_atuais' => $current]))->assertRedirectTo('/painel/usuarios');
+        self::assertSame(['administrador'], $this->groupsOf((int) $target->id));
+    }
+
+    public function testInvalidAndOutdatedGroupSelectionsDoNotChangeAccess(): void
+    {
+        $target = $this->createTestUser('curador');
+        $this->actingAsTestUser('administrador');
+        $path = 'painel/admin/usuarios/' . $target->id . '/editar';
+        foreach ([[], ['perfil-invalido'], ['curador', ['usuario']]] as $groups) {
+            $this->post($path, $this->withToken(['versao_grupos' => '2', 'groups' => $groups, 'grupos_atuais' => ['curador']]))->assertRedirect();
+            self::assertSame(['curador'], $this->groupsOf((int) $target->id));
+        }
+        $this->post($path, $this->withToken(['versao_grupos' => '2', 'groups' => ['usuario'], 'grupos_atuais' => ['administrador']]))->assertRedirect();
+        self::assertSame(['curador'], $this->groupsOf((int) $target->id));
+    }
+
+    public function testLegacyGroupIsPreservedWhenEditingKnownGroups(): void
+    {
+        $target = $this->createTestUser('curador');
+        $this->db->table('auth_groups_users')->insert(['user_id' => $target->id, 'group' => 'perfil_legado', 'created_at' => date('Y-m-d H:i:s')]);
+        $this->actingAsTestUser('administrador');
+        $path = 'painel/admin/usuarios/' . $target->id . '/editar';
+        $page = $this->get($path);
+        $page->assertStatus(200);
+        self::assertStringContainsString('perfis antigos', $page->getBody());
+        $this->post($path, $this->withToken(['versao_grupos' => '2', 'groups' => ['usuario'], 'grupos_atuais' => ['curador', 'perfil_legado']]))->assertRedirectTo('/painel/usuarios');
+        $actual = $this->groupsOf((int) $target->id); sort($actual);
+        self::assertSame(['perfil_legado', 'usuario'], $actual);
     }
 
     /**
